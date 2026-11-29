@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "el-estigma-de-la-sirena": { tag: "ningyo-no-rakuin-v1.0", win: "Parche-Ningyo-no-Rakuin-Espanol.exe", linux: "Parche-Ningyo-no-Rakuin-Espanol-Linux-SteamDeck" },
     "grand-knights-history": { tag: "grand-knights-history-v1.0", win: "Parche-Grand-Knights-History-Espanol.exe", linux: "Parche-Grand-Knights-History-Espanol-Linux-SteamDeck" },
     "knights-in-the-nightmare": { tag: "knights-in-the-nightmare-v1.0.2", win: "Parche-Knights-in-the-Nightmare-Espanol.exe", linux: "Parche-Knights-in-the-Nightmare-Espanol-Linux-SteamDeck" },
     "namco-x-capcom": { tag: "namco-x-capcom-v1.3", win: "Parche-Namco-x-Capcom-Espanol.exe", linux: "Parche-Namco-x-Capcom-Espanol-Linux-SteamDeck" },
