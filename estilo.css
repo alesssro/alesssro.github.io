@@ -188,3 +188,8 @@ h3 { font-size: 1.45rem; margin: 8px 0 10px; font-weight: 600; }
 .apoyar .nota { font-size: .95rem; margin-bottom: 14px; }
 .apoyar .nota a, .apoyar .enlace-video a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .apoyar .enlace-video { margin: 0; font-weight: 600; }
+.novedades { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 14px; margin: 10px 0 14px; font-size: .95em; }
+.novedades summary { cursor: pointer; font-weight: 600; color: var(--acento); }
+.novedades ul { margin: 8px 0 4px 18px; padding: 0; }
+.novedades li { margin: 3px 0; }
+.novedades p { margin: 6px 0 0; opacity: .85; }
