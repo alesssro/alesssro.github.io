@@ -216,3 +216,15 @@ $("#form-propuesta")?.addEventListener("submit", async (e) => {
     bt.disabled = false; bt.textContent = baja ? "Darme de baja" : "Suscribirme";
   });
 })();
+
+/* Barra flotante de novedades: sale al pasar la portada; no molesta a quien ya se suscribió o la cerró (vuelve a los 14 días). */
+(() => {
+  const b = document.getElementById("barra-nov"), sec = document.getElementById("novedades");
+  if (!b || !sec || lee("suscrito", false) || Date.now() - lee("barra_nov_cerrada", 0) < 14 * 864e5) return;
+  let enSeccion = false, cerrada = false;
+  const pinta = () => { b.hidden = cerrada || enSeccion || lee("suscrito", false) || scrollY < 700; };
+  new IntersectionObserver((e) => { enSeccion = e[0].isIntersecting; pinta(); }).observe(sec);
+  addEventListener("scroll", pinta, { passive: true });
+  document.getElementById("barra-nov-x").addEventListener("click", () => { cerrada = true; guarda("barra_nov_cerrada", Date.now()); pinta(); });
+  document.getElementById("barra-nov-ir").addEventListener("click", () => { cerrada = true; pinta(); setTimeout(() => document.getElementById("nov-email")?.focus(), 600); });
+})();

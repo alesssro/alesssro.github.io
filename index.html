@@ -29,7 +29,7 @@
     <a href="#operation-darkness">¡Novedades!</a>
     <a href="#juegos">Juegos</a>
     <a href="#votar">🗳️ Vota</a>
-    <a href="#novedades">📬 Avisos</a>
+    <a class="nav-avisos" href="#novedades" aria-label="Avisos por email">📬<span class="solo-pc"> Avisos</span></a>
     <a href="#instalar">Cómo instalar</a>
     <a href="#preguntas">Preguntas</a>
     <a class="nav-apoyar" href="#apoyar">☕ Apoyar</a>
@@ -46,8 +46,12 @@
     <div class="acciones">
       <a class="boton" href="#juegos">Ver los juegos</a>
       <a class="boton secundario" href="#proyecto">Conoce el objetivo</a>
-      <a class="boton secundario" href="#novedades">📬 Avísame de las novedades</a>
     </div>
+    <a class="aviso-nov" href="#novedades">
+      <span class="aviso-nov-ico" aria-hidden="true">📬</span>
+      <span class="aviso-nov-txt"><b>Avísame de las novedades</b><small>Cada traducción nueva en tu email · gratis y sin spam</small></span>
+      <span class="aviso-nov-flecha" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
@@ -454,6 +458,12 @@
   <p><a href="https://www.youtube.com/@TraduccionesAlesssro" target="_blank" rel="noopener">Canal de YouTube</a> · <a href="https://www.tiktok.com/@traduccionesalesssro" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener">Twitch</a> · <a href="https://github.com/alesssro/alesssro.github.io/releases" target="_blank" rel="noopener">Todas las descargas</a> · <a href="#votar">Vota el próximo juego</a> · <a href="#novedades">Novedades por email</a></p>
   <p class="legal">Todas las marcas y juegos pertenecen a sus respectivos dueños (Konami, Sunsoft, Atlus, Sting, Bandai Namco, Capcom, Square Enix…). Namco x Capcom parte de la traducción inglesa de TransGen.</p>
 </footer>
+
+<div class="barra-nov" id="barra-nov" hidden>
+  <span class="barra-nov-txt">📬 <b>¿Quieres enterarte de cada traducción nueva?</b> <span class="barra-nov-extra">Te avisamos por email, gratis.</span></span>
+  <a class="boton" href="#novedades" id="barra-nov-ir">Avísame</a>
+  <button type="button" class="barra-nov-x" id="barra-nov-x" aria-label="Cerrar aviso">×</button>
+</div>
 
 <script src="sitio.js"></script>
 <script src="voto.js"></script>

@@ -264,3 +264,56 @@ h3 { font-size: 1.45rem; margin: 8px 0 10px; font-weight: 600; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .form-novedades .mini { margin: 0; }
 @media (max-width: 860px) { .caja-novedades { grid-template-columns: 1fr; gap: 18px; } .fila-email { flex-direction: column; } }
+
+/* ---- Botón destacado de novedades por email ---- */
+.aviso-nov {
+  display: flex; align-items: center; gap: 14px; margin-top: 18px; max-width: 460px; padding: 14px 18px;
+  border-radius: 16px; color: var(--texto); background: linear-gradient(135deg, rgba(245, 197, 66, .16), rgba(245, 197, 66, .05));
+  border: 1.5px solid rgba(245, 197, 66, .55); box-shadow: 0 0 0 0 rgba(245, 197, 66, .35);
+  animation: brillo-nov 2.8s ease-out infinite; transition: transform .15s, border-color .15s, background .15s;
+}
+.aviso-nov:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--acento); background: linear-gradient(135deg, rgba(245, 197, 66, .24), rgba(245, 197, 66, .08)); }
+.aviso-nov-ico { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--acento); font-size: 1.45rem; }
+.aviso-nov-txt { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.aviso-nov-txt b { font-family: var(--titulos); font-size: 1.08rem; color: var(--acento); }
+.aviso-nov-txt small { color: var(--suave); font-size: .88rem; }
+.aviso-nov-flecha { margin-left: auto; font-size: 1.3rem; color: var(--acento); transition: transform .15s; }
+.aviso-nov:hover .aviso-nov-flecha { transform: translateX(4px); }
+@keyframes brillo-nov { 0% { box-shadow: 0 0 0 0 rgba(245, 197, 66, .38); } 70%, 100% { box-shadow: 0 0 0 14px rgba(245, 197, 66, 0); } }
+.cabecera nav .nav-avisos { color: var(--acento); border: 1px solid rgba(245, 197, 66, .45); padding: 6px 14px; border-radius: 999px; font-weight: 600; }
+.cabecera nav .nav-avisos:hover { color: var(--acento); background: var(--acento-suave); }
+
+/* Barra flotante (aparece al bajar; se oculta si ya estás suscrito o la cierras) */
+.barra-nov {
+  position: fixed; left: 50%; bottom: 18px; z-index: 60; transform: translateX(-50%); width: min(720px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 18px; border-radius: 16px;
+  background: rgba(14, 18, 32, .94); backdrop-filter: blur(12px); border: 1px solid rgba(245, 197, 66, .45);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5); animation: sube-nov .35s ease-out;
+}
+.barra-nov-txt { flex: 1; font-size: .95rem; color: var(--texto); }
+.barra-nov-txt b { color: var(--texto); }
+.barra-nov-extra { color: var(--suave); }
+.barra-nov .boton { padding: 10px 20px; white-space: nowrap; }
+.barra-nov-x { flex: none; width: 34px; height: 34px; border: 0; border-radius: 10px; background: transparent; color: var(--suave); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.barra-nov-x:hover { color: var(--texto); background: rgba(255, 255, 255, .06); }
+@keyframes sube-nov { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 720px) {
+  .aviso-nov { margin: 18px auto 0; }
+  .cabecera nav { flex-wrap: nowrap; gap: 10px; }
+  .cabecera nav a.nav-avisos { display: inline-block; padding: 6px 10px; font-size: 1rem; line-height: 1.2; }
+  .solo-pc { display: none; }
+  .marca { white-space: nowrap; font-size: .98rem; min-width: 0; }
+  .cabecera nav .nav-apoyar { white-space: nowrap; padding: 7px 14px; }
+  .barra-nov { bottom: 10px; gap: 10px; padding: 10px 8px 10px 14px; }
+  .barra-nov-extra { display: none; }
+  .barra-nov-txt { font-size: .88rem; }
+}
+@media (max-width: 390px) {
+  .cabecera { padding: 8px 12px; gap: 8px; }
+  .marca { font-size: .88rem; gap: 8px; }
+  .marca img { width: 34px; height: 34px; }
+  .cabecera nav { gap: 7px; }
+  .cabecera nav .nav-apoyar { padding: 6px 11px; font-size: .88rem; }
+  .cabecera nav a.nav-avisos { padding: 5px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .aviso-nov, .barra-nov { animation: none; } }
