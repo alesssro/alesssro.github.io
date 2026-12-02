@@ -5,6 +5,8 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "operation-darkness": { tag: "operation-darkness-v1.1", win: "Parche-Operation-Darkness-Espanol.exe", linux: "Parche-Operation-Darkness-Espanol-Linux-SteamDeck" },
+    "rondo-of-swords": { tag: "rondo-of-swords-v1.3", win: "Parche-Rondo-of-Swords-Espanol.exe", linux: "Parche-Rondo-of-Swords-Espanol-Linux-SteamDeck" },
     "valkyrie-profile-covenant": { tag: "valkyrie-profile-covenant-v1.0", win: "Parche-Valkyrie-Covenant-Espanol.exe", linux: "Parche-Valkyrie-Covenant-Espanol-Linux-SteamDeck" },
     "front-mission-3": { tag: "front-mission-3-v1.0.1", win: "Parche-Front-Mission-3-Espanol.exe", linux: "Parche-Front-Mission-3-Espanol-Linux-SteamDeck" },
     "el-estigma-de-la-sirena": { tag: "ningyo-no-rakuin-v1.0", win: "Parche-Ningyo-no-Rakuin-Espanol.exe", linux: "Parche-Ningyo-no-Rakuin-Espanol-Linux-SteamDeck" },
