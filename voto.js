@@ -3,7 +3,7 @@
 const VOTO = {
   form: "https://docs.google.com/forms/d/e/1FAIpQLScPLlFsrlYH12j5rLNJaWHCp9HGu8sSStE1AMFml26cblNJ_Q/formResponse",
   campos: { tipo: "entry.98440694", juego: "entry.821009358", consola: "entry.1142195758", comentario: "entry.1134729666", nombre: "entry.572369646", votante: "entry.150271563" },
-  csv: "",  // hoja de respuestas publicada (Archivo → Compartir → Publicar en la Web → CSV)
+  csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAApUczNFuseHWG2ZdMSpJ512Mup1z3Kf4VygiYrT5L5TV0nflcnbDbU5suT_z0TsSQhw-T6zl4eNT/pub?gid=441157856&single=true&output=csv",  // hoja de respuestas publicada (Archivo → Compartir → Publicar en la Web → CSV)
   votacion: {
     id: "v1",
     titulo: "Votación 1 · RPG tácticos sin traducir",
