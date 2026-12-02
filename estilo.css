@@ -317,3 +317,100 @@ h3 { font-size: 1.45rem; margin: 8px 0 10px; font-weight: 600; }
   .cabecera nav a.nav-avisos { padding: 5px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .aviso-nov, .barra-nov { animation: none; } }
+
+
+/* =====================================================================
+   TEMA «ESCAPARATE» (propuesta C, 03/12/2026): imagen protagonista,
+   cuadrícula de juegos, botones claros. Va al final para mandar sobre lo anterior.
+   ===================================================================== */
+:root {
+  --fondo: #0d1117; --fondo2: #111722; --tarjeta: #151b26; --tarjeta2: #1a2230;
+  --texto: #f0f3f8; --suave: #c3cad6; --tenue: #8b95a7;
+  --acento: #7cc4ff; --acento-suave: rgba(124, 196, 255, .12);
+  --claro: #f0f3f8; --calido: #ffb36b; --calido-suave: rgba(255, 179, 107, .12); --nuevo: #ff5e5b;
+  --borde: rgba(255, 255, 255, .08); --borde2: rgba(255, 255, 255, .14);
+  --radio: 14px;
+  --titulos: "Inter Tight", "Inter", system-ui, sans-serif;
+}
+body { background: var(--fondo); }
+h1, h2, h3 { letter-spacing: -.012em; }
+h2 { font-weight: 800; letter-spacing: -.018em; }
+.cabecera { background: rgba(13, 17, 23, .82); }
+
+/* Botones: el principal es claro, el secundario translúcido */
+.boton { background: var(--claro); color: #0d1117; font-weight: 700; }
+.boton:hover { background: #fff; }
+.boton.secundario { background: rgba(255, 255, 255, .1); color: var(--texto); border: 1px solid transparent; }
+.boton.secundario:hover { background: rgba(255, 255, 255, .16); border-color: transparent; }
+
+/* Portada a toda pantalla con el último parche */
+.escaparate { position: relative; width: 100vw; margin-left: calc(50% - 50vw); min-height: min(80vh, 700px); display: flex; align-items: flex-end; overflow: hidden; padding: 0; }
+.esc-fondo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 72% 30%; }
+.escaparate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--fondo) 3%, rgba(13, 17, 23, .62) 42%, rgba(13, 17, 23, .3) 100%), linear-gradient(90deg, rgba(13, 17, 23, .7), transparent 65%); }
+.esc-contenido { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 140px 24px 48px; }
+.esc-lema { margin: 0 0 14px; font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); }
+.esc-chapa { display: inline-block; background: var(--nuevo); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 6px; margin-bottom: 16px; }
+.escaparate h1 { font-size: clamp(2.5rem, 6.4vw, 4.9rem); font-weight: 800; line-height: 1.02; letter-spacing: -.022em; max-width: 840px; margin: 0 0 18px; text-shadow: 0 2px 24px rgba(0, 0, 0, .4); }
+.escaparate .entradilla { color: #d5dbe5; max-width: 620px; margin: 0; }
+.escaparate .acciones { margin-top: 26px; }
+.escaparate .boton { padding: 14px 24px; font-size: 1rem; }
+
+/* Cifras justo debajo */
+.cifras { margin-top: 28px; background: transparent; border: 0; gap: 12px; }
+.cifras div { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); }
+.cifras b { font-weight: 800; }
+
+/* Cuadrícula de juegos (se rellena desde las fichas) */
+.vitrina { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin: 18px 0 30px; }
+.tesela { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radio); overflow: hidden; color: var(--texto); background: #000; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.tesela:hover { text-decoration: none; }
+.tesela img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.tesela:hover img, .tesela:focus-visible img { transform: scale(1.05); }
+.tesela:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.tesela-txt { position: absolute; inset: auto 0 0 0; padding: 44px 14px 12px; background: linear-gradient(0deg, rgba(0, 0, 0, .9), transparent); display: flex; flex-direction: column; gap: 2px; }
+.tesela-txt b { font-family: var(--titulos); font-size: 1.1rem; line-height: 1.2; letter-spacing: -.01em; }
+.tesela-txt small { color: var(--suave); font-size: .82rem; }
+.tesela-chapa { position: absolute; left: 10px; top: 10px; background: var(--nuevo); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; }
+
+/* Fichas, filtros y detalles con la paleta nueva */
+.juego { border-radius: 18px; }
+.etiquetas .nuevo { background: rgba(255, 94, 91, .14); color: #ff8a87; border-color: rgba(255, 94, 91, .35); }
+.etiquetas .destacado { background: var(--acento-suave); color: var(--acento); border-color: rgba(124, 196, 255, .3); }
+.chips button { background: rgba(255, 255, 255, .06); border-color: transparent; }
+.chips button:hover { border-color: var(--borde2); }
+.chips button[aria-pressed="true"] { background: var(--claro); color: #0d1117; border-color: var(--claro); }
+.chips button[aria-pressed="true"] small { color: #4a5262; }
+.filtros input:focus, .cab-voto input:focus, .form-propuesta input:focus, .form-propuesta select:focus, .form-propuesta textarea:focus { outline-color: rgba(124, 196, 255, .55); }
+.ventajas div:hover { border-color: rgba(124, 196, 255, .35); }
+.mas1 { border-color: rgba(124, 196, 255, .35); }
+.mas1:hover:not(:disabled) { color: #0d1117; }
+.cand-img .num { color: #0d1117; }
+.caja-voto { border-radius: 18px; background: linear-gradient(135deg, #1b2a44, #141b29); border-color: rgba(124, 196, 255, .15); }
+
+/* Todo lo de «avisos por email» en tono cálido, para que se distinga */
+.aviso-nov { background: linear-gradient(135deg, rgba(255, 179, 107, .2), rgba(255, 179, 107, .06)); border-color: rgba(255, 179, 107, .6); animation-name: brillo-nov-c; backdrop-filter: blur(6px); }
+.aviso-nov:hover { border-color: var(--calido); background: linear-gradient(135deg, rgba(255, 179, 107, .28), rgba(255, 179, 107, .1)); }
+.aviso-nov-ico { background: var(--calido); }
+.aviso-nov-txt b, .aviso-nov-flecha { color: var(--calido); }
+@keyframes brillo-nov-c { 0% { box-shadow: 0 0 0 0 rgba(255, 179, 107, .4); } 70%, 100% { box-shadow: 0 0 0 14px rgba(255, 179, 107, 0); } }
+.cabecera nav .nav-avisos, .cabecera nav .nav-avisos:hover { color: var(--calido); border-color: rgba(255, 179, 107, .5); }
+.cabecera nav .nav-avisos:hover { background: var(--calido-suave); }
+.caja-novedades { background: linear-gradient(135deg, #3a2316, #1c1612); border-color: rgba(255, 179, 107, .3); }
+.caja-novedades .rotulo { color: var(--calido); }
+.fila-email .boton, .barra-nov .boton { background: var(--calido); color: #1c1612; }
+.fila-email .boton:hover, .barra-nov .boton:hover { background: #ffc48a; }
+.fila-email input:focus { outline-color: rgba(255, 179, 107, .55); }
+.consiente input { accent-color: var(--calido); }
+.barra-nov { border-color: rgba(255, 179, 107, .5); }
+
+@media (max-width: 860px) {
+  .escaparate { min-height: 0; }
+  .esc-contenido { padding: 120px 20px 36px; text-align: left; }
+  .esc-fondo { object-position: 62% 20%; }
+  .escaparate .acciones { justify-content: flex-start; }
+  .escaparate .aviso-nov { margin-left: 0; }
+  .vitrina { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tesela-txt { padding: 34px 10px 9px; }
+  .tesela-txt b { font-size: .95rem; }
+  .tesela-txt small { font-size: .74rem; }
+}

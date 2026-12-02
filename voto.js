@@ -40,6 +40,21 @@ const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
   const cuenta = {}; juegos.forEach((a) => { a.dataset.consola = consola(a); cuenta[a.dataset.consola] = (cuenta[a.dataset.consola] || 0) + 1; });
   const orden = ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Xbox 360"];
   const lista = Object.keys(cuenta).sort((a, b) => (orden.indexOf(a) + 99) % 99 - (orden.indexOf(b) + 99) % 99 || a.localeCompare(b));
+  // Vitrina: una tarjeta con imagen por juego, sacada de su ficha (mismo orden: del más antiguo al más nuevo)
+  const vitrina = $("#vitrina"), fichas = new Map();
+  if (vitrina) {
+    vitrina.innerHTML = juegos.map((a, i) => {
+      const img = a.querySelector(".galeria img")?.getAttribute("src") || a.querySelector(".galeria video")?.getAttribute("poster") || "";
+      const nuevo = i === juegos.length - 1;
+      const extra = a.querySelector(".etiquetas .destacado")?.textContent.trim() || "";
+      return `<a class="tesela" href="#${esc(a.id)}" data-id="${esc(a.id)}">
+        <img src="${esc(img)}" alt="" loading="lazy" width="640" height="480">
+        ${nuevo ? '<span class="tesela-chapa">Nuevo</span>' : ""}
+        <span class="tesela-txt"><b>${esc(a.querySelector("h3")?.textContent.trim() || a.id)}</b><small>${esc(a.dataset.consola)}${extra && extra.length < 22 ? " · " + esc(extra) : ""}</small></span>
+      </a>`;
+    }).join("");
+    vitrina.querySelectorAll(".tesela").forEach((t) => fichas.set(t.dataset.id, t));
+  }
   let actual = "Todas";
   caja.innerHTML = [["Todas", juegos.length], ...lista.map((c) => [c, cuenta[c]])]
     .map(([c, n]) => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === actual}">${esc(c)} <small>${n}</small></button>`).join("");
@@ -48,6 +63,7 @@ const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
     juegos.forEach((a) => {
       const ok = (actual === "Todas" || a.dataset.consola === actual) && (!q || clave(a.querySelector("h3")?.textContent + " " + a.id).includes(q));
       a.hidden = !ok; if (ok) vis++;
+      const t = fichas.get(a.id); if (t) t.hidden = !ok;
     });
     $("#sin-juegos").hidden = vis > 0;
   };
