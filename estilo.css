@@ -193,3 +193,58 @@ h3 { font-size: 1.45rem; margin: 8px 0 10px; font-weight: 600; }
 .novedades ul { margin: 8px 0 4px 18px; padding: 0; }
 .novedades li { margin: 3px 0; }
 .novedades p { margin: 6px 0 0; opacity: .85; }
+
+/* Filtro del catálogo */
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 6px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: .88rem; font-weight: 600; color: var(--suave); background: rgba(255, 255, 255, .04); border: 1px solid var(--borde2); border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.chips button small { color: var(--tenue); font-weight: 500; margin-left: 2px; }
+.chips button:hover { color: var(--texto); border-color: rgba(245, 197, 66, .4); }
+.chips button[aria-pressed="true"] { background: var(--acento); color: #14110a; border-color: var(--acento); }
+.chips button[aria-pressed="true"] small { color: #3d3410; }
+.chips-peq button { font-size: .78rem; padding: 4px 10px; }
+.filtros input, .cab-voto input { font: inherit; font-size: .92rem; color: var(--texto); background: var(--fondo2); border: 1px solid var(--borde2); border-radius: 10px; padding: 8px 12px; min-width: 220px; }
+.filtros input:focus, .cab-voto input:focus, .form-propuesta input:focus, .form-propuesta select:focus, .form-propuesta textarea:focus { outline: 2px solid rgba(245, 197, 66, .5); outline-offset: 1px; }
+.orden-nota { color: var(--tenue); font-size: .88rem; margin: 0 0 22px; }
+.vacio-filtro { color: var(--suave); background: var(--tarjeta); border: 1px dashed var(--borde2); border-radius: var(--radio); padding: 22px; text-align: center; }
+
+/* Votación y propuestas */
+.caja-voto { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; padding: 24px; margin-top: 26px; }
+.cab-voto { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+.cab-voto h3, .form-propuesta h3 { margin: 0; font-size: 1.2rem; }
+.cab-voto input { min-width: 0; width: 160px; padding: 6px 10px; }
+.candidatos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.candidato { background: var(--tarjeta2); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+.candidato:hover { border-color: var(--borde2); transform: translateY(-2px); }
+.candidato.elegido { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento) inset; }
+.cand-img { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.cand-img img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: pixelated; }
+.cand-img .num { position: absolute; left: 10px; top: 10px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: var(--acento); color: #14110a; font-family: var(--titulos); font-weight: 700; font-size: 1.4rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
+.cand-txt { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.cand-txt h4 { margin: 0; font-family: var(--titulos); font-size: 1.05rem; line-height: 1.3; }
+.cand-txt p { margin: 0; }
+.cand-txt .boton { margin-top: auto; text-align: center; justify-content: center; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 14px; border-radius: 10px; }
+.cand-txt .boton.secundario { border: 1px solid var(--borde2); }
+.barra { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .07); overflow: hidden; margin-top: 4px; }
+.barra i { display: block; height: 100%; background: var(--acento); min-width: 3px; border-radius: 4px; transition: width .5s; }
+.dos-propuestas { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0 26px; align-items: start; }
+.form-propuesta { display: flex; flex-direction: column; gap: 14px; }
+.form-propuesta label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem; }
+.form-propuesta label small { color: var(--tenue); font-weight: 400; }
+.form-propuesta input, .form-propuesta select, .form-propuesta textarea { font: inherit; font-weight: 400; color: var(--texto); background: var(--fondo2); border: 1px solid var(--borde2); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+.form-propuesta .boton { border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 12px; border-radius: 10px; }
+.form-propuesta .boton:disabled { opacity: .6; cursor: wait; }
+.propuestas { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; max-height: 470px; overflow-y: auto; }
+.propuestas li { display: flex; align-items: center; gap: 12px; background: var(--tarjeta2); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 10px; }
+.votos-prop { min-width: 38px; text-align: center; font-family: var(--titulos); color: var(--acento); font-size: 1.1rem; }
+.nom-prop { flex: 1; line-height: 1.35; }
+.nom-prop small { display: block; }
+.mas1 { font: inherit; font-weight: 700; font-size: .85rem; color: var(--acento); background: var(--acento-suave); border: 1px solid rgba(245, 197, 66, .35); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.mas1:hover:not(:disabled) { background: var(--acento); color: #14110a; }
+.mas1:disabled { color: var(--suave); background: transparent; border-color: var(--borde); cursor: default; }
+@media (max-width: 860px) {
+  .dos-propuestas { grid-template-columns: 1fr; }
+  .filtros input { width: 100%; }
+  .caja-voto { padding: 18px; }
+}
+.juego[hidden], [hidden] { display: none !important; }

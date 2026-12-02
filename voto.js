@@ -1,0 +1,189 @@
+// Filtro del catálogo por consola, votación del próximo juego y propuestas del público.
+// Votos y propuestas se envían a un formulario de Google (sin registrarse); los resultados se leen de su hoja publicada en CSV.
+const VOTO = {
+  form: "https://docs.google.com/forms/d/e/1FAIpQLScPLlFsrlYH12j5rLNJaWHCp9HGu8sSStE1AMFml26cblNJ_Q/formResponse",
+  campos: { tipo: "entry.98440694", juego: "entry.821009358", consola: "entry.1142195758", comentario: "entry.1134729666", nombre: "entry.572369646", votante: "entry.150271563" },
+  csv: "",  // hoja de respuestas publicada (Archivo → Compartir → Publicar en la Web → CSV)
+  votacion: {
+    id: "v1",
+    titulo: "Votación 1 · RPG tácticos sin traducir",
+    cierre: "2026-12-14",
+    opciones: [
+      { t: "Front Mission", c: "Nintendo DS · 2007", n: "Solo en inglés", img: "img/voto_front-mission-ds.webp" },
+      { t: "Super Robot Wars OG: The Moon Dwellers", c: "PS3 / PS4 · 2016", n: "Nunca salió en Europa", img: "img/voto_moon-dwellers.webp" },
+      { t: "Rainbow Moon", c: "PS3 / PS Vita · 2012", n: "Solo en inglés", img: "img/voto_rainbow-moon.webp" },
+      { t: "Hero's Saga: Laevatein Tactics", c: "Nintendo DS · 2009", n: "Solo en inglés", img: "img/voto_laevatein-tactics.webp" },
+      { t: "Brigandine: Grand Edition", c: "PlayStation · 2000", n: "Solo en japonés", img: "img/voto_brigandine.webp" },
+      { t: "Langrisser I & II", c: "PlayStation · 1997", n: "Versión de PS1 solo en japonés", img: "img/voto_langrisser.webp" },
+    ],
+  },
+  // propuestas que llegaron antes por GitHub (se suman a las de la web)
+  previas: [
+    { j: "Tales of Phantasia X", c: "PSP", v: 1 },
+    { j: "Marvel Ultimate Alliance", c: "PlayStation 2", v: 1 },
+    { j: "Dragon Quest V", c: "PlayStation 2", v: 1 },
+  ],
+  ocultas: [],  // propuestas retiradas a mano (ya traducidas, repetidas o inapropiadas), en minúsculas
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clave = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+
+// ---------- Catálogo: filtro por consola y buscador (el orden del HTML se respeta) ----------
+(() => {
+  const juegos = [...document.querySelectorAll("#juegos article.juego")];
+  const caja = $("#chips-consola"); if (!caja || !juegos.length) return;
+  const consola = (a) => a.querySelector(".etiquetas span")?.textContent.trim() || "Otras";
+  const cuenta = {}; juegos.forEach((a) => { a.dataset.consola = consola(a); cuenta[a.dataset.consola] = (cuenta[a.dataset.consola] || 0) + 1; });
+  const orden = ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Xbox 360"];
+  const lista = Object.keys(cuenta).sort((a, b) => (orden.indexOf(a) + 99) % 99 - (orden.indexOf(b) + 99) % 99 || a.localeCompare(b));
+  let actual = "Todas";
+  caja.innerHTML = [["Todas", juegos.length], ...lista.map((c) => [c, cuenta[c]])]
+    .map(([c, n]) => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === actual}">${esc(c)} <small>${n}</small></button>`).join("");
+  const aplica = () => {
+    const q = clave($("#buscar-juego").value); let vis = 0;
+    juegos.forEach((a) => {
+      const ok = (actual === "Todas" || a.dataset.consola === actual) && (!q || clave(a.querySelector("h3")?.textContent + " " + a.id).includes(q));
+      a.hidden = !ok; if (ok) vis++;
+    });
+    $("#sin-juegos").hidden = vis > 0;
+  };
+  caja.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    actual = b.dataset.c; caja.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); aplica();
+  });
+  $("#buscar-juego").addEventListener("input", aplica);
+})();
+
+// ---------- Envío al formulario ----------
+const votante = (() => { let id = lee("votante", null); if (!id) { id = (crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now()); guarda("votante", id); } return id; })();
+async function envia(datos) {
+  const cuerpo = new URLSearchParams();
+  for (const [k, v] of Object.entries({ ...datos, votante })) cuerpo.append(VOTO.campos[k], v ?? "");
+  // el formulario no permite leer la respuesta (no-cors): si la petición sale, se da por enviada
+  await fetch(VOTO.form, { method: "POST", mode: "no-cors", body: cuerpo });
+}
+
+// ---------- Lectura de resultados ----------
+function csv(texto) {
+  const filas = []; let f = [], c = "", q = false;
+  for (let i = 0; i < texto.length; i++) {
+    const ch = texto[i];
+    if (q) { if (ch === '"') { if (texto[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { f.push(c); c = ""; }
+    else if (ch === "\n") { f.push(c); filas.push(f); f = []; c = ""; } else if (ch !== "\r") c += ch;
+  }
+  if (c || f.length) { f.push(c); filas.push(f); }
+  return filas;
+}
+let RESP = [];
+async function cargaRespuestas() {
+  if (!VOTO.csv) return;
+  try {
+    const t = await fetch(VOTO.csv + (VOTO.csv.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 60000)).then((r) => r.text());
+    const [cab, ...filas] = csv(t);
+    const i = (n) => cab.findIndex((x) => x.trim().toLowerCase() === n);
+    const ix = { tipo: i("tipo"), juego: i("juego"), consola: i("consola"), comentario: i("comentario"), votante: i("votante") };
+    RESP = filas.map((f) => ({ tipo: f[ix.tipo], juego: f[ix.juego], consola: f[ix.consola], comentario: f[ix.comentario], votante: f[ix.votante] }));
+  } catch (e) { RESP = []; }
+}
+
+// ---------- Votación ----------
+const V = VOTO.votacion;
+const cerrada = () => new Date() > new Date(V.cierre + "T23:59:59");
+function recuento() {
+  const ultimo = {};  // un voto por persona (vale el último)
+  RESP.filter((r) => r.tipo === "voto" && r.comentario === V.id).forEach((r) => { ultimo[r.votante] = +r.juego; });
+  const mio = lee("voto_" + V.id, null);
+  if (mio) ultimo[votante] = mio;   // el voto propio cuenta ya aunque la hoja tarde unos minutos en actualizarse
+  const n = V.opciones.map(() => 0);
+  Object.values(ultimo).forEach((x) => { if (x >= 1 && x <= n.length) n[x - 1]++; });
+  return n;
+}
+function pintaVotacion() {
+  const cont = $("#candidatos"); if (!cont) return;
+  $("#voto-titulo").textContent = V.titulo;
+  const f = new Date(V.cierre + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+  $("#voto-cierre").textContent = cerrada() ? `Votación cerrada el ${f}` : `Abierta hasta el ${f}`;
+  const n = recuento(), tot = n.reduce((a, b) => a + b, 0), max = Math.max(1, ...n), mio = lee("voto_" + V.id, null);
+  const ver = !!mio || cerrada();
+  cont.innerHTML = V.opciones.map((o, k) => `
+    <article class="candidato${mio === k + 1 ? " elegido" : ""}">
+      <div class="cand-img"><img src="${o.img}" alt="${esc(o.t)}" loading="lazy" width="640" height="360"><span class="num">${k + 1}</span></div>
+      <div class="cand-txt">
+        <h4>${esc(o.t)}</h4>
+        <p class="mini">${esc(o.c)} · ${esc(o.n)}</p>
+        ${ver ? `<div class="barra"><i style="width:${(n[k] * 100) / max}%"></i></div><p class="mini"><b>${n[k]}</b> ${n[k] === 1 ? "voto" : "votos"}${tot ? ` · ${Math.round((n[k] * 100) / tot)} %` : ""}</p>` : ""}
+        ${cerrada() ? "" : `<button class="boton${mio === k + 1 ? "" : " secundario"}" type="button" data-voto="${k + 1}">${mio === k + 1 ? "✓ Tu voto" : mio ? "Cambiar mi voto" : "Votar"}</button>`}
+      </div>
+    </article>`).join("");
+}
+$("#candidatos")?.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-voto]"); if (!b || cerrada()) return;
+  const k = +b.dataset.voto; b.disabled = true; b.textContent = "Enviando…";
+  try {
+    await envia({ tipo: "voto", juego: String(k), consola: V.opciones[k - 1].c, comentario: V.id });
+    guarda("voto_" + V.id, k); pintaVotacion();
+  } catch (err) { b.disabled = false; b.textContent = "No se pudo enviar, reintenta"; }
+});
+
+// ---------- Propuestas ----------
+let filtroProp = "Todas";
+function propuestas() {
+  const g = {};
+  const suma = (j, c, quien, n = 1) => {
+    const k = clave(j); if (!k || k.length < 2 || VOTO.ocultas.includes(k) || /https?:|www\./i.test(j)) return;
+    g[k] ||= { j: j.trim().slice(0, 70), c: c || "", quienes: new Set(), extra: 0 };
+    if (quien) g[k].quienes.add(quien); else g[k].extra += n;
+    if (!g[k].c && c) g[k].c = c;
+  };
+  VOTO.previas.forEach((p) => suma(p.j, p.c, null, p.v));
+  RESP.filter((r) => r.tipo === "propuesta" || r.tipo === "apoyo").forEach((r) => suma(r.juego, r.consola, r.votante));
+  lee("apoyos", []).forEach((a) => suma(a.j, a.c, votante));
+  return Object.entries(g).map(([k, x]) => ({ k, j: x.j, c: x.c, v: x.quienes.size + x.extra, mio: x.quienes.has(votante) }))
+    .sort((a, b) => b.v - a.v || a.j.localeCompare(b.j));
+}
+function pintaPropuestas() {
+  const ol = $("#propuestas"); if (!ol) return;
+  const todas = propuestas();
+  const cons = [...new Set(todas.map((p) => p.c).filter(Boolean))].sort();
+  const chips = $("#chips-propuesta");
+  if (!cons.includes(filtroProp)) filtroProp = "Todas";
+  chips.innerHTML = ["Todas", ...cons].map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === filtroProp}">${esc(c)}</button>`).join("");
+  const q = clave($("#buscar-propuesta").value);
+  const vis = todas.filter((p) => (filtroProp === "Todas" || p.c === filtroProp) && (!q || p.k.includes(q))).slice(0, 25);
+  ol.innerHTML = vis.length ? vis.map((p) => `
+    <li><span class="votos-prop"><b>${p.v}</b></span><span class="nom-prop">${esc(p.j)}${p.c ? ` <small class="mini">${esc(p.c)}</small>` : ""}</span>
+    <button type="button" class="mas1" data-j="${esc(p.j)}" data-c="${esc(p.c)}" ${p.mio ? "disabled" : ""} aria-label="Apoyar ${esc(p.j)}">${p.mio ? "✓" : "+1"}</button></li>`).join("")
+    : `<li class="mini">Aún no hay propuestas${q || filtroProp !== "Todas" ? " con ese filtro" : ""}. ¡Sé el primero!</li>`;
+}
+$("#chips-propuesta")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filtroProp = b.dataset.c; pintaPropuestas(); });
+$("#buscar-propuesta")?.addEventListener("input", pintaPropuestas);
+$("#propuestas")?.addEventListener("click", async (e) => {
+  const b = e.target.closest(".mas1"); if (!b || b.disabled) return;
+  b.disabled = true;
+  try {
+    await envia({ tipo: "apoyo", juego: b.dataset.j, consola: b.dataset.c });
+    guarda("apoyos", [...lee("apoyos", []), { j: b.dataset.j, c: b.dataset.c }]); pintaPropuestas();
+  } catch (err) { b.disabled = false; }
+});
+$("#form-propuesta")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, est = $("#propuesta-estado"), bt = f.querySelector("button");
+  const j = f.juego.value.trim(), c = f.consola.value;
+  if (j.length < 2) return;
+  const ya = propuestas().find((p) => p.k === clave(j));
+  bt.disabled = true; bt.textContent = "Enviando…";
+  try {
+    await envia({ tipo: ya ? "apoyo" : "propuesta", juego: j, consola: c, comentario: f.comentario.value.trim() });
+    guarda("apoyos", [...lee("apoyos", []), { j: ya ? ya.j : j, c }]);
+    est.textContent = ya ? `«${ya.j}» ya estaba propuesto: te hemos sumado a su lista de apoyos. ¡Gracias!` : `¡Gracias! «${j}» ya está en la lista de propuestas.`;
+    f.reset(); pintaPropuestas();
+  } catch (err) { est.textContent = "No se pudo enviar. Revisa tu conexión y vuelve a intentarlo."; }
+  bt.disabled = false; bt.textContent = "Enviar propuesta";
+});
+
+(async () => { pintaVotacion(); pintaPropuestas(); await cargaRespuestas(); pintaVotacion(); pintaPropuestas(); })();
