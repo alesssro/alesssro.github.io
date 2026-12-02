@@ -29,6 +29,7 @@
     <a href="#operation-darkness">¡Novedades!</a>
     <a href="#juegos">Juegos</a>
     <a href="#votar">🗳️ Vota</a>
+    <a href="#novedades">📬 Avisos</a>
     <a href="#instalar">Cómo instalar</a>
     <a href="#preguntas">Preguntas</a>
     <a class="nav-apoyar" href="#apoyar">☕ Apoyar</a>
@@ -45,6 +46,7 @@
     <div class="acciones">
       <a class="boton" href="#juegos">Ver los juegos</a>
       <a class="boton secundario" href="#proyecto">Conoce el objetivo</a>
+      <a class="boton secundario" href="#novedades">📬 Avísame de las novedades</a>
     </div>
   </div>
 </section>
@@ -387,6 +389,26 @@
   </div>
 </section>
 
+<section id="novedades" class="sec-novedades">
+  <div class="caja-voto caja-novedades">
+    <div class="nov-txt">
+      <p class="rotulo">📬 Novedades por email</p>
+      <h2>Entérate el primero de cada nueva traducción</h2>
+      <p class="entradilla">Te avisamos cuando salga un juego nuevo, una versión corregida o empiece una votación. Como mucho un par de emails al mes y nada de publicidad.</p>
+    </div>
+    <form class="form-novedades" id="form-novedades" novalidate>
+      <label for="nov-email" class="oculto">Tu email</label>
+      <div class="fila-email">
+        <input type="email" id="nov-email" name="email" required maxlength="120" placeholder="tu@email.com" autocomplete="email">
+        <button class="boton" type="submit" id="nov-boton">Suscribirme</button>
+      </div>
+      <label class="consiente"><input type="checkbox" name="acepto" required> Acepto recibir emails de novedades de Traducciones Alesssro. Mi email no se publica ni se comparte con nadie y puedo darme de baja cuando quiera.</label>
+      <p class="mini" id="nov-estado" role="status"></p>
+      <p class="mini"><a href="#novedades" id="nov-baja">Darme de baja</a></p>
+    </form>
+  </div>
+</section>
+
 <section id="instalar" class="pasos">
   <p class="rotulo">Instalación</p>
   <h2>Cómo instalar un parche</h2>
@@ -419,6 +441,7 @@
   <details><summary>El parche dice que mi archivo no es la versión correcta</summary><p>Cada parche está hecho para una versión concreta del juego (región y revisión); la tienes indicada en su ficha. Comprueba también que el archivo no esté comprimido en <code>.zip</code>/<code>.7z</code>: descomprímelo primero. En los juegos de Nintendo DS sirve también la ROM «recortada» (<i>trimmed</i>); si te falló antes del 25 de noviembre, vuelve a descargar el parche.</p></details>
   <details><summary>¿En qué emuladores funciona?</summary><p>En los habituales: DuckStation (PS1), PCSX2 (PS2), RetroArch y los de EmuDeck en la Steam Deck. Los juegos de PS1 también funcionan en consolas portátiles como la Miyoo Mini.</p></details>
   <details><summary>Windows dice que el programa no es de confianza</summary><p>Es normal en programas pequeños que no están firmados. Pulsa «Más información» → «Ejecutar de todas formas».</p></details>
+  <details><summary>¿Qué hacéis con mi email si me suscribo a las novedades?</summary><p>Solo lo usamos para avisarte de nuevas traducciones, versiones y votaciones. Se guarda en un formulario privado de Google de la cuenta del proyecto, no se publica ni se comparte, y puedes darte de baja cuando quieras con el enlace «Darme de baja» de la sección de novedades o respondiendo a cualquiera de nuestros emails.</p></details>
   <details><summary>He encontrado un error de traducción</summary><p>¡Gracias! Avísame en <a href="https://github.com/alesssro/alesssro.github.io/issues/new/choose" target="_blank" rel="noopener">este formulario</a> o en el chat del directo con <b>!errata</b>, con una captura y lo corrijo en la siguiente versión.</p></details>
 </section>
 
@@ -428,7 +451,7 @@
   <p>Traducciones Alesssro · Traducciones hechas por fans.</p>
   <p><a href="https://ko-fi.com/alesssro" target="_blank" rel="noopener"><b>☕ Ayúdanos a traducir más videojuegos en Ko-fi</b></a></p>
   <p><a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener"><b>🔴 Directo en Twitch y YouTube cada día a las 21:00 (España) · 14:00 México · 17:00 Argentina</b></a></p>
-  <p><a href="https://www.youtube.com/@TraduccionesAlesssro" target="_blank" rel="noopener">Canal de YouTube</a> · <a href="https://www.tiktok.com/@traduccionesalesssro" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener">Twitch</a> · <a href="https://github.com/alesssro/alesssro.github.io/releases" target="_blank" rel="noopener">Todas las descargas</a> · <a href="#votar">Vota el próximo juego</a></p>
+  <p><a href="https://www.youtube.com/@TraduccionesAlesssro" target="_blank" rel="noopener">Canal de YouTube</a> · <a href="https://www.tiktok.com/@traduccionesalesssro" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener">Twitch</a> · <a href="https://github.com/alesssro/alesssro.github.io/releases" target="_blank" rel="noopener">Todas las descargas</a> · <a href="#votar">Vota el próximo juego</a> · <a href="#novedades">Novedades por email</a></p>
   <p class="legal">Todas las marcas y juegos pertenecen a sus respectivos dueños (Konami, Sunsoft, Atlus, Sting, Bandai Namco, Capcom, Square Enix…). Namco x Capcom parte de la traducción inglesa de TransGen.</p>
 </footer>
 

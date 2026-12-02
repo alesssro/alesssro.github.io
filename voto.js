@@ -187,3 +187,32 @@ $("#form-propuesta")?.addEventListener("submit", async (e) => {
 });
 
 (async () => { pintaVotacion(); pintaPropuestas(); await cargaRespuestas(); pintaVotacion(); pintaPropuestas(); })();
+
+// ---------- Novedades por email (formulario privado aparte: los emails NO van a la hoja pública de votos) ----------
+(() => {
+  const URL_NOV = "https://docs.google.com/forms/d/e/1FAIpQLSeq2eAVHLJ5wLM6VYLhlrpKUOnwQucuMHlALsp748XTyC5Vxw/formResponse";
+  const f = $("#form-novedades"); if (!f) return;
+  let baja = false;
+  const est = $("#nov-estado"), bt = $("#nov-boton"), ac = f.querySelector(".consiente");
+  const modo = () => {
+    bt.textContent = baja ? "Darme de baja" : "Suscribirme";
+    ac.hidden = baja; $("#nov-baja").textContent = baja ? "Quiero suscribirme" : "Darme de baja"; est.textContent = "";
+  };
+  $("#nov-baja").addEventListener("click", (e) => { e.preventDefault(); baja = !baja; modo(); f.email.focus(); });
+  if (lee("suscrito", false)) est.textContent = "✓ Ya estás suscrito desde este navegador.";
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { est.textContent = "Escribe un email válido."; f.email.focus(); return; }
+    if (!baja && !f.acepto.checked) { est.textContent = "Marca la casilla para aceptar recibir los emails."; return; }
+    bt.disabled = true; bt.textContent = "Enviando…";
+    try {
+      const cuerpo = new URLSearchParams({ "entry.681345803": email, "entry.958442120": (baja ? "baja" : "alta") + " · web" });
+      await fetch(URL_NOV, { method: "POST", mode: "no-cors", body: cuerpo });
+      guarda("suscrito", !baja);
+      est.textContent = baja ? "Hecho: te hemos dado de baja. Ya no recibirás más emails." : "¡Listo! Te avisaremos de cada novedad. Gracias por apoyar el proyecto.";
+      f.reset();
+    } catch (err) { est.textContent = "No se pudo enviar. Revisa tu conexión y vuelve a intentarlo."; }
+    bt.disabled = false; bt.textContent = baja ? "Darme de baja" : "Suscribirme";
+  });
+})();

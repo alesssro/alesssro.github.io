@@ -248,3 +248,19 @@ h3 { font-size: 1.45rem; margin: 8px 0 10px; font-weight: 600; }
   .caja-voto { padding: 18px; }
 }
 .juego[hidden], [hidden] { display: none !important; }
+
+/* Novedades por email */
+.caja-novedades { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; background: linear-gradient(135deg, rgba(245, 197, 66, .08), transparent 60%), var(--tarjeta); border-color: rgba(245, 197, 66, .25); }
+.caja-novedades h2 { margin: 6px 0 10px; }
+.caja-novedades .entradilla { margin: 0; }
+.form-novedades { display: flex; flex-direction: column; gap: 12px; }
+.fila-email { display: flex; gap: 10px; }
+.fila-email input { flex: 1; min-width: 0; font: inherit; color: var(--texto); background: var(--fondo2); border: 1px solid var(--borde2); border-radius: 10px; padding: 12px 14px; }
+.fila-email input:focus { outline: 2px solid rgba(245, 197, 66, .5); outline-offset: 1px; }
+.fila-email .boton { border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 12px 20px; border-radius: 10px; white-space: nowrap; }
+.fila-email .boton:disabled { opacity: .6; cursor: wait; }
+.consiente { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; color: var(--suave); line-height: 1.45; cursor: pointer; }
+.consiente input { margin-top: 3px; accent-color: var(--acento); flex: none; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.form-novedades .mini { margin: 0; }
+@media (max-width: 860px) { .caja-novedades { grid-template-columns: 1fr; gap: 18px; } .fila-email { flex-direction: column; } }
