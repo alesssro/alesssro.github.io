@@ -24,6 +24,7 @@ const VOTO = {
     { j: "Dragon Quest V", c: "PlayStation 2", v: 1 },
   ],
   ocultas: [],  // propuestas retiradas a mano (ya traducidas, repetidas o inapropiadas), en minúsculas
+  excluidos: ["4c74b528-8d39-41f4-abad-0e374f1323c0", "3aef3565-debf-4b90-9c61-5db2a5b15643", "e8d2eb39-93d2-4c01-be2f-6faa665cf2ce", "e9c8a70c-1e47-499a-8804-44abbe0069fe", "f035bca6-4470-4747-88cf-6d07ddde1496"],  // votantes de prueba (03/12 0:30-1:05), no cuentan en el recuento
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -155,7 +156,7 @@ const V = VOTO.votacion;
 const cerrada = () => new Date() > new Date(V.cierre + "T23:59:59");
 function recuento() {
   const ultimo = {};  // un voto por persona (vale el último)
-  RESP.filter((r) => r.tipo === "voto" && r.comentario === V.id).forEach((r) => { ultimo[r.votante] = +r.juego; });
+  RESP.filter((r) => r.tipo === "voto" && r.comentario === V.id && !VOTO.excluidos.includes(r.votante)).forEach((r) => { ultimo[r.votante] = +r.juego; });
   const mio = lee("voto_" + V.id, null);
   if (mio) ultimo[votante] = mio;   // el voto propio cuenta ya aunque la hoja tarde unos minutos en actualizarse
   const n = V.opciones.map(() => 0);
