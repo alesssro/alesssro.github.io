@@ -525,3 +525,24 @@ code { background: rgba(239, 230, 210, .07); border-radius: 3px; }
 .elegidos .nom-prop { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .elegidos .cuando { flex-basis: 100%; }
 .estado-eleg { font-family: var(--pixel); font-size: 1.1rem; color: var(--acento); border: 1px solid rgba(232, 176, 75, .4); border-radius: 4px; padding: 0 8px; white-space: nowrap; }
+
+/* ---- Ranking del público más vistoso ---- */
+.caja-ranking { border-color: rgba(232, 176, 75, .3); background: radial-gradient(ellipse at 100% 0%, rgba(232, 176, 75, .08), transparent 55%), var(--tarjeta); }
+.sello-publico { display: inline-flex; align-items: center; gap: 6px; font-family: var(--pixel); font-size: 1.1rem; letter-spacing: .06em; color: #0b0b0d; background: var(--acento); padding: 1px 10px; border-radius: 4px; margin-bottom: 6px; }
+.caja-ranking h3 { margin: 0; font-size: 1.35rem; }
+.rank-expl { margin: 8px 0 0; }
+.propuestas li { gap: 12px; padding: 10px 12px; }
+.puesto { min-width: 34px; text-align: center; font-family: var(--pixel); font-size: 1.5rem; color: var(--tenue); line-height: 1; }
+.podio .puesto { font-size: 1.7rem; }
+.votos-prop { display: flex; flex-direction: column; align-items: center; min-width: 46px; line-height: 1; }
+.votos-prop b { font-size: 1.35rem; }
+.votos-prop small { font-size: .7rem; color: var(--tenue); margin-top: 2px; font-family: Inter, system-ui, sans-serif; }
+.barra-prop { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: rgba(239, 230, 210, .07); overflow: hidden; }
+.barra-prop i { display: block; height: 100%; border-radius: 3px; background: var(--tenue); transition: width .6s ease; }
+.podio .barra-prop i { background: var(--acento); }
+.podio.p2 .barra-prop i { background: #c9c9cf; }
+.podio.p3 .barra-prop i { background: #c98a52; }
+.propuestas li.podio { border-color: rgba(239, 230, 210, .18); }
+.propuestas li.lider { border-color: rgba(232, 176, 75, .7); box-shadow: 0 0 0 1px rgba(232, 176, 75, .25), 0 6px 22px rgba(232, 176, 75, .08); padding: 14px 12px; }
+.propuestas li.lider .nom-prop { font-size: 1.08rem; font-weight: 600; }
+.va-primero { display: block; font-size: .78rem; font-weight: 500; color: var(--acento); margin-top: 2px; }

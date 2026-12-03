@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=VT323&display=swap">
-<link rel="stylesheet" href="estilo.css?v=20261203d">
+<link rel="stylesheet" href="estilo.css?v=20261203e">
 </head>
 <body>
 
@@ -428,8 +428,15 @@
       <button class="boton" type="submit">Enviar propuesta</button>
       <p class="mini" id="propuesta-estado" role="status">Antes de elegirla comprobamos que no tenga ya traducción al español.</p>
     </form>
-    <div class="caja-voto">
-      <div class="cab-voto"><h3>Ranking de la semana</h3><input type="search" id="buscar-propuesta" placeholder="Buscar…" aria-label="Buscar en las propuestas"></div>
+    <div class="caja-voto caja-ranking">
+      <div class="cab-voto">
+        <div>
+          <span class="sello-publico"><span aria-hidden="true">👥</span> ELECCIÓN DEL PÚBLICO</span>
+          <h3>Ranking de la semana</h3>
+        </div>
+        <input type="search" id="buscar-propuesta" placeholder="Buscar…" aria-label="Buscar en las propuestas">
+      </div>
+      <p class="mini rank-expl">Estos juegos los proponéis y votáis vosotros, no yo. El n.º 1 del domingo queda elegido como <b>traducción del público</b>.</p>
       <p class="cuenta-atras" id="cuenta-atras"></p>
       <div class="chips chips-peq" id="chips-propuesta" role="group" aria-label="Filtrar propuestas por consola"></div>
       <ol class="propuestas" id="propuestas"><li class="mini">Cargando propuestas…</li></ol>
@@ -516,6 +523,6 @@
 </div>
 
 <script src="sitio.js?v=20261203d"></script>
-<script src="voto.js?v=20261203d"></script>
+<script src="voto.js?v=20261203e"></script>
 </body>
 </html>

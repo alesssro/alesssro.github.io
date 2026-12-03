@@ -263,9 +263,16 @@ function pintaPropuestas() {
   chips.innerHTML = ["Todas", ...cons].map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === filtroProp}">${esc(c)}</button>`).join("");
   const q = clave($("#buscar-propuesta").value);
   const vis = todas.filter((p) => (filtroProp === "Todas" || p.c === filtroProp) && (!q || p.k.includes(q))).slice(0, 25);
-  ol.innerHTML = vis.length ? vis.map((p) => `
-    <li${p === todas[0] && p.v > 0 ? ' class="lider"' : ""}><span class="votos-prop"><b>${p.v}</b></span><span class="nom-prop">${esc(p.j)}${p.c ? ` <small class="mini">${esc(p.c)}</small>` : ""}</span>
-    <button type="button" class="mas1" data-j="${esc(p.j)}" data-c="${esc(p.c)}" ${p.mio ? "disabled" : ""} aria-label="Apoyar ${esc(p.j)}">${p.mio ? "✓" : "+1"}</button></li>`).join("")
+  const maxV = Math.max(1, todas[0]?.v || 1), medalla = ["🥇", "🥈", "🥉"];
+  ol.innerHTML = vis.length ? vis.map((p) => {
+    const pos = todas.indexOf(p) + 1, top = pos <= 3 && p.v > 0;
+    return `
+    <li class="${top ? `podio p${pos}` : ""}${pos === 1 && p.v > 0 ? " lider" : ""}">
+    <span class="puesto" aria-label="Puesto ${pos}">${top ? medalla[pos - 1] : pos}</span>
+    <span class="nom-prop">${esc(p.j)}${p.c ? ` <small class="mini">${esc(p.c)}</small>` : ""}${pos === 1 && p.v > 0 ? '<small class="va-primero">Si sigue 1.º el domingo, queda elegido</small>' : ""}
+      <span class="barra-prop" aria-hidden="true"><i style="width:${Math.round((p.v * 100) / maxV)}%"></i></span></span>
+    <span class="votos-prop"><b>${p.v}</b><small>${p.v === 1 ? "voto" : "votos"}</small></span>
+    <button type="button" class="mas1" data-j="${esc(p.j)}" data-c="${esc(p.c)}" ${p.mio ? "disabled" : ""} aria-label="Apoyar ${esc(p.j)}">${p.mio ? "✓" : "+1"}</button></li>`; }).join("")
     : `<li class="mini">Aún no hay propuestas${q || filtroProp !== "Todas" ? " con ese filtro" : ""}. ¡Sé el primero!</li>`;
 }
 $("#chips-propuesta")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filtroProp = b.dataset.c; pintaPropuestas(); });
