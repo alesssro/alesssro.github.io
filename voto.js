@@ -40,31 +40,74 @@ const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
   const cuenta = {}; juegos.forEach((a) => { a.dataset.consola = consola(a); cuenta[a.dataset.consola] = (cuenta[a.dataset.consola] || 0) + 1; });
   const orden = ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Xbox 360"];
   const lista = Object.keys(cuenta).sort((a, b) => (orden.indexOf(a) + 99) % 99 - (orden.indexOf(b) + 99) % 99 || a.localeCompare(b));
-  // Vitrina: una tarjeta con imagen por juego, sacada de su ficha (mismo orden: del más antiguo al más nuevo)
-  const vitrina = $("#vitrina"), fichas = new Map();
-  if (vitrina) {
+  // Menú de consola (diseño A): lista de juegos a la izquierda y, a la derecha, la ficha del elegido.
+  // Las fichas completas se mueven a la «pantalla»; solo se ve la seleccionada (sin JS se ven todas seguidas).
+  const vitrina = $("#vitrina"), pantalla = $("#pantalla"), fichas = new Map();
+  const corto = { "PlayStation": "PS1", "PlayStation 2": "PS2", "Nintendo DS": "DS", "Xbox 360": "X360" };
+  const anio = { "vandal-hearts": "1996", "eternal-eyes": "2000", "stella-deus": "2004", "namco-x-capcom": "2005", "knights-in-the-nightmare": "2008",
+    "grand-knights-history": "2011", "el-estigma-de-la-sirena": "JAPÓN", "front-mission-3": "1999", "valkyrie-profile-covenant": "2008",
+    "rondo-of-swords": "2007", "operation-darkness": "2007" };
+  let elegido = null;
+  const elige = (id, foco) => {
+    const a = juegos.find((x) => x.id === id); if (!a) return;
+    elegido = id;
+    juegos.forEach((x) => x.classList.toggle("activo", x === a));
+    fichas.forEach((b, k) => { b.setAttribute("aria-selected", k === id); b.tabIndex = k === id ? 0 : -1; });
+    if (foco) fichas.get(id)?.focus();
+  };
+  if (vitrina && pantalla) {
     vitrina.innerHTML = juegos.map((a, i) => {
-      const img = a.querySelector(".galeria img")?.getAttribute("src") || a.querySelector(".galeria video")?.getAttribute("poster") || "";
-      const nuevo = i === juegos.length - 1;
-      const extra = a.querySelector(".etiquetas .destacado")?.textContent.trim() || "";
-      return `<a class="tesela" href="#${esc(a.id)}" data-id="${esc(a.id)}">
-        <img src="${esc(img)}" alt="" loading="lazy" width="640" height="480">
-        ${nuevo ? '<span class="tesela-chapa">Nuevo</span>' : ""}
-        <span class="tesela-txt"><b>${esc(a.querySelector("h3")?.textContent.trim() || a.id)}</b><small>${esc(a.dataset.consola)}${extra && extra.length < 22 ? " · " + esc(extra) : ""}</small></span>
-      </a>`;
+      const nombre = a.querySelector("h3")?.textContent.trim() || a.id;
+      const extra = a.querySelector(".etiquetas .destacado")?.textContent || "";
+      const chapa = i === juegos.length - 1 ? '<small class="chapa-nuevo">NUEVO</small>'
+        : /doblad/i.test(extra) && !/narraci/i.test(extra) ? '<small class="chapa">DOBLADO</small>' : "";
+      return `<li><button type="button" class="fila" role="option" data-id="${esc(a.id)}" aria-selected="false" tabindex="-1">
+        <span class="cursor" aria-hidden="true">▶</span><span class="nom">${esc(nombre)} ${chapa}</span>
+        <span class="meta">${esc(corto[a.dataset.consola] || a.dataset.consola)} · ${esc(anio[a.id] || "")}</span></button></li>`;
     }).join("");
-    vitrina.querySelectorAll(".tesela").forEach((t) => fichas.set(t.dataset.id, t));
+    vitrina.setAttribute("role", "listbox");
+    vitrina.querySelectorAll(".fila").forEach((b) => fichas.set(b.dataset.id, b));
+    juegos.forEach((a) => pantalla.appendChild(a));
+    document.getElementById("consola").classList.add("con-js");
+    vitrina.addEventListener("click", (e) => {
+      const b = e.target.closest(".fila"); if (!b) return;
+      elige(b.dataset.id);
+      history.replaceState(null, "", "#" + b.dataset.id);
+      if (matchMedia("(max-width: 860px)").matches) pantalla.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // Flechas arriba/abajo para moverse por la lista, como en el menú de una consola
+    vitrina.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const vis = [...fichas.values()].filter((b) => !b.closest("li").hidden);
+      const i = vis.findIndex((b) => b.dataset.id === elegido);
+      const sig = vis[Math.max(0, Math.min(vis.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))];
+      if (sig) { e.preventDefault(); elige(sig.dataset.id, true); history.replaceState(null, "", "#" + sig.dataset.id); }
+    });
+    // Enlaces a una ficha (#operation-darkness, ¡Novedades!…): se elige y se baja hasta la consola
+    const porHash = (salta) => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!fichas.has(id)) return false;
+      elige(id);
+      if (salta) requestAnimationFrame(() => document.getElementById("consola").scrollIntoView({ behavior: "smooth", block: "start" }));
+      return true;
+    };
+    window.addEventListener("hashchange", () => porHash(true));
+    if (!porHash(true)) elige(juegos[juegos.length - 1].id);
   }
   let actual = "Todas";
   caja.innerHTML = [["Todas", juegos.length], ...lista.map((c) => [c, cuenta[c]])]
     .map(([c, n]) => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === actual}">${esc(c)} <small>${n}</small></button>`).join("");
   const aplica = () => {
     const q = clave($("#buscar-juego").value); let vis = 0;
+    const visibles = [];
     juegos.forEach((a) => {
       const ok = (actual === "Todas" || a.dataset.consola === actual) && (!q || clave(a.querySelector("h3")?.textContent + " " + a.id).includes(q));
-      a.hidden = !ok; if (ok) vis++;
-      const t = fichas.get(a.id); if (t) t.hidden = !ok;
+      a.hidden = !ok; if (ok) { vis++; visibles.push(a.id); }
+      const t = fichas.get(a.id); if (t) t.closest("li").hidden = !ok;
     });
+    // si el juego elegido ha quedado fuera del filtro, se elige el más reciente de los que quedan
+    if (fichas.size && visibles.length && !visibles.includes(elegido)) elige(visibles[visibles.length - 1]);
+    $("#consola")?.toggleAttribute("hidden", vis === 0);
     $("#sin-juegos").hidden = vis > 0;
   };
   caja.addEventListener("click", (e) => {

@@ -13,12 +13,12 @@
 <meta property="og:url" content="https://alesssro.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=20261203">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=VT323&display=swap">
+<link rel="stylesheet" href="estilo.css?v=20261203c">
 </head>
 <body>
 
@@ -38,42 +38,48 @@
 
 <main>
 
-<section id="inicio" class="escaparate">
-  <img class="esc-fondo" src="img/portada_od.webp" alt="" width="1600" height="897" fetchpriority="high">
-  <div class="esc-contenido">
-    <p class="esc-lema">Grandes clásicos de consola, ahora en español</p>
-    <span class="esc-chapa">Nuevo · Xbox 360</span>
-    <h1>Operation Darkness, por fin en español</h1>
-    <p class="entradilla">Segunda Guerra Mundial, hombres lobo y vampiros: el RPG táctico de Success y Atlus traducido entero. Gratis, con un instalador de dos clics, para tu PC, tu Steam Deck o tu consola.</p>
+<section id="inicio" class="portada-a">
+  <div class="pa-txt">
+    <p class="pa-start">▶ PRESS START · TRADUCCIONES DE FANS</p>
+    <h1>Los clásicos que nunca llegaron en español. <span>Ahora sí.</span></h1>
+    <p class="entradilla">RPG tácticos de PS1, PS2, PSP, DS y Xbox 360 traducidos enteros: diálogos, menús, gráficos y hasta doblaje. Gratis y con un instalador de dos clics, para tu PC, tu Steam Deck o tu consola.</p>
     <div class="acciones">
-      <a class="boton" href="#operation-darkness">Descargar el parche</a>
-      <a class="boton secundario" href="#juegos">Ver los 11 juegos</a>
+      <a class="boton" href="#juegos">Ver los 11 juegos</a>
+      <a class="boton secundario" href="#operation-darkness">Descargar el último parche</a>
     </div>
     <a class="aviso-nov" href="#novedades">
       <span class="aviso-nov-ico" aria-hidden="true">📬</span>
       <span class="aviso-nov-txt"><b>Avísame de las novedades</b><small>Cada traducción nueva en tu email · gratis y sin spam</small></span>
       <span class="aviso-nov-flecha" aria-hidden="true">→</span>
     </a>
+    <div class="cifras" aria-label="El proyecto en cifras">
+      <div><b>+70.000</b><span>textos traducidos</span></div>
+      <div><b>11</b><span>juegos completos</span></div>
+      <div><b>2 clics</b><span>para instalar</span></div>
+      <div><b>0 €</b><span>siempre gratis</span></div>
+    </div>
   </div>
-</section>
-
-<section class="cifras" aria-label="El proyecto en cifras">
-  <div><b>+70.000</b><span>textos traducidos</span></div>
-  <div><b>11</b><span>juegos completos</span></div>
-  <div><b>2 clics</b><span>para instalar</span></div>
-  <div><b>0 €</b><span>gratis, siempre</span></div>
+  <a class="pa-ultimo" href="#operation-darkness" aria-label="Último parche: Operation Darkness para Xbox 360">
+    <span class="scan"><img src="img/portada_od.webp" alt="Operation Darkness en español" width="1600" height="897" fetchpriority="high"></span>
+    <span class="pa-pie"><span class="pa-luz">● ÚLTIMO PARCHE</span><span>OPERATION DARKNESS · XBOX 360 · v1.1</span></span>
+  </a>
 </section>
 
 <section id="juegos">
-  <p class="rotulo">Catálogo</p>
-  <h2>Juegos traducidos</h2>
-
-  <div class="filtros" id="filtros">
-    <div class="chips" id="chips-consola" role="group" aria-label="Filtrar por consola"></div>
-    <input type="search" id="buscar-juego" placeholder="Buscar un juego…" aria-label="Buscar un juego">
+  <div class="cab-juegos">
+    <div>
+      <p class="rotulo">Memory Card · Ranura 1</p>
+      <h2>Juegos traducidos</h2>
+    </div>
+    <div class="filtros" id="filtros">
+      <div class="chips" id="chips-consola" role="group" aria-label="Filtrar por consola"></div>
+      <input type="search" id="buscar-juego" placeholder="Buscar un juego…" aria-label="Buscar un juego">
+    </div>
   </div>
-  <div class="vitrina" id="vitrina" aria-label="Todos los juegos"></div>
-  <p class="orden-nota">Debajo, la ficha completa de cada juego con sus descargas, del primero que tradujimos al más reciente · <a href="#operation-darkness">Ir al último ↓</a></p>
+  <div class="consola" id="consola">
+    <ol class="lista-juegos" id="vitrina" aria-label="Elige un juego"></ol>
+    <div class="pantalla" id="pantalla" aria-live="polite"></div>
+  </div>
   <p class="vacio-filtro" id="sin-juegos" hidden>No hay juegos con ese filtro. ¿Echas uno en falta? <a href="#votar">Propónlo aquí</a>.</p>
 
   <article class="juego" id="vandal-hearts">
@@ -358,7 +364,7 @@
 </section>
 
 <section id="votar" class="votar">
-  <p class="rotulo">Tú decides</p>
+  <p class="rotulo">Selecciona tu próximo juego</p>
   <h2>Vota el próximo juego que traduciremos</h2>
   <p class="entradilla">Sin registrarte y en un clic. Elige tu favorito de la votación abierta o propón el juego que quieres jugar en español: los más pedidos entran en la siguiente votación.</p>
 
@@ -399,7 +405,7 @@
 <section id="novedades" class="sec-novedades">
   <div class="caja-voto caja-novedades">
     <div class="nov-txt">
-      <p class="rotulo">📬 Novedades por email</p>
+      <p class="rotulo">Guardar partida · Novedades</p>
       <h2>Entérate el primero de cada nueva traducción</h2>
       <p class="entradilla">Te avisamos cuando salga un juego nuevo, una versión corregida o empiece una votación. Como mucho un par de emails al mes y nada de publicidad.</p>
     </div>
@@ -455,7 +461,7 @@
 </main>
 
 <footer class="pie">
-  <p>Traducciones Alesssro · Traducciones hechas por fans.</p>
+  <p class="pie-marca">TRADUCCIONES ALESSSRO · HECHO CON IA Y REVISADO A MANO</p>
   <p><a href="https://ko-fi.com/alesssro" target="_blank" rel="noopener"><b>☕ Ayúdanos a traducir más videojuegos en Ko-fi</b></a></p>
   <p><a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener"><b>🔴 Directo en Twitch y YouTube cada día a las 21:00 (España) · 14:00 México · 17:00 Argentina</b></a></p>
   <p><a href="https://www.youtube.com/@TraduccionesAlesssro" target="_blank" rel="noopener">Canal de YouTube</a> · <a href="https://www.tiktok.com/@traduccionesalesssro" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener">Twitch</a> · <a href="https://github.com/alesssro/alesssro.github.io/releases" target="_blank" rel="noopener">Todas las descargas</a> · <a href="#votar">Vota el próximo juego</a> · <a href="#novedades">Novedades por email</a></p>
@@ -469,6 +475,6 @@
 </div>
 
 <script src="sitio.js?v=20261203b"></script>
-<script src="voto.js?v=20261203"></script>
+<script src="voto.js?v=20261203c"></script>
 </body>
 </html>
