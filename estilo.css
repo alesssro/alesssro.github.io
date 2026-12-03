@@ -506,3 +506,22 @@ code { background: rgba(239, 230, 210, .07); border-radius: 3px; }
   .marca { font-size: .86rem; }
   .marca img { width: 28px; height: 28px; }
 }
+
+/* ---- Dos listas: la mía (RPG tácticos, sin votación) y la del público (elegido semanal) ---- */
+.mi-lista .en-marcha { border-color: rgba(232, 176, 75, .45); background: linear-gradient(135deg, rgba(232, 176, 75, .09), transparent 60%), var(--tarjeta); }
+.en-marcha h3 { margin: 4px 0 2px; font-family: var(--titulos); font-size: 1.7rem; }
+.en-marcha p { margin: 6px 0 0; max-width: 70ch; }
+.em-luz { font-family: var(--pixel); font-size: 1.25rem; letter-spacing: .05em; color: var(--acento); margin: 0; }
+.em-luz span { color: var(--nuevo); animation: latido 1.6s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .em-luz span { animation: none; } }
+.lista-nota { margin: -4px 0 14px; }
+.cuenta-atras { margin: 10px 0 4px; padding: 8px 12px; border: 1px dashed var(--borde2); border-radius: var(--radio); font-size: .92rem; color: var(--suave); }
+.cuenta-atras b { color: var(--texto); }
+.propuestas li.lider { border-color: rgba(232, 176, 75, .55); background: linear-gradient(90deg, rgba(232, 176, 75, .1), transparent 70%), var(--tarjeta2); }
+.elegidos { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.elegidos li { display: flex; align-items: center; gap: 12px; background: var(--tarjeta2); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; }
+.elegidos .trofeo { color: var(--acento); font-size: 1.2rem; min-width: 24px; text-align: center; }
+.elegidos .nom-prop { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.elegidos .cuando { flex-basis: 100%; }
+.estado-eleg { font-family: var(--pixel); font-size: 1.1rem; color: var(--acento); border: 1px solid rgba(232, 176, 75, .4); border-radius: 4px; padding: 0 8px; white-space: nowrap; }

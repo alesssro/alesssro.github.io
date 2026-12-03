@@ -1,4 +1,4 @@
-// Filtro del catálogo por consola, votación del próximo juego y propuestas del público.
+// Filtro del catálogo por consola, votación de mi lista (hasta el 14/12) y lista del público (propuestas y elegido semanal).
 // Votos y propuestas se envían a un formulario de Google (sin registrarse); los resultados se leen de su hoja publicada en CSV.
 const VOTO = {
   form: "https://docs.google.com/forms/d/e/1FAIpQLScPLlFsrlYH12j5rLNJaWHCp9HGu8sSStE1AMFml26cblNJ_Q/formResponse",
@@ -6,16 +6,21 @@ const VOTO = {
   csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAApUczNFuseHWG2ZdMSpJ512Mup1z3Kf4VygiYrT5L5TV0nflcnbDbU5suT_z0TsSQhw-T6zl4eNT/pub?gid=441157856&single=true&output=csv",  // hoja de respuestas publicada (Archivo → Compartir → Publicar en la Web → CSV)
   votacion: {
     id: "v1",
-    titulo: "Votación 1 · RPG tácticos sin traducir",
+    titulo: "Posibles próximas traducciones",
     cierre: "2026-12-14",
     opciones: [
-      { t: "Front Mission", c: "Nintendo DS · 2007", n: "Solo en inglés", img: "img/voto_front-mission-ds.webp" },
+      { t: "Front Mission", c: "Nintendo DS · 2007", n: "Solo en inglés", img: "img/voto_front-mission-ds.webp", hecho: true },  // traducido (03/12): no se muestra, pero se conserva para no mover los números
       { t: "Super Robot Wars OG: The Moon Dwellers", c: "PS3 / PS4 · 2016", n: "Nunca salió en Europa", img: "img/voto_moon-dwellers.webp" },
       { t: "Rainbow Moon", c: "PS3 / PS Vita · 2012", n: "Solo en inglés", img: "img/voto_rainbow-moon.webp" },
       { t: "Hero's Saga: Laevatein Tactics", c: "Nintendo DS · 2009", n: "Solo en inglés", img: "img/voto_laevatein-tactics.webp" },
       { t: "Brigandine: Grand Edition", c: "PlayStation · 2000", n: "Solo en japonés", img: "img/voto_brigandine.webp" },
       { t: "Langrisser I & II", c: "PlayStation · 1997", n: "Versión de PS1 solo en japonés", img: "img/voto_langrisser.webp" },
     ],
+  },
+  // Lista del público: cada domingo a las 23:59 (hora de España) el más votado queda elegido (se calcula solo con la hoja).
+  publico: {
+    primerCorte: [2026, 12, 6],   // primer domingo de elección
+    estado: {},                   // estado de cada elegido, p. ej. { "mega man x command mission": "En traducción" }
   },
   // propuestas que llegaron antes por GitHub (se suman a las de la web)
   previas: [
@@ -47,7 +52,7 @@ const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
   const corto = { "PlayStation": "PS1", "PlayStation 2": "PS2", "Nintendo DS": "DS", "Xbox 360": "X360" };
   const anio = { "vandal-hearts": "1996", "eternal-eyes": "2000", "stella-deus": "2004", "namco-x-capcom": "2005", "knights-in-the-nightmare": "2008",
     "grand-knights-history": "2011", "el-estigma-de-la-sirena": "JAPÓN", "front-mission-3": "1999", "valkyrie-profile-covenant": "2008",
-    "rondo-of-swords": "2007", "operation-darkness": "2007" };
+    "rondo-of-swords": "2007", "operation-darkness": "2007", "front-mission-ds": "2007" };
   let elegido = null;
   const elige = (id, foco) => {
     const a = juegos.find((x) => x.id === id); if (!a) return;
@@ -140,14 +145,28 @@ function csv(texto) {
   return filas;
 }
 let RESP = [];
+// Fechas como «hora de España sin zona» (milisegundos), para comparar la hoja (d/m/aaaa h:mm:ss) con los cortes semanales.
+function fecha(s) { const m = /(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):(\d+)/.exec(s || ""); return m ? Date.UTC(+m[3], m[2] - 1, +m[1], +m[4], +m[5], +m[6]) : 0; }
+function ahoraEspana() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+}
+const SEMANA = 7 * 864e5;
+function cortes() {  // cortes ya pasados y el siguiente
+  const [a, m, d] = VOTO.publico.primerCorte, ahora = ahoraEspana(), hechos = [];
+  let c = Date.UTC(a, m - 1, d, 23, 59, 59);
+  while (c <= ahora) { hechos.push(c); c += SEMANA; }
+  return { hechos, siguiente: c, ahora };
+}
 async function cargaRespuestas() {
   if (!VOTO.csv) return;
   try {
     const t = await fetch(VOTO.csv + (VOTO.csv.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 60000)).then((r) => r.text());
     const [cab, ...filas] = csv(t);
     const i = (n) => cab.findIndex((x) => x.trim().toLowerCase() === n);
-    const ix = { tipo: i("tipo"), juego: i("juego"), consola: i("consola"), comentario: i("comentario"), votante: i("votante") };
-    RESP = filas.map((f) => ({ tipo: f[ix.tipo], juego: f[ix.juego], consola: f[ix.consola], comentario: f[ix.comentario], votante: f[ix.votante] }));
+    const ix = { ts: i("marca temporal"), tipo: i("tipo"), juego: i("juego"), consola: i("consola"), comentario: i("comentario"), votante: i("votante") };
+    RESP = filas.map((f) => ({ ts: fecha(f[ix.ts]), tipo: f[ix.tipo], juego: f[ix.juego], consola: f[ix.consola], comentario: f[ix.comentario], votante: f[ix.votante] }));
   } catch (e) { RESP = []; }
 }
 
@@ -171,7 +190,7 @@ function pintaVotacion() {
   const n = recuento(), tot = n.reduce((a, b) => a + b, 0), max = Math.max(1, ...n), mio = lee("voto_" + V.id, null);
   const ver = !!mio || cerrada();
   cont.innerHTML = V.opciones.map((o, k) => `
-    <article class="candidato${mio === k + 1 ? " elegido" : ""}">
+    ${o.hecho ? "" : `<article class="candidato${mio === k + 1 ? " elegido" : ""}">
       <div class="cand-img"><img src="${o.img}" alt="${esc(o.t)}" loading="lazy" width="640" height="360"><span class="num">${k + 1}</span></div>
       <div class="cand-txt">
         <h4>${esc(o.t)}</h4>
@@ -179,7 +198,7 @@ function pintaVotacion() {
         ${ver ? `<div class="barra"><i style="width:${(n[k] * 100) / max}%"></i></div><p class="mini"><b>${n[k]}</b> ${n[k] === 1 ? "voto" : "votos"}${tot ? ` · ${Math.round((n[k] * 100) / tot)} %` : ""}</p>` : ""}
         ${cerrada() ? "" : `<button class="boton${mio === k + 1 ? "" : " secundario"}" type="button" data-voto="${k + 1}">${mio === k + 1 ? "✓ Tu voto" : mio ? "Cambiar mi voto" : "Votar"}</button>`}
       </div>
-    </article>`).join("");
+    </article>`}`).join("");
 }
 $("#candidatos")?.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-voto]"); if (!b || cerrada()) return;
@@ -192,23 +211,52 @@ $("#candidatos")?.addEventListener("click", async (e) => {
 
 // ---------- Propuestas ----------
 let filtroProp = "Todas";
-function propuestas() {
+// Ranking de propuestas hasta un momento dado (por defecto, ahora), sin los juegos ya elegidos.
+function propuestas(hasta = Infinity, fuera = new Set()) {
   const g = {};
-  const suma = (j, c, quien, n = 1) => {
-    const k = clave(j); if (!k || k.length < 2 || VOTO.ocultas.includes(k) || /https?:|www\./i.test(j)) return;
-    g[k] ||= { j: j.trim().slice(0, 70), c: c || "", quienes: new Set(), extra: 0 };
+  const suma = (j, c, quien, n = 1, t = 0) => {
+    const k = clave(j); if (!k || k.length < 2 || fuera.has(k) || VOTO.ocultas.includes(k) || /https?:|www\./i.test(j)) return;
+    g[k] ||= { j: j.trim().slice(0, 70), c: c || "", quienes: new Set(), extra: 0, t: Infinity };
     if (quien) g[k].quienes.add(quien); else g[k].extra += n;
     if (!g[k].c && c) g[k].c = c;
+    if (t) g[k].t = Math.min(g[k].t, t);
   };
   VOTO.previas.forEach((p) => suma(p.j, p.c, null, p.v));
-  RESP.filter((r) => r.tipo === "propuesta" || r.tipo === "apoyo").forEach((r) => suma(r.juego, r.consola, r.votante));
-  lee("apoyos", []).forEach((a) => suma(a.j, a.c, votante));
-  return Object.entries(g).map(([k, x]) => ({ k, j: x.j, c: x.c, v: x.quienes.size + x.extra, mio: x.quienes.has(votante) }))
-    .sort((a, b) => b.v - a.v || a.j.localeCompare(b.j));
+  RESP.filter((r) => (r.tipo === "propuesta" || r.tipo === "apoyo") && !VOTO.excluidos.includes(r.votante) && (r.ts || 0) <= hasta)
+    .forEach((r) => suma(r.juego, r.consola, r.votante, 1, r.ts));
+  if (hasta === Infinity) lee("apoyos", []).forEach((a) => suma(a.j, a.c, votante));
+  // empate: gana el que se propuso antes
+  return Object.entries(g).map(([k, x]) => ({ k, j: x.j, c: x.c, v: x.quienes.size + x.extra, mio: x.quienes.has(votante), t: x.t }))
+    .sort((a, b) => b.v - a.v || a.t - b.t || a.j.localeCompare(b.j));
+}
+// Elegidos: en cada domingo pasado, el primero del ranking de ese momento (sin contar los elegidos antes).
+function elegidos() {
+  const lista = [], fuera = new Set();
+  for (const c of cortes().hechos) {
+    const top = propuestas(c, fuera)[0];
+    if (top && top.v > 0) { lista.push({ ...top, corte: c }); fuera.add(top.k); }
+  }
+  return { lista, fuera };
+}
+const diaCorte = (c) => new Date(c).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+function pintaElegidos(el) {
+  const ol = $("#elegidos"); if (!ol) return;
+  const { siguiente } = cortes();
+  ol.innerHTML = el.lista.length ? el.lista.slice().reverse().map((p) => `
+    <li><span class="trofeo" aria-hidden="true">★</span><span class="nom-prop"><b>${esc(p.j)}</b>${p.c ? ` <small class="mini">${esc(p.c)}</small>` : ""}<small class="mini cuando">Elegido el ${diaCorte(p.corte)} con ${p.v} ${p.v === 1 ? "voto" : "votos"}</small></span>
+    <span class="estado-eleg">${esc(VOTO.publico.estado[p.k] || "En cola")}</span></li>`).join("")
+    : `<li class="mini">Todavía no hay ninguno: el primero se elige el ${diaCorte(siguiente)} a las 23:59. ¡Propón el tuyo o apoya uno de la lista!</li>`;
+}
+function pintaCuenta() {
+  const e = $("#cuenta-atras"); if (!e) return;
+  const { siguiente, ahora } = cortes(), r = Math.max(0, siguiente - ahora);
+  const d = Math.floor(r / 864e5), h = Math.floor((r % 864e5) / 36e5), m = Math.floor((r % 36e5) / 6e4);
+  e.innerHTML = `⏳ ${cortes().hechos.length ? "El próximo" : "El primero"} se elige el <b>${diaCorte(siguiente)} a las 23:59</b> · quedan ${d ? d + " d " : ""}${h} h ${m} min`;
 }
 function pintaPropuestas() {
   const ol = $("#propuestas"); if (!ol) return;
-  const todas = propuestas();
+  const el = elegidos(); pintaElegidos(el); pintaCuenta();
+  const todas = propuestas(Infinity, el.fuera);
   const cons = [...new Set(todas.map((p) => p.c).filter(Boolean))].sort();
   const chips = $("#chips-propuesta");
   if (!cons.includes(filtroProp)) filtroProp = "Todas";
@@ -216,7 +264,7 @@ function pintaPropuestas() {
   const q = clave($("#buscar-propuesta").value);
   const vis = todas.filter((p) => (filtroProp === "Todas" || p.c === filtroProp) && (!q || p.k.includes(q))).slice(0, 25);
   ol.innerHTML = vis.length ? vis.map((p) => `
-    <li><span class="votos-prop"><b>${p.v}</b></span><span class="nom-prop">${esc(p.j)}${p.c ? ` <small class="mini">${esc(p.c)}</small>` : ""}</span>
+    <li${p === todas[0] && p.v > 0 ? ' class="lider"' : ""}><span class="votos-prop"><b>${p.v}</b></span><span class="nom-prop">${esc(p.j)}${p.c ? ` <small class="mini">${esc(p.c)}</small>` : ""}</span>
     <button type="button" class="mas1" data-j="${esc(p.j)}" data-c="${esc(p.c)}" ${p.mio ? "disabled" : ""} aria-label="Apoyar ${esc(p.j)}">${p.mio ? "✓" : "+1"}</button></li>`).join("")
     : `<li class="mini">Aún no hay propuestas${q || filtroProp !== "Todas" ? " con ese filtro" : ""}. ¡Sé el primero!</li>`;
 }
@@ -235,7 +283,9 @@ $("#form-propuesta")?.addEventListener("submit", async (e) => {
   const f = e.target, est = $("#propuesta-estado"), bt = f.querySelector("button");
   const j = f.juego.value.trim(), c = f.consola.value;
   if (j.length < 2) return;
-  const ya = propuestas().find((p) => p.k === clave(j));
+  const el = elegidos(), ele = el.lista.find((p) => p.k === clave(j));
+  if (ele) { est.textContent = `«${ele.j}» ya fue elegido por el público: lo tienes en la lista de elegidos.`; return; }
+  const ya = propuestas(Infinity, el.fuera).find((p) => p.k === clave(j));
   bt.disabled = true; bt.textContent = "Enviando…";
   try {
     await envia({ tipo: ya ? "apoyo" : "propuesta", juego: j, consola: c, comentario: f.comentario.value.trim() });
@@ -246,7 +296,7 @@ $("#form-propuesta")?.addEventListener("submit", async (e) => {
   bt.disabled = false; bt.textContent = "Enviar propuesta";
 });
 
-(async () => { pintaVotacion(); pintaPropuestas(); await cargaRespuestas(); pintaVotacion(); pintaPropuestas(); })();
+(async () => { pintaVotacion(); pintaPropuestas(); await cargaRespuestas(); pintaVotacion(); pintaPropuestas(); setInterval(pintaCuenta, 30000); })();
 
 // ---------- Novedades por email (formulario privado aparte: los emails NO van a la hoja pública de votos) ----------
 (() => {
