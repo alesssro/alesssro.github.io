@@ -57,3 +57,18 @@ document.querySelectorAll(".galeria img").forEach((img) => {
     document.body.appendChild(v);
   });
 });
+
+// Contador de visitas anónimo (sin cookies, sin guardar nada en el dispositivo, sin IP): suma 1 al día con el dominio de origen
+// y la sección. Lo recibe el script de Google de las votaciones (accion "visita"); el panel lo lee con ?visitas=1.
+(() => {
+  if (navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent) || location.hostname !== "alesssro.github.io") return;
+  let origen = "directo";
+  try {
+    const r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "").replace(/^m\./, "") : "";
+    if (r && r !== location.hostname) origen = r;
+    else if (r) origen = "interno";
+  } catch (e) {}
+  const seccion = (location.hash || "").replace(/[^a-z0-9\-#]/gi, "").slice(0, 40) || (location.pathname.replace(/\/|\.html$/g, "") ? "#" + location.pathname.replace(/\/|\.html$/g, "") : "#inicio");
+  const api = "https://script.google.com/macros/s/AKfycbxrzX_nh-IQOO71qqzqtlZBSQ2CTEgQmn3XFzmGq5-Dlgam0kgO6jx-_YIzTd6ElCHtoQ/exec";
+  try { fetch(api, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ accion: "visita", origen, seccion }) }); } catch (e) {}
+})();
