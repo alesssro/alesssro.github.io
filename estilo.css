@@ -552,3 +552,13 @@ code { background: rgba(239, 230, 210, .07); border-radius: 3px; }
 .sorpresa h3 { margin: 0 0 4px; font-family: var(--titulos); }
 .sorpresa p { margin: 0; }
 .sorpresa-ico { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--radio); border: 1px dashed rgba(232, 176, 75, .5); color: var(--acento); font-family: var(--pixel); font-size: 2.2rem; }
+
+/* ---- Votar con cuenta de Google (04/12/2026): un voto por persona y juego ---- */
+.acceso-voto { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; padding: 16px 20px; border-radius: var(--radio); border: 1px solid rgba(232, 176, 75, .35); background: rgba(232, 176, 75, .06); }
+.acceso-voto.dentro { border-color: rgba(120, 200, 140, .35); background: rgba(120, 200, 140, .06); }
+.acceso-estado { flex: 1 1 380px; margin: 0; font-size: .95rem; }
+.acceso-estado .tenue { color: var(--tenue); }
+.boton-google { flex: none; min-height: 44px; }
+.boton-google[hidden] { display: none; }
+.acceso-msg { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--acento); }
+.enlace { font: inherit; color: var(--acento); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }

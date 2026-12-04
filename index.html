@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=VT323&display=swap">
-<link rel="stylesheet" href="estilo.css?v=20261203f">
+<link rel="stylesheet" href="estilo.css?v=20261204">
 </head>
 <body>
 
@@ -410,6 +410,12 @@
   <h2>Tú propones, la comunidad vota y cada semana se elige uno</h2>
   <p class="entradilla">Cualquier juego, de cualquier género. Propón el que quieras jugar en español o suma +1 a los que ya están. <b>Cada domingo a las 23:59</b> el más votado queda elegido y entra en la lista de traducciones del público; el resto sigue sumando para la semana siguiente.</p>
 
+  <div class="acceso-voto" id="acceso-voto">
+    <p class="acceso-estado" id="acceso-estado"><b>🔒 Un voto por persona.</b> Para que nadie pueda votar varias veces, entra con tu cuenta de Google antes de proponer o dar +1. <span class="tenue">No vemos ni guardamos tu email. <a href="privacidad.html">Privacidad</a></span></p>
+    <div class="boton-google" id="boton-google"></div>
+    <p class="acceso-msg" id="acceso-msg" role="status" hidden></p>
+  </div>
+
   <div class="dos-propuestas">
     <form class="caja-voto form-propuesta" id="form-propuesta">
       <h3>Propón un juego</h3>
@@ -422,7 +428,7 @@
           <option>Sega Saturn</option><option>Mega Drive</option><option>Dreamcast</option><option>PC Engine</option><option>Xbox 360</option><option>PS3</option><option>PS Vita</option><option>Otra</option>
         </select>
       </label>
-      <label>¿Por qué te gustaría jugarlo en español? <small>(opcional)</small> <textarea name="comentario" maxlength="400" rows="3"></textarea></label>
+      <label>¿Por qué te gustaría jugarlo en español? <small>(opcional)</small> <textarea name="comentario" maxlength="300" rows="3"></textarea></label>
       <button class="boton" type="submit">Enviar propuesta</button>
       <p class="mini" id="propuesta-estado" role="status">Antes de elegirla comprobamos que no tenga ya traducción al español.</p>
     </form>
@@ -438,7 +444,7 @@
       <p class="cuenta-atras" id="cuenta-atras"></p>
       <div class="chips chips-peq" id="chips-propuesta" role="group" aria-label="Filtrar propuestas por consola"></div>
       <ol class="propuestas" id="propuestas"><li class="mini">Cargando propuestas…</li></ol>
-      <p class="mini">Pulsa <b>+1</b> en los que también quieras. Un apoyo por persona y juego.</p>
+      <p class="mini">Pulsa <b>+1</b> en los que también quieras. Un voto por cuenta de Google y juego: los votos repetidos no cuentan.</p>
     </div>
   </div>
 
@@ -510,7 +516,7 @@
   <p class="pie-marca">TRADUCCIONES ALESSSRO · HECHO CON IA Y REVISADO A MANO</p>
   <p><a href="https://ko-fi.com/alesssro" target="_blank" rel="noopener"><b>☕ Ayúdanos a traducir más videojuegos en Ko-fi</b></a></p>
   <p><a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener"><b>🔴 Directo en Twitch y YouTube cada día a las 21:00 (España) · 14:00 México · 17:00 Argentina</b></a></p>
-  <p><a href="https://www.youtube.com/@TraduccionesAlesssro" target="_blank" rel="noopener">Canal de YouTube</a> · <a href="https://www.tiktok.com/@traduccionesalesssro" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener">Twitch</a> · <a href="https://github.com/alesssro/alesssro.github.io/releases" target="_blank" rel="noopener">Todas las descargas</a> · <a href="#mi-lista">Próximas traducciones</a> · <a href="#votar">Propón y vota juegos</a> · <a href="#novedades">Novedades por email</a></p>
+  <p><a href="https://www.youtube.com/@TraduccionesAlesssro" target="_blank" rel="noopener">Canal de YouTube</a> · <a href="https://www.tiktok.com/@traduccionesalesssro" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.twitch.tv/traduccionesalesssro" target="_blank" rel="noopener">Twitch</a> · <a href="https://github.com/alesssro/alesssro.github.io/releases" target="_blank" rel="noopener">Todas las descargas</a> · <a href="#mi-lista">Próximas traducciones</a> · <a href="#votar">Propón y vota juegos</a> · <a href="#novedades">Novedades por email</a> · <a href="privacidad.html">Privacidad</a></p>
   <p class="legal">Todas las marcas y juegos pertenecen a sus respectivos dueños (Konami, Sunsoft, Atlus, Sting, Bandai Namco, Capcom, Square Enix…). Namco x Capcom parte de la traducción inglesa de TransGen.</p>
 </footer>
 
@@ -521,6 +527,6 @@
 </div>
 
 <script src="sitio.js?v=20261203d"></script>
-<script src="voto.js?v=20261203e"></script>
+<script src="voto.js?v=20261204"></script>
 </body>
 </html>

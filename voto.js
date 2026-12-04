@@ -1,9 +1,14 @@
 // Filtro del catálogo por consola, votación de mi lista (hasta el 14/12) y lista del público (propuestas y elegido semanal).
-// Votos y propuestas se envían a un formulario de Google (sin registrarse); los resultados se leen de su hoja publicada en CSV.
+// Desde el 04/12/2026 votar exige «Iniciar sesión con Google»: el script de Google (VOTO.api) comprueba el token y
+// guarda un código anónimo por cuenta, así que cada cuenta solo puede apoyar una vez cada juego (lo impide el servidor).
+// Los votos anónimos de antes (formulario antiguo, ya cerrado) siguen contando hasta VOTO.corteAnonimo, menos los anulados.
 const VOTO = {
-  form: "https://docs.google.com/forms/d/e/1FAIpQLScPLlFsrlYH12j5rLNJaWHCp9HGu8sSStE1AMFml26cblNJ_Q/formResponse",
-  campos: { tipo: "entry.98440694", juego: "entry.821009358", consola: "entry.1142195758", comentario: "entry.1134729666", nombre: "entry.572369646", votante: "entry.150271563" },
-  csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAApUczNFuseHWG2ZdMSpJ512Mup1z3Kf4VygiYrT5L5TV0nflcnbDbU5suT_z0TsSQhw-T6zl4eNT/pub?gid=441157856&single=true&output=csv",  // hoja de respuestas publicada (Archivo → Compartir → Publicar en la Web → CSV)
+  api: "https://script.google.com/macros/s/AKfycbxrzX_nh-IQOO71qqzqtlZBSQ2CTEgQmn3XFzmGq5-Dlgam0kgO6jx-_YIzTd6ElCHtoQ/exec",   // aplicación web «Traducciones Alesssro · Votos verificados» (GET = CSV, POST = votar)
+  clientId: "265158538583-i58pdbfq3peih4fk5unh6mhjhk716rtt.apps.googleusercontent.com",
+  csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAApUczNFuseHWG2ZdMSpJ512Mup1z3Kf4VygiYrT5L5TV0nflcnbDbU5suT_z0TsSQhw-T6zl4eNT/pub?gid=441157856&single=true&output=csv",  // votos anónimos antiguos (hoja publicada en CSV)
+  corteAnonimo: [2026, 12, 4, 18, 5, 25],   // [a, m, d, h, min, s] hora de España: lo anónimo posterior no cuenta (= cierre del formulario antiguo)
+  // ráfagas de votos falsos anuladas (hora de España; juego en minúsculas sin signos)
+  anulados: [{ juego: "the x files resist or serve", desde: [2026, 12, 4, 12, 33, 0], hasta: [2026, 12, 4, 15, 10, 0] }],
   votacion: {
     id: "v1",
     titulo: "Posibles próximas traducciones",
@@ -123,14 +128,67 @@ const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
   $("#buscar-juego").addEventListener("input", aplica);
 })();
 
-// ---------- Envío al formulario ----------
-const votante = (() => { let id = lee("votante", null); if (!id) { id = (crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now()); guarda("votante", id); } return id; })();
-async function envia(datos) {
-  const cuerpo = new URLSearchParams();
-  for (const [k, v] of Object.entries({ ...datos, votante })) cuerpo.append(VOTO.campos[k], v ?? "");
-  // el formulario no permite leer la respuesta (no-cors): si la petición sale, se da por enviada
-  await fetch(VOTO.form, { method: "POST", mode: "no-cors", body: cuerpo });
+// ---------- Sesión de Google y envío ----------
+const votante = lee("votante", null);         // código del sistema anónimo antiguo (solo para marcar lo que ya votó)
+let votanteG = lee("votante_g", null);        // código anónimo de su cuenta de Google (lo calcula el servidor)
+let credencial = null, pendiente = null;
+try { const s = JSON.parse(sessionStorage.getItem("cred_g")); if (s && s.exp > Date.now() / 1000 + 60) credencial = s.t; } catch (e) {}
+const expDe = (t) => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp || 0; } catch (e) { return 0; } };
+async function llamaApi(cuerpo) {
+  // texto plano = petición simple, sin preflight; Apps Script responde con JSON
+  const r = await fetch(VOTO.api, { method: "POST", body: JSON.stringify({ ...cuerpo, credencial }) });
+  return r.json();
 }
+function pintaSesion(msg) {
+  const caja = $("#acceso-voto"); if (!caja) return;
+  caja.classList.toggle("dentro", !!credencial);
+  $("#acceso-estado").innerHTML = credencial
+    ? `<b>✓ Sesión iniciada.</b> Ya puedes proponer y dar +1 (uno por juego). <button type="button" class="enlace" id="salir-google">Salir</button>`
+    : `<b>🔒 Un voto por persona.</b> Para que nadie pueda votar varias veces, entra con tu cuenta de Google antes de proponer o dar +1. <span class="tenue">No vemos ni guardamos tu email. <a href="privacidad.html">Privacidad</a></span>`;
+  $("#boton-google").hidden = !!credencial;
+  if (msg) { const m = $("#acceso-msg"); m.textContent = msg; m.hidden = false; }
+}
+async function alEntrar(resp) {
+  credencial = resp.credential;
+  try { sessionStorage.setItem("cred_g", JSON.stringify({ t: credencial, exp: expDe(credencial) })); } catch (e) {}
+  pintaSesion();
+  try { const r = await llamaApi({ accion: "yo" }); if (r.ok) { votanteG = r.votante; guarda("votante_g", votanteG); pintaPropuestas(); } } catch (e) {}
+  if (pendiente) { const f = pendiente; pendiente = null; f(); }
+}
+function pideSesion(accion) {
+  pendiente = accion;
+  pintaSesion("Primero entra con tu cuenta de Google (botón de arriba). En cuanto entres, se enviará tu voto.");
+  $("#acceso-voto")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  try { google.accounts.id.prompt(); } catch (e) {}
+}
+// Devuelve { ok, motivo } — motivo: "ya" (ya lo votó con esta cuenta), "sesion", "limite", "datos", "red"
+async function envia(datos) {
+  if (!credencial) return { ok: false, motivo: "sesion" };
+  let r;
+  try { r = await llamaApi({ accion: "votar", ...datos }); } catch (e) { return { ok: false, motivo: "red" }; }
+  if (r.votante) { votanteG = r.votante; guarda("votante_g", votanteG); }
+  if (r.motivo === "sesion") { credencial = null; try { sessionStorage.removeItem("cred_g"); } catch (e) {} pintaSesion(); }
+  return r;
+}
+const MOTIVO = { ya: "Ya habías votado ese juego con esta cuenta: solo cuenta un voto por persona.", limite: "Has llegado al máximo de votos por hoy. ¡Vuelve mañana!",
+  datos: "Ese nombre de juego no es válido.", red: "No se pudo enviar. Revisa tu conexión y vuelve a intentarlo.", ocupado: "Hay mucha gente votando ahora mismo; prueba otra vez en unos segundos.",
+  sesion: "Tu sesión ha caducado: vuelve a entrar con Google." };
+(() => {
+  const caja = $("#acceso-voto"); if (!caja) return;
+  pintaSesion();
+  caja.addEventListener("click", (e) => {
+    if (e.target.id !== "salir-google") return;
+    credencial = null; try { sessionStorage.removeItem("cred_g"); google.accounts.id.disableAutoSelect(); } catch (err) {}
+    pintaSesion();
+  });
+  const s = document.createElement("script");
+  s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+  s.onload = () => {
+    google.accounts.id.initialize({ client_id: VOTO.clientId, callback: alEntrar, auto_select: true, cancel_on_tap_outside: true, use_fedcm_for_prompt: true });
+    google.accounts.id.renderButton($("#boton-google"), { theme: "filled_black", size: "large", shape: "pill", text: "signin_with", locale: "es" });
+  };
+  document.head.appendChild(s);
+})();
 
 // ---------- Lectura de resultados ----------
 function csv(texto) {
@@ -159,15 +217,23 @@ function cortes() {  // cortes ya pasados y el siguiente
   while (c <= ahora) { hechos.push(c); c += SEMANA; }
   return { hechos, siguiente: c, ahora };
 }
-async function cargaRespuestas() {
-  if (!VOTO.csv) return;
+const utc = (a) => Date.UTC(a[0], a[1] - 1, a[2], a[3] || 0, a[4] || 0, a[5] || 0);
+async function leeCsv(url) {
   try {
-    const t = await fetch(VOTO.csv + (VOTO.csv.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 60000)).then((r) => r.text());
+    const t = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 60000)).then((r) => r.text());
     const [cab, ...filas] = csv(t);
     const i = (n) => cab.findIndex((x) => x.trim().toLowerCase() === n);
     const ix = { ts: i("marca temporal"), tipo: i("tipo"), juego: i("juego"), consola: i("consola"), comentario: i("comentario"), votante: i("votante") };
-    RESP = filas.map((f) => ({ ts: fecha(f[ix.ts]), tipo: f[ix.tipo], juego: f[ix.juego], consola: f[ix.consola], comentario: f[ix.comentario], votante: f[ix.votante] }));
-  } catch (e) { RESP = []; }
+    if (ix.ts < 0) return [];
+    return filas.map((f) => ({ ts: fecha(f[ix.ts]), tipo: f[ix.tipo], juego: f[ix.juego], consola: f[ix.consola], comentario: f[ix.comentario], votante: f[ix.votante] }));
+  } catch (e) { return []; }
+}
+async function cargaRespuestas() {
+  const corte = Array.isArray(VOTO.corteAnonimo) ? utc(VOTO.corteAnonimo) : Infinity;
+  const anulado = (r) => VOTO.anulados.some((a) => clave(r.juego || "") === a.juego && r.ts >= utc(a.desde) && r.ts < utc(a.hasta));
+  const [viejos, nuevos] = await Promise.all([leeCsv(VOTO.csv), VOTO.api.startsWith("http") ? leeCsv(VOTO.api) : []]);
+  RESP = viejos.filter((r) => r.ts && r.ts <= corte && !anulado(r))
+    .concat(nuevos.filter((r) => /^g-/.test(r.votante || "")));
 }
 
 // ---------- Votación ----------
@@ -224,9 +290,10 @@ function propuestas(hasta = Infinity, fuera = new Set()) {
   VOTO.previas.forEach((p) => suma(p.j, p.c, null, p.v));
   RESP.filter((r) => (r.tipo === "propuesta" || r.tipo === "apoyo") && !VOTO.excluidos.includes(r.votante) && (r.ts || 0) <= hasta)
     .forEach((r) => suma(r.juego, r.consola, r.votante, 1, r.ts));
-  if (hasta === Infinity) lee("apoyos", []).forEach((a) => suma(a.j, a.c, votante));
+  // su voto recién enviado cuenta ya aunque la hoja tarde un minuto en actualizarse
+  if (hasta === Infinity && votanteG) lee("apoyos_g", []).forEach((a) => suma(a.j, a.c, votanteG));
   // empate: gana el que se propuso antes
-  return Object.entries(g).map(([k, x]) => ({ k, j: x.j, c: x.c, v: x.quienes.size + x.extra, mio: x.quienes.has(votante), t: x.t }))
+  return Object.entries(g).map(([k, x]) => ({ k, j: x.j, c: x.c, v: x.quienes.size + x.extra, mio: (!!votanteG && x.quienes.has(votanteG)) || (!!votante && x.quienes.has(votante)), t: x.t }))
     .sort((a, b) => b.v - a.v || a.t - b.t || a.j.localeCompare(b.j));
 }
 // Elegidos: en cada domingo pasado, el primero del ranking de ese momento (sin contar los elegidos antes).
@@ -277,31 +344,37 @@ function pintaPropuestas() {
 }
 $("#chips-propuesta")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filtroProp = b.dataset.c; pintaPropuestas(); });
 $("#buscar-propuesta")?.addEventListener("input", pintaPropuestas);
-$("#propuestas")?.addEventListener("click", async (e) => {
-  const b = e.target.closest(".mas1"); if (!b || b.disabled) return;
-  b.disabled = true;
-  try {
-    await envia({ tipo: "apoyo", juego: b.dataset.j, consola: b.dataset.c });
-    guarda("apoyos", [...lee("apoyos", []), { j: b.dataset.j, c: b.dataset.c }]); pintaPropuestas();
-  } catch (err) { b.disabled = false; }
-});
-$("#form-propuesta")?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = e.target, est = $("#propuesta-estado"), bt = f.querySelector("button");
+const apunta = (j, c) => guarda("apoyos_g", [...lee("apoyos_g", []), { j, c }]);
+async function apoya(b) {
+  const j = b.dataset.j, c = b.dataset.c;
+  if (!credencial) { pideSesion(() => apoya(b)); return; }
+  b.disabled = true; b.textContent = "…";
+  const r = await envia({ tipo: "apoyo", juego: j, consola: c });
+  if (r.ok || r.motivo === "ya") { apunta(j, c); pintaPropuestas(); if (r.motivo === "ya") pintaSesion(MOTIVO.ya); return; }
+  if (r.motivo === "sesion") { pideSesion(() => apoya(b)); return; }
+  b.disabled = false; b.textContent = "+1"; pintaSesion(MOTIVO[r.motivo] || MOTIVO.red);
+}
+$("#propuestas")?.addEventListener("click", (e) => { const b = e.target.closest(".mas1"); if (b && !b.disabled) apoya(b); });
+async function propone(f) {
+  const est = $("#propuesta-estado"), bt = f.querySelector("button");
   const j = f.juego.value.trim(), c = f.consola.value;
   if (j.length < 2) return;
   const el = elegidos(), ele = el.lista.find((p) => p.k === clave(j));
   if (ele) { est.textContent = `«${ele.j}» ya fue elegido por el público: lo tienes en la lista de elegidos.`; return; }
   const ya = propuestas(Infinity, el.fuera).find((p) => p.k === clave(j));
+  if (ya?.mio) { est.textContent = `Ya habías votado «${ya.j}». Solo cuenta un voto por persona.`; return; }
+  if (!credencial) { est.textContent = "Entra con tu cuenta de Google (arriba) y se enviará tu propuesta."; pideSesion(() => propone(f)); return; }
   bt.disabled = true; bt.textContent = "Enviando…";
-  try {
-    await envia({ tipo: ya ? "apoyo" : "propuesta", juego: j, consola: c, comentario: f.comentario.value.trim() });
-    guarda("apoyos", [...lee("apoyos", []), { j: ya ? ya.j : j, c }]);
+  const r = await envia({ tipo: ya ? "apoyo" : "propuesta", juego: j, consola: c, comentario: f.comentario.value.trim() });
+  if (r.ok) {
+    apunta(ya ? ya.j : j, c);
     est.textContent = ya ? `«${ya.j}» ya estaba propuesto: te hemos sumado a su lista de apoyos. ¡Gracias!` : `¡Gracias! «${j}» ya está en la lista de propuestas.`;
     f.reset(); pintaPropuestas();
-  } catch (err) { est.textContent = "No se pudo enviar. Revisa tu conexión y vuelve a intentarlo."; }
+  } else if (r.motivo === "sesion") { pideSesion(() => propone(f)); est.textContent = MOTIVO.sesion; }
+  else { if (r.motivo === "ya") { apunta(ya ? ya.j : j, c); pintaPropuestas(); } est.textContent = MOTIVO[r.motivo] || MOTIVO.red; }
   bt.disabled = false; bt.textContent = "Enviar propuesta";
-});
+}
+$("#form-propuesta")?.addEventListener("submit", (e) => { e.preventDefault(); propone(e.target); });
 
 (async () => { pintaVotacion(); pintaPropuestas(); await cargaRespuestas(); pintaVotacion(); pintaPropuestas(); setInterval(pintaCuenta, 30000); })();
 
