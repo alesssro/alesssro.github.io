@@ -562,3 +562,13 @@ code { background: rgba(239, 230, 210, .07); border-radius: 3px; }
 .boton-google[hidden] { display: none; }
 .acceso-msg { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--acento); }
 .enlace { font: inherit; color: var(--acento); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+/* Tráiler de YouTube en la ficha: miniatura ligera, el vídeo se carga al pulsar */
+.galeria .yt { grid-column: 1 / -1; position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: #000; }
+.galeria .yt img, .consola.con-js .galeria .yt img { width: 100%; height: 100%; max-height: none; object-fit: cover; cursor: pointer; image-rendering: auto; aspect-ratio: auto; }
+.galeria .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 50px; transform: translate(-50%, -50%); border-radius: 12px; background: rgba(20, 20, 20, .82); transition: background .15s; }
+.yt-play::after { content: ""; position: absolute; left: 29px; top: 15px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.yt:hover .yt-play, .yt:focus-visible .yt-play { background: #e00; }
+.consola.con-js .galeria > .yt:first-child { max-height: none; }
+.galeria:has(.yt iframe)::after { display: none; }

@@ -49,13 +49,27 @@ if (CFG.kofi) document.querySelectorAll("[data-kofi]").forEach((a) => {
 document.querySelectorAll("[data-github-issues]").forEach((a) => (a.href = `${base}/issues`));
 
 // galería: clic en una captura para verla en grande
-document.querySelectorAll(".galeria img").forEach((img) => {
+document.querySelectorAll(".galeria > img").forEach((img) => {
   img.addEventListener("click", () => {
     const v = document.createElement("div");
     v.className = "visor";
     v.innerHTML = `<img src="${img.src}" alt="${img.alt}">`;
     v.addEventListener("click", () => v.remove());
     document.body.appendChild(v);
+  });
+});
+
+// tráileres: se cambia la miniatura por el reproductor de YouTube (sin cookies) solo al pulsar
+document.querySelectorAll(".galeria .yt[data-yt]").forEach((a) => {
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+    f.title = a.getAttribute("aria-label") || "Tráiler";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    a.replaceChildren(f);
+    a.removeAttribute("href");
   });
 });
 
