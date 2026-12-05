@@ -32,7 +32,7 @@ El siguiente paso es la calidad profesional: **actores de voz reales y revisión
 
 ## 📺 Síguenos
 
-[YouTube](https://www.youtube.com/@TraduccionesAlesssro) · [Twitch](https://www.twitch.tv/traduccionesalesssro) (directo cada día a las 21:00, hora de España) · [TikTok](https://www.tiktok.com/@traduccionesalesssro)
+[YouTube](https://www.youtube.com/@TraduccionesAlesssro) · [Twitch](https://www.twitch.tv/traduccionesalesssro) (directo cada día a las 21:00, hora de España) · [TikTok](https://www.tiktok.com/@traduccionesalesssro) · [X](https://x.com/TraduAlesssro)
 
 ---
 <sub>Todas las marcas y juegos pertenecen a sus respectivos dueños. Traducciones hechas por fans, sin ánimo de lucro.</sub>
