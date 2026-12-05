@@ -572,3 +572,4 @@ code { background: rgba(239, 230, 210, .07); border-radius: 3px; }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { background: #e00; }
 .consola.con-js .galeria > .yt:first-child { max-height: none; }
 .galeria:has(.yt iframe)::after { display: none; }
+.consola.con-js .galeria.ancha img:not(:first-child) { aspect-ratio: 3 / 2; }

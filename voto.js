@@ -54,10 +54,10 @@ const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
   // Menú de consola (diseño A): lista de juegos a la izquierda y, a la derecha, la ficha del elegido.
   // Las fichas completas se mueven a la «pantalla»; solo se ve la seleccionada (sin JS se ven todas seguidas).
   const vitrina = $("#vitrina"), pantalla = $("#pantalla"), fichas = new Map();
-  const corto = { "PlayStation": "PS1", "PlayStation 2": "PS2", "Nintendo DS": "DS", "Xbox 360": "X360" };
+  const corto = { "PlayStation": "PS1", "PlayStation 2": "PS2", "Nintendo DS": "DS", "Xbox 360": "X360", "Game Boy Advance": "GBA" };
   const anio = { "vandal-hearts": "1996", "eternal-eyes": "2000", "stella-deus": "2004", "namco-x-capcom": "2005", "knights-in-the-nightmare": "2008",
     "grand-knights-history": "2011", "el-estigma-de-la-sirena": "JAPÓN", "front-mission-3": "1999", "valkyrie-profile-covenant": "2008",
-    "rondo-of-swords": "2007", "operation-darkness": "2007", "front-mission-ds": "2007", "eternal-poison": "2008" };
+    "rondo-of-swords": "2007", "operation-darkness": "2007", "front-mission-ds": "2007", "eternal-poison": "2008", "ash": "2007", "black-matrix-zero": "2002" };
   let elegido = null;
   const elige = (id, foco) => {
     const a = juegos.find((x) => x.id === id); if (!a) return;

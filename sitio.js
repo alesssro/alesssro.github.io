@@ -6,6 +6,7 @@ const CFG = {
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
     "eternal-poison": { tag: "eternal-poison-v1.0", win: "Parche-Eternal-Poison-Espanol.exe", linux: "Parche-Eternal-Poison-Espanol-Linux-SteamDeck" },
+    "black-matrix-zero": { tag: "black-matrix-zero-v1.0", win: "Parche-Black-Matrix-Zero-Espanol.exe", linux: "Parche-Black-Matrix-Zero-Espanol-Linux-SteamDeck" },
     "ash": { tag: "ash-v1.0", win: "Parche-ASH-Espanol.exe", linux: "Parche-ASH-Espanol-Linux-SteamDeck" },
     "front-mission-ds": { tag: "front-mission-ds-v1.0", win: "Parche-Front-Mission-DS-Espanol.exe", linux: "Parche-Front-Mission-DS-Espanol-Linux-SteamDeck" },
     "operation-darkness": { tag: "operation-darkness-v1.1", win: "Parche-Operation-Darkness-Espanol.exe", linux: "Parche-Operation-Darkness-Espanol-Linux-SteamDeck" },
