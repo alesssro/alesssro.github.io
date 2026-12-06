@@ -6,7 +6,7 @@ const CFG = {
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
     "eternal-poison": { tag: "eternal-poison-v1.0", win: "Parche-Eternal-Poison-Espanol.exe", linux: "Parche-Eternal-Poison-Espanol-Linux-SteamDeck" },
-    "black-matrix-zero": { tag: "black-matrix-zero-v1.0", win: "Parche-Black-Matrix-Zero-Espanol.exe", linux: "Parche-Black-Matrix-Zero-Espanol-Linux-SteamDeck" },
+    "black-matrix-zero": { tag: "black-matrix-zero-v1.0", win: "Parche-Black-Matrix-Zero-Espanol.exe", linux: "Parche-Black-Matrix-Zero-Espanol-Linux-SteamDeck", movil: true },
     "ash": { tag: "ash-v1.0", win: "Parche-ASH-Espanol.exe", linux: "Parche-ASH-Espanol-Linux-SteamDeck" },
     "front-mission-ds": { tag: "front-mission-ds-v1.0", win: "Parche-Front-Mission-DS-Espanol.exe", linux: "Parche-Front-Mission-DS-Espanol-Linux-SteamDeck" },
     "operation-darkness": { tag: "operation-darkness-v1.1", win: "Parche-Operation-Darkness-Espanol.exe", linux: "Parche-Operation-Darkness-Espanol-Linux-SteamDeck" },
@@ -35,7 +35,8 @@ document.querySelectorAll(".descargas").forEach((caja) => {
     `<a class="boton descarga" href="${url(j.win)}">⬇ Windows${tam}</a>` +
     `<a class="boton descarga secundario" href="${url(j.linux)}">⬇ Linux / Steam Deck${tam}</a>` +
     `<a class="mini" href="${url(j.win.replace(".exe", ".xdelta"))}">Parche .xdelta</a>` +
-    `<a class="mini" href="${base}/releases/tag/${j.tag}">Notas de la versión</a>`;
+    `<a class="mini" href="${base}/releases/tag/${j.tag}">Notas de la versión</a>` +
+    (j.movil ? `<a class="boton descarga secundario movil" href="movil.html#${caja.dataset.juego}">📱 Solo móvil: parchear sin PC</a>` : "");
 });
 
 // Ko-fi (si aún no hay cuenta, se ocultan los botones y la sección de apoyo) y página de avisos

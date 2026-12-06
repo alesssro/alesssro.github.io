@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parchear desde el móvil · Traducciones Alesssro</title>
+<meta name="description" content="Parchea tus juegos en español desde el móvil (Android o iPhone), sin PC y sin instalar nada. Todo se hace en tu navegador.">
+<meta property="og:title" content="Parchear desde el móvil · Traducciones Alesssro">
+<meta property="og:description" content="Sin PC y sin instalar nada: eliges tu ROM y el navegador del móvil crea la versión en español.">
+<meta property="og:image" content="https://alesssro.github.io/img/og.jpg">
+<meta property="og:url" content="https://alesssro.github.io/movil.html">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=VT323&display=swap">
+<link rel="stylesheet" href="estilo.css?v=20261205b">
+<style>
+  .movil-pag { max-width: 620px; margin: 0 auto; padding: 26px 18px 70px; }
+  .movil-pag h1 { font-family: var(--titulos); font-size: clamp(1.7rem, 6vw, 2.3rem); line-height: 1.15; margin: 8px 0 10px; }
+  .movil-pag p, .movil-pag li { color: var(--suave); }
+  .movil-pag b { color: var(--texto); }
+  .volver { display: inline-block; margin-bottom: 16px; font-size: .95rem; }
+  .solo-movil { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--acento); background: var(--acento-suave);
+    border-radius: var(--radio); padding: 12px 14px; margin: 14px 0 22px; }
+  .solo-movil .ico { font-size: 1.6rem; line-height: 1; }
+  .solo-movil p { margin: 0; color: var(--texto); }
+  .aviso-pc { display: none; border: 1px solid var(--borde2); border-radius: var(--radio); padding: 12px 14px; margin: 0 0 22px; }
+  .aviso-pc p { margin: 0; }
+  .es-pc .aviso-pc { display: block; }
+  .paso { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px 16px; margin: 0 0 14px; }
+  .paso h2 { font-family: var(--titulos); font-size: 1.15rem; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; }
+  .paso h2 .n { font-family: var(--pixel); font-size: 1.5rem; color: #14110a; background: var(--acento); border-radius: 4px;
+    min-width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; }
+  .paso.apagado { opacity: .45; }
+  select, .elegir { width: 100%; font: inherit; font-size: 1.05rem; color: var(--texto); background: var(--tarjeta2);
+    border: 1px solid var(--borde2); border-radius: var(--radio); padding: 14px; }
+  .elegir { display: block; text-align: center; cursor: pointer; font-weight: 600; }
+  .elegir input { display: none; }
+  .requisito { font-size: .92rem; margin: 10px 0 0; }
+  .requisito code { font-size: .85rem; word-break: break-all; }
+  .estado { margin: 12px 0 0; font-weight: 500; }
+  .estado.ok { color: #8fd18f; }
+  .estado.mal { color: #ff8a80; }
+  .boton.guardar { display: block; width: 100%; text-align: center; font-size: 1.1rem; padding: 16px; margin-top: 12px; }
+  .boton.guardar[hidden] { display: none; }
+  .barra { height: 6px; border-radius: 3px; background: var(--tarjeta2); overflow: hidden; margin-top: 12px; display: none; }
+  .barra i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .2s; }
+  .ayuda h2 { font-family: var(--titulos); font-size: 1.2rem; margin: 30px 0 8px; }
+  .ayuda ul { padding-left: 20px; }
+  .ayuda details { border-bottom: 1px solid var(--borde); padding: 10px 0; }
+  .ayuda summary { cursor: pointer; color: var(--texto); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="movil-pag">
+  <a class="volver" href="./">← Volver a Traducciones Alesssro</a>
+  <p class="rotulo">📱 Solo para móviles</p>
+  <h1>Parchea tu juego desde el móvil, sin PC</h1>
+
+  <div class="solo-movil">
+    <span class="ico">📱</span>
+    <p><b>Esta página es para Android y iPhone.</b> No hay que instalar nada: eliges tu ROM, el propio navegador crea la versión en español y la guardas en el móvil. Tu juego no sale de tu teléfono.</p>
+  </div>
+
+  <div class="aviso-pc">
+    <p>💻 Parece que estás en un ordenador. En PC o Steam Deck es más cómodo el <b>parcheador de Windows o de Linux / Steam Deck</b> de cada ficha: <a href="./#juegos">ir a los juegos</a>. Aun así, esta página también funciona aquí.</p>
+  </div>
+
+  <section class="paso" id="paso1">
+    <h2><span class="n">1</span> Elige el juego</h2>
+    <select id="juego" aria-label="Juego"></select>
+    <p class="requisito" id="requisito"></p>
+  </section>
+
+  <section class="paso apagado" id="paso2">
+    <h2><span class="n">2</span> Elige tu ROM original</h2>
+    <label class="elegir">📂 Buscar el archivo en el móvil<input type="file" id="rom"></label>
+    <div class="barra" id="barra"><i></i></div>
+    <p class="estado" id="estado2"></p>
+  </section>
+
+  <section class="paso apagado" id="paso3">
+    <h2><span class="n">3</span> Guarda tu juego en español</h2>
+    <p id="texto3">Cuando el paso 2 esté en verde, aparecerá aquí el botón para guardarlo.</p>
+    <a class="boton guardar" id="guardar" hidden>⬇ Guardar el juego en español</a>
+    <p class="estado" id="estado3"></p>
+  </section>
+
+  <div class="ayuda">
+    <h2>Y después, ¿cómo lo juego?</h2>
+    <ul>
+      <li><b>Android:</b> el archivo se guarda en <b>Descargas</b>. Ábrelo con tu emulador de siempre: RetroArch, Pizza Boy GBA, My Boy!, Lemuroid…</li>
+      <li><b>iPhone:</b> se guarda en la app <b>Archivos</b> (carpeta Descargas). Desde ahí impórtalo en Delta u otro emulador.</li>
+    </ul>
+
+    <h2>Dudas</h2>
+    <details><summary>Me dice que no es la versión correcta</summary>
+      <p>Cada parche está hecho para una versión concreta del juego (la del paso 1). Si tu ROM es de otra región, está modificada o ya parcheada, no sirve. Los <code>.zip</code> con la ROM dentro se aceptan; los <code>.7z</code> y <code>.rar</code> no: descomprímelos primero (en Android con la app Archivos de Google o ZArchiver; en iPhone, tocando el archivo en Archivos).</p></details>
+    <details><summary>Le doy a «Guardar» y no pasa nada</summary>
+      <p>Usa el navegador del sistema (Chrome en Android, Safari en iPhone) y no el que se abre dentro de YouTube, TikTok o X: esos navegadores internos a veces no dejan descargar. Toca los tres puntos y elige «Abrir en el navegador».</p></details>
+    <details><summary>¿Subís mi ROM a algún sitio?</summary>
+      <p>No. Todo se hace dentro de tu navegador: la página solo descarga el parche y tu archivo no se envía a ningún servidor.</p></details>
+    <details><summary>¿Y los juegos de PS1, PS2, PSP o DS?</summary>
+      <p>Por ahora esta página tiene los juegos que caben bien en un móvil. Iremos añadiendo más; mientras, usa el parcheador de PC o Steam Deck de su ficha.</p></details>
+  </div>
+</main>
+
+<script>
+// Juegos disponibles para parchear en el móvil (parche BPS alojado en parches/)
+const JUEGOS = {
+  "black-matrix-zero": {
+    nombre: "Black Matrix Zero (Game Boy Advance)",
+    requisito: "la versión japonesa en .gba (<i>Black Matrix Zero (Japón)</i>), 8 MB",
+    ext: ".gba",
+    sha1: "cac598d25a64ed00f49df20a14fcfec7f3df22ce",
+    bps: "parches/black-matrix-zero.bps",
+    salida: "Black Matrix Zero (Español).gba",
+    sha1Salida: "c647b8838e7be94977542687944de46dc9001797",
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)))
+  document.body.classList.add("es-pc");
+
+const sel = $("juego");
+for (const [id, j] of Object.entries(JUEGOS)) sel.add(new Option(j.nombre, id));
+const pedido = location.hash.slice(1);
+if (JUEGOS[pedido]) sel.value = pedido;
+
+let urlGuardar = null;
+function estado(el, txt, tipo) { el.textContent = txt; el.className = "estado" + (tipo ? " " + tipo : ""); }
+function reiniciar() {
+  const j = JUEGOS[sel.value];
+  $("requisito").innerHTML = `<b>Necesitas:</b> ${j.requisito}.<br>Huella SHA-1: <code>${j.sha1}</code>`;
+  $("rom").accept = j.ext + ",.zip";
+  $("rom").value = "";
+  $("paso2").classList.remove("apagado");
+  $("paso3").classList.add("apagado");
+  $("guardar").hidden = true;
+  $("texto3").hidden = false;
+  estado($("estado2"), ""); estado($("estado3"), "");
+  if (urlGuardar) URL.revokeObjectURL(urlGuardar), (urlGuardar = null);
+}
+sel.addEventListener("change", () => { history.replaceState(null, "", "#" + sel.value); reiniciar(); });
+reiniciar();
+
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha1 = async (u8) => hex(await crypto.subtle.digest("SHA-1", u8));
+
+// CRC32
+const TABLA = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c; });
+function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = TABLA[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+// Saca el primer archivo con la extensión pedida de un .zip (sin compresión o deflate)
+async function sacarDeZip(u8, ext) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  let fin = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { fin = i; break; }
+  if (fin < 0) throw new Error("zip");
+  let p = dv.getUint32(fin + 16, true);
+  const total = dv.getUint16(fin + 10, true);
+  for (let n = 0; n < total; n++) {
+    const metodo = dv.getUint16(p + 10, true), comp = dv.getUint32(p + 20, true);
+    const ln = dv.getUint16(p + 28, true), le = dv.getUint16(p + 30, true), lc = dv.getUint16(p + 32, true);
+    const loc = dv.getUint32(p + 42, true);
+    const nombre = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + ln));
+    p += 46 + ln + le + lc;
+    if (!nombre.toLowerCase().endsWith(ext)) continue;
+    const ini = loc + 30 + dv.getUint16(loc + 26, true) + dv.getUint16(loc + 28, true);
+    const datos = u8.subarray(ini, ini + comp);
+    if (metodo === 0) return datos;
+    if (metodo !== 8 || typeof DecompressionStream === "undefined") throw new Error("zip");
+    const s = new Blob([datos]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  }
+  throw new Error("vacio");
+}
+
+// Aplica un parche BPS
+function aplicarBPS(src, p) {
+  if (String.fromCharCode(...p.subarray(0, 4)) !== "BPS1") throw new Error("parche");
+  if (crc32(p.subarray(0, p.length - 4)) !== new DataView(p.buffer, p.byteOffset).getUint32(p.length - 4, true)) throw new Error("parche");
+  let pos = 4;
+  const num = () => { let d = 0, s = 1; for (;;) { const x = p[pos++]; d += (x & 0x7f) * s; if (x & 0x80) return d; s *= 128; d += s; } };
+  const tamSrc = num(), tamDst = num(), meta = num(); pos += meta;
+  if (tamSrc !== src.length) throw new Error("tam");
+  const out = new Uint8Array(tamDst);
+  let o = 0, so = 0, to = 0;
+  const finAcc = p.length - 12;
+  while (pos < finAcc) {
+    const d = num(), l = Math.floor(d / 4) + 1, a = d & 3;
+    if (a === 0) { out.set(src.subarray(o, o + l), o); o += l; }
+    else if (a === 1) { out.set(p.subarray(pos, pos + l), o); pos += l; o += l; }
+    else if (a === 2) { const v = num(); so += (v & 1 ? -1 : 1) * Math.floor(v / 2); out.set(src.subarray(so, so + l), o); so += l; o += l; }
+    else { const v = num(); to += (v & 1 ? -1 : 1) * Math.floor(v / 2); for (let k = 0; k < l; k++) out[o++] = out[to++]; }
+  }
+  const dvp = new DataView(p.buffer, p.byteOffset);
+  if (crc32(out) !== dvp.getUint32(p.length - 8, true)) throw new Error("salida");
+  return out;
+}
+
+$("rom").addEventListener("change", async (ev) => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const j = JUEGOS[sel.value];
+  const e2 = $("estado2"), e3 = $("estado3"), barra = $("barra");
+  $("paso3").classList.add("apagado"); $("guardar").hidden = true; $("texto3").hidden = false; estado(e3, "");
+  barra.style.display = "block"; barra.firstElementChild.style.width = "15%";
+  estado(e2, "Leyendo tu archivo…");
+  try {
+    let rom = new Uint8Array(await f.arrayBuffer());
+    if (f.name.toLowerCase().endsWith(".zip") || (rom[0] === 0x50 && rom[1] === 0x4b)) {
+      estado(e2, "Sacando la ROM del .zip…");
+      try { rom = await sacarDeZip(rom, j.ext); }
+      catch (err) { throw new Error(err.message === "vacio" ? "No hay ningún archivo " + j.ext + " dentro del .zip." : "No puedo abrir este .zip en tu navegador. Descomprímelo primero y elige el " + j.ext + "."); }
+    }
+    barra.firstElementChild.style.width = "35%";
+    estado(e2, "Comprobando que es la versión correcta…");
+    const huella = await sha1(rom);
+    if (huella === j.sha1Salida) throw new Error("Este archivo ya está traducido al español: ¡ya puedes jugarlo!");
+    if (huella !== j.sha1) throw new Error("Esta ROM no es la versión correcta (su huella es " + huella.slice(0, 8) + "…). Necesitas " + j.requisito.replace(/<[^>]+>/g, "") + ", sin modificar.");
+    estado(e2, "✔ ROM correcta. Descargando el parche…", "ok");
+    barra.firstElementChild.style.width = "55%";
+    const r = await fetch(j.bps, { cache: "no-cache" });
+    if (!r.ok) throw new Error("No se pudo descargar el parche. Revisa tu conexión y vuelve a intentarlo.");
+    const parche = new Uint8Array(await r.arrayBuffer());
+    estado(e2, "✔ ROM correcta. Creando la versión en español…", "ok");
+    barra.firstElementChild.style.width = "80%";
+    await new Promise((ok) => setTimeout(ok, 30));
+    const res = aplicarBPS(rom, parche);
+    if ((await sha1(res)) !== j.sha1Salida) throw new Error("salida");
+    barra.firstElementChild.style.width = "100%";
+    estado(e2, "✔ ROM correcta y parche aplicado.", "ok");
+    urlGuardar = URL.createObjectURL(new Blob([res], { type: "application/octet-stream" }));
+    const g = $("guardar");
+    g.href = urlGuardar; g.download = j.salida; g.hidden = false;
+    g.textContent = "⬇ Guardar «" + j.salida + "»";
+    $("texto3").hidden = true;
+    $("paso3").classList.remove("apagado");
+    estado(e3, "Listo. Toca el botón para guardarlo en el móvil.", "ok");
+  } catch (err) {
+    barra.style.display = "none";
+    const m = { salida: "Algo salió mal al crear el juego. Vuelve a intentarlo; si sigue fallando, avísanos.", parche: "El parche descargado está dañado. Recarga la página y vuelve a intentarlo.", tam: "Esta ROM no tiene el tamaño correcto: no es la versión que necesita el parche." };
+    estado(e2, "✖ " + (m[err.message] || err.message), "mal");
+  }
+});
+</script>
+</body>
+</html>
