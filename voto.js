@@ -25,7 +25,7 @@ const VOTO = {
   // Lista del público: cada domingo a las 23:59 (hora de España) el más votado queda elegido (se calcula solo con la hoja).
   publico: {
     primerCorte: [2026, 12, 6],   // primer domingo de elección
-    estado: {},                   // estado de cada elegido, p. ej. { "mega man x command mission": "En traducción" }
+    estado: { "tales of the tempest": "Publicado" },                   // estado de cada elegido, p. ej. { "mega man x command mission": "En traducción" }
   },
   // propuestas que llegaron antes por GitHub (se suman a las de la web)
   previas: [

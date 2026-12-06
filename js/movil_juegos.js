@@ -373,5 +373,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "parches/black-matrix-zero/black-matrix-zero.apz.000"
   ]
+ },
+ "tales-of-the-tempest": {
+  "nombre": "Tales of the Tempest",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Tales of the Tempest (Japón, ALEJ) para Nintendo DS, archivo .nds",
+  "origen": {
+   "tamano": 134217728,
+   "sha1": "b01e649cee55237107d3aaa3c3bd5e6aaef4fd9b",
+   "ceros_hasta": 131596288
+  },
+  "salida": {
+   "tamano": 78819496,
+   "sha1": "f1863828fe36466f059ef36ddb372fd6b706c07b",
+   "nombre": "Tales of the Tempest (Español).nds"
+  },
+  "descarga": 30401481,
+  "partes": [
+   "/parches-movil/tales-of-the-tempest/tales-of-the-tempest.apz.000"
+  ]
  }
 };
