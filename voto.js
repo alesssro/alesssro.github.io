@@ -143,7 +143,7 @@ function pintaSesion(msg) {
   const caja = $("#acceso-voto"); if (!caja) return;
   caja.classList.toggle("dentro", !!credencial);
   $("#acceso-estado").innerHTML = credencial
-    ? `<b>✓ Sesión iniciada.</b> Ya puedes proponer y dar +1 (uno por juego). <button type="button" class="enlace" id="salir-google">Salir</button>`
+    ? `<b>✓ Sesión iniciada.</b> Ya puedes proponer y dar +1 (uno por juego cada semana). <button type="button" class="enlace" id="salir-google">Salir</button>`
     : `<b>🔒 Un voto por persona.</b> Para que nadie pueda votar varias veces, entra con tu cuenta de Google antes de proponer o dar +1. <span class="tenue">No vemos ni guardamos tu email. <a href="privacidad.html">Privacidad</a></span>`;
   $("#boton-google").hidden = !!credencial;
   if (msg) { const m = $("#acceso-msg"); m.textContent = msg; m.hidden = false; }
@@ -170,7 +170,7 @@ async function envia(datos) {
   if (r.motivo === "sesion") { credencial = null; try { sessionStorage.removeItem("cred_g"); } catch (e) {} pintaSesion(); }
   return r;
 }
-const MOTIVO = { ya: "Ya habías votado ese juego con esta cuenta: solo cuenta un voto por persona.", limite: "Has llegado al máximo de votos por hoy. ¡Vuelve mañana!",
+const MOTIVO = { ya: "Ya has votado ese juego esta semana con esta cuenta. El domingo a las 23:59 los votos vuelven a cero y podrás votarlo otra vez.", limite: "Has llegado al máximo de votos por hoy. ¡Vuelve mañana!",
   datos: "Ese nombre de juego no es válido.", red: "No se pudo enviar. Revisa tu conexión y vuelve a intentarlo.", ocupado: "Hay mucha gente votando ahora mismo; prueba otra vez en unos segundos.",
   sesion: "Tu sesión ha caducado: vuelve a entrar con Google." };
 (() => {
@@ -211,6 +211,7 @@ function ahoraEspana() {
   return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
 }
 const SEMANA = 7 * 864e5;
+const desdeSemana = () => { const h = cortes().hechos; return h.length ? h[h.length - 1] : -Infinity; };  // inicio de la semana en curso
 function cortes() {  // cortes ya pasados y el siguiente
   const [a, m, d] = VOTO.publico.primerCorte, ahora = ahoraEspana(), hechos = [];
   let c = Date.UTC(a, m - 1, d, 23, 59, 59);
@@ -277,21 +278,23 @@ $("#candidatos")?.addEventListener("click", async (e) => {
 
 // ---------- Propuestas ----------
 let filtroProp = "Todas";
-// Ranking de propuestas hasta un momento dado (por defecto, ahora), sin los juegos ya elegidos.
-function propuestas(hasta = Infinity, fuera = new Set()) {
+// Ranking de propuestas de una semana: cuentan los votos entre «desde» (corte anterior) y «hasta» (por defecto, ahora),
+// sin los juegos ya elegidos. Desde el 06/12/2026 los votos se ponen a cero cada domingo a las 23:59: los juegos propuestos
+// siguen en la lista (con 0 votos) para que se puedan volver a apoyar.
+function propuestas(hasta = Infinity, fuera = new Set(), desde = -Infinity) {
   const g = {};
-  const suma = (j, c, quien, n = 1, t = 0) => {
+  const suma = (j, c, quien, n = 1, t = 0, cuenta = true) => {
     const k = clave(j); if (!k || k.length < 2 || fuera.has(k) || VOTO.ocultas.includes(k) || /https?:|www\./i.test(j)) return;
     g[k] ||= { j: j.trim().slice(0, 70), c: c || "", quienes: new Set(), extra: 0, t: Infinity };
-    if (quien) g[k].quienes.add(quien); else g[k].extra += n;
+    if (cuenta) { if (quien) g[k].quienes.add(quien); else g[k].extra += n; }
     if (!g[k].c && c) g[k].c = c;
     if (t) g[k].t = Math.min(g[k].t, t);
   };
-  VOTO.previas.forEach((p) => suma(p.j, p.c, null, p.v));
+  VOTO.previas.forEach((p) => suma(p.j, p.c, null, p.v, 0, desde === -Infinity));   // solo contaron la primera semana
   RESP.filter((r) => (r.tipo === "propuesta" || r.tipo === "apoyo") && !VOTO.excluidos.includes(r.votante) && (r.ts || 0) <= hasta)
-    .forEach((r) => suma(r.juego, r.consola, r.votante, 1, r.ts));
-  // su voto recién enviado cuenta ya aunque la hoja tarde un minuto en actualizarse
-  if (hasta === Infinity && votanteG) lee("apoyos_g", []).forEach((a) => suma(a.j, a.c, votanteG));
+    .forEach((r) => suma(r.juego, r.consola, r.votante, 1, r.ts, (r.ts || 0) > desde));
+  // su voto recién enviado cuenta ya aunque la hoja tarde un minuto en actualizarse (solo si es de esta semana)
+  if (hasta === Infinity && votanteG) lee("apoyos_g", []).filter((a) => (a.ts || 0) > desde).forEach((a) => suma(a.j, a.c, votanteG));
   // empate: gana el que se propuso antes
   return Object.entries(g).map(([k, x]) => ({ k, j: x.j, c: x.c, v: x.quienes.size + x.extra, mio: (!!votanteG && x.quienes.has(votanteG)) || (!!votante && x.quienes.has(votante)), t: x.t }))
     .sort((a, b) => b.v - a.v || a.t - b.t || a.j.localeCompare(b.j));
@@ -299,9 +302,11 @@ function propuestas(hasta = Infinity, fuera = new Set()) {
 // Elegidos: en cada domingo pasado, el primero del ranking de ese momento (sin contar los elegidos antes).
 function elegidos() {
   const lista = [], fuera = new Set();
+  let antes = -Infinity;
   for (const c of cortes().hechos) {
-    const top = propuestas(c, fuera)[0];
+    const top = propuestas(c, fuera, antes)[0];
     if (top && top.v > 0) { lista.push({ ...top, corte: c }); fuera.add(top.k); }
+    antes = c;
   }
   return { lista, fuera };
 }
@@ -323,7 +328,7 @@ function pintaCuenta() {
 function pintaPropuestas() {
   const ol = $("#propuestas"); if (!ol) return;
   const el = elegidos(); pintaElegidos(el); pintaCuenta();
-  const todas = propuestas(Infinity, el.fuera);
+  const todas = propuestas(Infinity, el.fuera, desdeSemana());
   const cons = [...new Set(todas.map((p) => p.c).filter(Boolean))].sort();
   const chips = $("#chips-propuesta");
   if (!cons.includes(filtroProp)) filtroProp = "Todas";
@@ -344,7 +349,7 @@ function pintaPropuestas() {
 }
 $("#chips-propuesta")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filtroProp = b.dataset.c; pintaPropuestas(); });
 $("#buscar-propuesta")?.addEventListener("input", pintaPropuestas);
-const apunta = (j, c) => guarda("apoyos_g", [...lee("apoyos_g", []), { j, c }]);
+const apunta = (j, c) => guarda("apoyos_g", [...lee("apoyos_g", []).filter((a) => (a.ts || 0) > desdeSemana()), { j, c, ts: ahoraEspana() }]);
 async function apoya(b) {
   const j = b.dataset.j, c = b.dataset.c;
   if (!credencial) { pideSesion(() => apoya(b)); return; }
@@ -361,8 +366,8 @@ async function propone(f) {
   if (j.length < 2) return;
   const el = elegidos(), ele = el.lista.find((p) => p.k === clave(j));
   if (ele) { est.textContent = `«${ele.j}» ya fue elegido por el público: lo tienes en la lista de elegidos.`; return; }
-  const ya = propuestas(Infinity, el.fuera).find((p) => p.k === clave(j));
-  if (ya?.mio) { est.textContent = `Ya habías votado «${ya.j}». Solo cuenta un voto por persona.`; return; }
+  const ya = propuestas(Infinity, el.fuera, desdeSemana()).find((p) => p.k === clave(j));
+  if (ya?.mio) { est.textContent = `Ya has votado «${ya.j}» esta semana. El domingo a las 23:59 los votos vuelven a cero.`; return; }
   if (!credencial) { est.textContent = "Entra con tu cuenta de Google (arriba) y se enviará tu propuesta."; pideSesion(() => propone(f)); return; }
   bt.disabled = true; bt.textContent = "Enviando…";
   const r = await envia({ tipo: ya ? "apoyo" : "propuesta", juego: j, consola: c, comentario: f.comentario.value.trim() });
