@@ -1,0 +1,377 @@
+// Generado por Parcheador/bps/movil_web.py: no editar a mano
+window.JUEGOS_MOVIL = {
+ "vandal-hearts": {
+  "nombre": "Vandal Hearts",
+  "consola": "PlayStation",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Vandal Hearts (USA) para PlayStation, archivo .bin (SLUS-00447)",
+  "origen": {
+   "tamano": 664849248,
+   "sha1": "35a5ea8aed87a4572c7981009c7fe36beb729611",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 804169968,
+   "sha1": "925b65dcfdcc14f3219936bd82d938508006c560",
+   "nombre": "Vandal Hearts (Español).bin"
+  },
+  "descarga": 192937449,
+  "partes": [
+   "/parches-movil/vandal-hearts/vandal-hearts.apz.000",
+   "/parches-movil/vandal-hearts/vandal-hearts.apz.001",
+   "/parches-movil/vandal-hearts/vandal-hearts.apz.002",
+   "/parches-movil/vandal-hearts/vandal-hearts.apz.003",
+   "/parches-movil/vandal-hearts/vandal-hearts.apz.004"
+  ]
+ },
+ "eternal-eyes": {
+  "nombre": "Eternal Eyes",
+  "consola": "PlayStation",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eternal Eyes (USA) para PlayStation, archivo .bin (SLUS-01034)",
+  "origen": {
+   "tamano": 380760576,
+   "sha1": "6fef76b2cc8febd5f3f093209c99c2caf9b82318",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 380760576,
+   "sha1": "f594128ef86e5debc48eb4810ad9572c7d52f4a0",
+   "nombre": "Eternal Eyes (Español).bin"
+  },
+  "descarga": 1557557,
+  "partes": [
+   "parches/eternal-eyes/eternal-eyes.apz.000"
+  ]
+ },
+ "stella-deus": {
+  "nombre": "Stella Deus (doblado)",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Stella Deus: The Gate of Eternity (Europa) para PlayStation 2, archivo .iso (SLES-53765)",
+  "origen": {
+   "tamano": 4530929664,
+   "sha1": "edd7ee9e21f4317149ab3c0c70a66789df158560",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 4530929664,
+   "sha1": "b6282db74f9bca7527b77b9c2816be8e20e9466e",
+   "nombre": "Stella Deus (Español).iso"
+  },
+  "descarga": 890473573,
+  "partes": [
+   "/parches-movil-2/stella-deus/stella-deus.apz.000",
+   "/parches-movil-2/stella-deus/stella-deus.apz.001",
+   "/parches-movil-2/stella-deus/stella-deus.apz.002",
+   "/parches-movil-2/stella-deus/stella-deus.apz.003",
+   "/parches-movil-2/stella-deus/stella-deus.apz.004",
+   "/parches-movil-2/stella-deus/stella-deus.apz.005",
+   "/parches-movil-2/stella-deus/stella-deus.apz.006",
+   "/parches-movil-2/stella-deus/stella-deus.apz.007",
+   "/parches-movil-2/stella-deus/stella-deus.apz.008",
+   "/parches-movil-2/stella-deus/stella-deus.apz.009",
+   "/parches-movil-2/stella-deus/stella-deus.apz.010",
+   "/parches-movil-2/stella-deus/stella-deus.apz.011",
+   "/parches-movil-2/stella-deus/stella-deus.apz.012",
+   "/parches-movil-2/stella-deus/stella-deus.apz.013",
+   "/parches-movil-2/stella-deus/stella-deus.apz.014",
+   "/parches-movil-2/stella-deus/stella-deus.apz.015",
+   "/parches-movil-2/stella-deus/stella-deus.apz.016",
+   "/parches-movil-2/stella-deus/stella-deus.apz.017",
+   "/parches-movil-2/stella-deus/stella-deus.apz.018"
+  ]
+ },
+ "namco-x-capcom": {
+  "nombre": "Namco x Capcom",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Namco x Capcom (Japón, SLPS-25505) con el parche inglés de TransGen, en .iso",
+  "origen": {
+   "tamano": 2229305344,
+   "sha1": "9f90952461815d24aba821c167617f3b6470a8ec",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 2229305344,
+   "sha1": "b3ca16976b6e9be9e36ea3c7805b53a604787b94",
+   "nombre": "Namco x Capcom (Español).iso"
+  },
+  "descarga": 1325783,
+  "partes": [
+   "parches/namco-x-capcom/namco-x-capcom.apz.000"
+  ]
+ },
+ "knights-in-the-nightmare": {
+  "nombre": "Knights in the Nightmare",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Knights in the Nightmare (USA) para Nintendo DS, archivo .nds",
+  "origen": {
+   "tamano": 134217728,
+   "sha1": "147f123f67fa9189fbc2ca6975c19830f188a0ff",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 117575304,
+   "sha1": "e67384cdfe7a050eee79de6ae600f8f09a2ee5ce",
+   "nombre": "Knights in the Nightmare (Español).nds"
+  },
+  "descarga": 70226733,
+  "partes": [
+   "/parches-movil/knights-in-the-nightmare/knights-in-the-nightmare.apz.000",
+   "/parches-movil/knights-in-the-nightmare/knights-in-the-nightmare.apz.001"
+  ]
+ },
+ "grand-knights-history": {
+  "nombre": "Grand Knights History",
+  "consola": "PSP",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Grand Knights History (Japón, ULJS-00394) para PSP, en .iso",
+  "origen": {
+   "tamano": 739311616,
+   "sha1": "ba68904fecc3e0ec2d28c7723f3a70dc123640f2",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1164738560,
+   "sha1": "25e8a2432d30003234edea67f1332a2d9b0c413e",
+   "nombre": "Grand Knights History (Español).iso"
+  },
+  "descarga": 318983147,
+  "partes": [
+   "/parches-movil/grand-knights-history/grand-knights-history.apz.000",
+   "/parches-movil/grand-knights-history/grand-knights-history.apz.001",
+   "/parches-movil/grand-knights-history/grand-knights-history.apz.002",
+   "/parches-movil/grand-knights-history/grand-knights-history.apz.003",
+   "/parches-movil/grand-knights-history/grand-knights-history.apz.004",
+   "/parches-movil/grand-knights-history/grand-knights-history.apz.005",
+   "/parches-movil/grand-knights-history/grand-knights-history.apz.006"
+  ]
+ },
+ "el-estigma-de-la-sirena": {
+  "nombre": "El estigma de la sirena (Ningyo no Rakuin)",
+  "consola": "PlayStation",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Ningyo no Rakuin (Japón, SLPS-02854) para PlayStation, archivo .bin",
+  "origen": {
+   "tamano": 284046336,
+   "sha1": "b5a84494e6b5c5ae914f2c631f32f23e5bbf7b16",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 284046336,
+   "sha1": "b01eeefed1fd692acaf820460713ef5bec1cba23",
+   "nombre": "Ningyo no Rakuin (Español).bin"
+  },
+  "descarga": 311385,
+  "partes": [
+   "parches/el-estigma-de-la-sirena/el-estigma-de-la-sirena.apz.000"
+  ]
+ },
+ "front-mission-3": {
+  "nombre": "Front Mission 3",
+  "consola": "PlayStation",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Front Mission 3 (USA) para PlayStation, archivo .bin (SLUS-01011)",
+  "origen": {
+   "tamano": 616837872,
+   "sha1": "a563b24d13e2c8714d3da6dcb0b3111108ee5fef",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 631676640,
+   "sha1": "dd5a5e66458384e16ccc658683f01a964624ce41",
+   "nombre": "Front Mission 3 (Español).bin"
+  },
+  "descarga": 37579686,
+  "partes": [
+   "/parches-movil/front-mission-3/front-mission-3.apz.000"
+  ]
+ },
+ "valkyrie-profile-covenant": {
+  "nombre": "Valkyrie Profile: Covenant of the Plume",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Valkyrie Profile: Covenant of the Plume (Europa, YVPP) para Nintendo DS, archivo .nds",
+  "origen": {
+   "tamano": 134217728,
+   "sha1": "ac9a7f53b2da95eef6fd6613f3e3f6305eae6ea1",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 69685352,
+   "sha1": "9a338b8a00784f7983562930d9ce5958099a80f0",
+   "nombre": "Valkyrie Profile - Covenant of the Plume (Español).nds"
+  },
+  "descarga": 44745488,
+  "partes": [
+   "/parches-movil/valkyrie-profile-covenant/valkyrie-profile-covenant.apz.000"
+  ]
+ },
+ "rondo-of-swords": {
+  "nombre": "Rondo of Swords",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Rondo of Swords (EE. UU., Atlus) para Nintendo DS, archivo .nds",
+  "origen": {
+   "tamano": 67108864,
+   "sha1": "6d0a212010bd099e3bbbc25f0a486cfe9035e17a",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 49772680,
+   "sha1": "2bb69fc2b68aeeefbf73e5c90fce7eb307907ea9",
+   "nombre": "Rondo of Swords (Español).nds"
+  },
+  "descarga": 6995357,
+  "partes": [
+   "parches/rondo-of-swords/rondo-of-swords.apz.000"
+  ]
+ },
+ "operation-darkness": {
+  "nombre": "Operation Darkness",
+  "consola": "Xbox 360",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Operation Darkness (EE. UU.) para Xbox 360, imagen .iso completa (7.835.492.352 bytes)",
+  "origen": {
+   "tamano": 7835492352,
+   "sha1": "0d36f5e35047f21ce5b5d092a9f1d86268cf1f90",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 7835492352,
+   "sha1": "b723ae9d99c7cda347f3e3e92faa38387b04a1cc",
+   "nombre": "Operation Darkness (Español).iso"
+  },
+  "descarga": 26568056,
+  "partes": [
+   "/parches-movil/operation-darkness/operation-darkness.apz.000"
+  ]
+ },
+ "front-mission-ds": {
+  "nombre": "Front Mission (DS)",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Front Mission (EE. UU., AFOE) para Nintendo DS, archivo .nds",
+  "origen": {
+   "tamano": 67108864,
+   "sha1": "656011ba1f4d62c6ccf2dd93162422f7e44c0842",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 46785992,
+   "sha1": "ee8c1c41d6584154fa5b472b68a19b10121cb1a2",
+   "nombre": "Front Mission (Español).nds"
+  },
+  "descarga": 21670794,
+  "partes": [
+   "/parches-movil/front-mission-ds/front-mission-ds.apz.000"
+  ]
+ },
+ "eternal-poison": {
+  "nombre": "Eternal Poison",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Eternal Poison (EE. UU., SLUS-21779) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 4252073984,
+   "sha1": "59392a9ae532ea90c1138505ac7f759c1717234d",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 4265033728,
+   "sha1": "af7fa3ce1e005cbe503b3c1f661a3d930051897c",
+   "nombre": "Eternal Poison (Español).iso"
+  },
+  "descarga": 13574336,
+  "partes": [
+   "parches/eternal-poison/eternal-poison.apz.000"
+  ]
+ },
+ "ash": {
+  "nombre": "ASH: Archaic Sealed Heat",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "ASH: Archaic Sealed Heat (Japón, YASJ) para Nintendo DS, archivo .nds",
+  "origen": {
+   "tamano": 268435456,
+   "sha1": "b1417c097172635bb35c1633f901dd46c947366f",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 259954688,
+   "sha1": "007c76a7b3b19bfddd5bc76ce96ce87dd7a425d8",
+   "nombre": "ASH - Archaic Sealed Heat (Español).nds"
+  },
+  "descarga": 882561,
+  "partes": [
+   "parches/ash/ash.apz.000"
+  ]
+ },
+ "black-matrix-zero": {
+  "nombre": "Black Matrix Zero",
+  "consola": "Game Boy Advance",
+  "ext": [
+   ".gba"
+  ],
+  "ds": false,
+  "descripcion": "Black Matrix Zero (Japón, AXBJ) para Game Boy Advance, archivo .gba",
+  "origen": {
+   "tamano": 8388608,
+   "sha1": "cac598d25a64ed00f49df20a14fcfec7f3df22ce",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 8388608,
+   "sha1": "c647b8838e7be94977542687944de46dc9001797",
+   "nombre": "Black Matrix Zero (Español).gba"
+  },
+  "descarga": 334461,
+  "partes": [
+   "parches/black-matrix-zero/black-matrix-zero.apz.000"
+  ]
+ }
+};
