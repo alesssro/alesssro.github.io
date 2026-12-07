@@ -42,10 +42,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 380760576,
-   "sha1": "f594128ef86e5debc48eb4810ad9572c7d52f4a0",
+   "sha1": "f94a2cc4da90b933bfc5eb28599704c4803fea7d",
    "nombre": "Eternal Eyes (Español).bin"
   },
-  "descarga": 1557557,
+  "descarga": 1557569,
   "partes": [
    "parches/eternal-eyes/eternal-eyes.apz.000"
   ]
