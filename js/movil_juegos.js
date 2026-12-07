@@ -152,11 +152,11 @@ window.JUEGOS_MOVIL = {
    "ceros_hasta": 0
   },
   "salida": {
-   "tamano": 1164738560,
-   "sha1": "25e8a2432d30003234edea67f1332a2d9b0c413e",
+   "tamano": 1164922880,
+   "sha1": "088a80ebee36cf7cb07564a5173509ab5d2cfa60",
    "nombre": "Grand Knights History (Español).iso"
   },
-  "descarga": 318983147,
+  "descarga": 319023538,
   "partes": [
    "/parches-movil/grand-knights-history/grand-knights-history.apz.000",
    "/parches-movil/grand-knights-history/grand-knights-history.apz.001",

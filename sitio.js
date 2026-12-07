@@ -15,7 +15,7 @@ const CFG = {
     "valkyrie-profile-covenant": { tag: "valkyrie-profile-covenant-v1.0", win: "Parche-Valkyrie-Covenant-Espanol.exe", linux: "Parche-Valkyrie-Covenant-Espanol-Linux-SteamDeck" },
     "front-mission-3": { tag: "front-mission-3-v1.0.2", win: "Parche-Front-Mission-3-Espanol.exe", linux: "Parche-Front-Mission-3-Espanol-Linux-SteamDeck" },
     "el-estigma-de-la-sirena": { tag: "ningyo-no-rakuin-v1.0", win: "Parche-Ningyo-no-Rakuin-Espanol.exe", linux: "Parche-Ningyo-no-Rakuin-Espanol-Linux-SteamDeck" },
-    "grand-knights-history": { tag: "grand-knights-history-v1.1", win: "Parche-Grand-Knights-History-Espanol.exe", linux: "Parche-Grand-Knights-History-Espanol-Linux-SteamDeck" },
+    "grand-knights-history": { tag: "grand-knights-history-v1.1.1", win: "Parche-Grand-Knights-History-Espanol.exe", linux: "Parche-Grand-Knights-History-Espanol-Linux-SteamDeck" },
     "knights-in-the-nightmare": { tag: "knights-in-the-nightmare-v1.0.3", win: "Parche-Knights-in-the-Nightmare-Espanol.exe", linux: "Parche-Knights-in-the-Nightmare-Espanol-Linux-SteamDeck" },
     "namco-x-capcom": { tag: "namco-x-capcom-v1.4", win: "Parche-Namco-x-Capcom-Espanol.exe", linux: "Parche-Namco-x-Capcom-Espanol-Linux-SteamDeck" },
     "stella-deus":    { tag: "stella-deus-v1.2",    win: "Parche-Stella-Deus-Espanol.exe",    linux: "Parche-Stella-Deus-Espanol-Linux-SteamDeck", sinBps: true },
