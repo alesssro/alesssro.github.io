@@ -320,12 +320,16 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 4265033728,
-   "sha1": "af7fa3ce1e005cbe503b3c1f661a3d930051897c",
+   "sha1": "7ec71d22195dd91d752cc128c1b3570000a76342",
    "nombre": "Eternal Poison (Español).iso"
   },
-  "descarga": 13574336,
+  "descarga": 223580372,
   "partes": [
-   "parches/eternal-poison/eternal-poison.apz.000"
+   "parches/eternal-poison/eternal-poison.apz.000",
+   "parches/eternal-poison/eternal-poison.apz.001",
+   "parches/eternal-poison/eternal-poison.apz.002",
+   "parches/eternal-poison/eternal-poison.apz.003",
+   "parches/eternal-poison/eternal-poison.apz.004"
   ]
  },
  "ash": {
