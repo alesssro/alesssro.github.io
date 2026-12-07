@@ -129,10 +129,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 117575304,
-   "sha1": "e67384cdfe7a050eee79de6ae600f8f09a2ee5ce",
+   "sha1": "a2187ad3a945de8f04806b2e77c63e6d0ee3febb",
    "nombre": "Knights in the Nightmare (Español).nds"
   },
-  "descarga": 70226733,
+  "descarga": 70226764,
   "partes": [
    "/parches-movil/knights-in-the-nightmare/knights-in-the-nightmare.apz.000",
    "/parches-movil/knights-in-the-nightmare/knights-in-the-nightmare.apz.001"
