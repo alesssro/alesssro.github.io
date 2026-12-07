@@ -1,0 +1,51 @@
+GRAND KNIGHTS HISTORY — Traducción al español
+Traducciones Alesssro · versión 1.0
+
+QUÉ NECESITAS
+- La ISO japonesa original: Grand Knights History (Japan), ULJS-00394.
+  SHA-1 ba68904f… · 739.311.616 bytes.
+
+CÓMO APLICAR EL PARCHE
+- Windows: ejecuta «Parche Grand Knights History (Español).exe» y elige tu ISO.
+- Linux / Steam Deck: ejecuta «Parche Grand Knights History (Español) (Linux y Steam Deck)».
+- Otros sistemas: aplica el archivo .xdelta con xdelta3 o Delta Patcher.
+
+MUY IMPORTANTE: NO USES «DATA INSTALL»
+- La instalación de datos del juego copia una versión cifrada que queda en japonés.
+  Si instalas, verás textos en japonés. Juega sin instalar.
+- Si ya la instalaste, elige en Opciones «Cargar de: UMD®».
+
+QUÉ ESTÁ TRADUCIDO
+- Todos los textos del juego: historia, diálogos, misiones, objetos, habilidades,
+  menús, ayudas y mensajes del sistema (9.533 frases), ajustados al espacio de cada
+  caja (bocadillos de combate, historial, títulos de misión y descripciones).
+- Gráficos con texto: opciones del título, introducción del prólogo, elección de reino
+  (botones, ayuda y la presentación de cada reino), selección de modo, menú de ciudad,
+  tienda y armería, menús de partida y de escuadrón, mapa (COMBATE, EVENTO, MISIÓN),
+  combate, entrenamiento, resultados (sello «SUPERADA»), los carteles de inicio y fin de guerra y
+  la agencia de reclutamiento completa (clase, tipo, ficha, armas iniciales y rasgos).
+- Atributos abreviados en la ficha de estado: FUE, VIT, DES, MAG, PRO, AGI y SUE.
+- Glosario coherente en textos y gráficos: Valor (Brave), PV (HP), PA (AP), Nv. (Lv.).
+- Los nombres de objetos se han ajustado al espacio de la tienda.
+
+LIMITACIONES CONOCIDAS
+- El teclado para escribir nombres es el del sistema PSP: los nombres salen en ancho completo.
+- Las funciones en línea del original (servidores cerrados) no se pueden usar ni probar;
+  sus pantallas de comunidad y guerra en línea conservan algunos rótulos en japonés.
+- Quedan en inglés/japonés algunos detalles gráficos menores: el calendario de la ciudad
+  (kanji del mes), los kanji sueltos de elemento y tipo de arma, la animación de letras del
+  resultado de adiestramiento (MARVELOUS/SUCCESS/FAILURE), el distintivo «SALE» de la tienda,
+  y el nombre vertical de Unión en el cartel de guerra.
+
+CRÉDITOS
+- Traducción del japonés, herramientas, gráficos y pruebas: Traducciones Alesssro.
+- Traducción hecha con ayuda de IA y revisada a mano.
+- Juego original: Vanillaware y Marvelous (© 2011). Traducción de fans sin ánimo de lucro.
+
+SÍGUENOS (más información en el PDF que acompaña al parche)
+- Web y descargas: https://alesssro.github.io
+- YouTube: https://www.youtube.com/@TraduccionesAlesssro
+- Twitch (directo diario a las 21:00, España): https://www.twitch.tv/traduccionesalesssro
+- TikTok: https://www.tiktok.com/@traduccionesalesssro
+- Apoya el proyecto: https://ko-fi.com/alesssro
+- Erratas: https://github.com/alesssro/alesssro.github.io/issues

@@ -15,10 +15,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 804169968,
-   "sha1": "925b65dcfdcc14f3219936bd82d938508006c560",
+   "sha1": "80d2605e7782d170464cbbe3c13093c078a7b658",
    "nombre": "Vandal Hearts (Español).bin"
   },
-  "descarga": 192937449,
+  "descarga": 192938844,
   "partes": [
    "/parches-movil/vandal-hearts/vandal-hearts.apz.000",
    "/parches-movil/vandal-hearts/vandal-hearts.apz.001",
