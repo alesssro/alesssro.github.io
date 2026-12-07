@@ -5,11 +5,11 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
-    "tales-of-the-tempest": { tag: "tales-of-the-tempest-v1.0", win: "Parche-Tales-of-the-Tempest-Espanol.exe", linux: "Parche-Tales-of-the-Tempest-Espanol-Linux-SteamDeck" },
+    "tales-of-the-tempest": { tag: "tales-of-the-tempest-v1.0.1", win: "Parche-Tales-of-the-Tempest-Espanol.exe", linux: "Parche-Tales-of-the-Tempest-Espanol-Linux-SteamDeck" },
     "eternal-poison": { tag: "eternal-poison-v1.0", win: "Parche-Eternal-Poison-Espanol.exe", linux: "Parche-Eternal-Poison-Espanol-Linux-SteamDeck" },
     "black-matrix-zero": { tag: "black-matrix-zero-v1.0", win: "Parche-Black-Matrix-Zero-Espanol.exe", linux: "Parche-Black-Matrix-Zero-Espanol-Linux-SteamDeck" },
-    "ash": { tag: "ash-v1.0", win: "Parche-ASH-Espanol.exe", linux: "Parche-ASH-Espanol-Linux-SteamDeck" },
-    "front-mission-ds": { tag: "front-mission-ds-v1.0", win: "Parche-Front-Mission-DS-Espanol.exe", linux: "Parche-Front-Mission-DS-Espanol-Linux-SteamDeck" },
+    "ash": { tag: "ash-v1.0.1", win: "Parche-ASH-Espanol.exe", linux: "Parche-ASH-Espanol-Linux-SteamDeck" },
+    "front-mission-ds": { tag: "front-mission-ds-v1.0.1", win: "Parche-Front-Mission-DS-Espanol.exe", linux: "Parche-Front-Mission-DS-Espanol-Linux-SteamDeck" },
     "operation-darkness": { tag: "operation-darkness-v1.1", win: "Parche-Operation-Darkness-Espanol.exe", linux: "Parche-Operation-Darkness-Espanol-Linux-SteamDeck" },
     "rondo-of-swords": { tag: "rondo-of-swords-v1.3", win: "Parche-Rondo-of-Swords-Espanol.exe", linux: "Parche-Rondo-of-Swords-Espanol-Linux-SteamDeck" },
     "valkyrie-profile-covenant": { tag: "valkyrie-profile-covenant-v1.0", win: "Parche-Valkyrie-Covenant-Espanol.exe", linux: "Parche-Valkyrie-Covenant-Espanol-Linux-SteamDeck" },

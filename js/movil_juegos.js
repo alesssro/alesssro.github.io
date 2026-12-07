@@ -297,10 +297,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 46785992,
-   "sha1": "ee8c1c41d6584154fa5b472b68a19b10121cb1a2",
+   "sha1": "ab63b14f2ffa5055de34f7d5d3ec2fe054e2c9a6",
    "nombre": "Front Mission (Español).nds"
   },
-  "descarga": 21670794,
+  "descarga": 21670615,
   "partes": [
    "/parches-movil/front-mission-ds/front-mission-ds.apz.000"
   ]
@@ -343,10 +343,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 259954688,
-   "sha1": "007c76a7b3b19bfddd5bc76ce96ce87dd7a425d8",
+   "sha1": "bf743da98d98e39a3ded74879c4202a479e4ce2d",
    "nombre": "ASH - Archaic Sealed Heat (Español).nds"
   },
-  "descarga": 882561,
+  "descarga": 882570,
   "partes": [
    "parches/ash/ash.apz.000"
   ]
@@ -389,10 +389,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 78819496,
-   "sha1": "f1863828fe36466f059ef36ddb372fd6b706c07b",
+   "sha1": "dfec24473a2b64322e26bbfb8052bf20619ef35b",
    "nombre": "Tales of the Tempest (Español).nds"
   },
-  "descarga": 30401481,
+  "descarga": 30401845,
   "partes": [
    "/parches-movil/tales-of-the-tempest/tales-of-the-tempest.apz.000"
   ]
