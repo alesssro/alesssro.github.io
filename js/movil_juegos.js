@@ -106,10 +106,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 2229305344,
-   "sha1": "b3ca16976b6e9be9e36ea3c7805b53a604787b94",
+   "sha1": "d6f45e7706b114ba7d3e61c4797ffdf8794b00ea",
    "nombre": "Namco x Capcom (Español).iso"
   },
-  "descarga": 1325783,
+  "descarga": 1325816,
   "partes": [
    "parches/namco-x-capcom/namco-x-capcom.apz.000"
   ]
