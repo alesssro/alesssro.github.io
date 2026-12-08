@@ -70,7 +70,9 @@ const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
     vitrina.innerHTML = juegos.map((a, i) => {
       const nombre = a.querySelector("h3")?.textContent.trim() || a.id;
       const extra = a.querySelector(".etiquetas .destacado")?.textContent || "";
-      const chapa = i === juegos.length - 1 ? '<small class="chapa-nuevo">NUEVO</small>'
+      const act = a.dataset.actualizado && (Date.now() - Date.parse(a.dataset.actualizado + "T12:00:00")) / 864e5 <= 30;
+      const chapa = act || i === juegos.length - 1
+        ? (i === juegos.length - 1 ? '<small class="chapa-nuevo">NUEVO</small>' : "") + (act ? `<small class="chapa-act">↻ v${esc(a.dataset.version || "")}</small>` : "")
         : /doblad/i.test(extra) && !/narraci/i.test(extra) ? '<small class="chapa">DOBLADO</small>' : "";
       return `<li><button type="button" class="fila" role="option" data-id="${esc(a.id)}" aria-selected="false" tabindex="-1">
         <span class="cursor" aria-hidden="true">▶</span><span class="nom">${esc(nombre)} ${chapa}</span>

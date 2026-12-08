@@ -91,3 +91,37 @@ document.querySelectorAll(".galeria .yt[data-yt]").forEach((a) => {
   const api = "https://script.google.com/macros/s/AKfycbxrzX_nh-IQOO71qqzqtlZBSQ2CTEgQmn3XFzmGq5-Dlgam0kgO6jx-_YIzTd6ElCHtoQ/exec";
   try { fetch(api, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ accion: "visita", origen, seccion }) }); } catch (e) {}
 })();
+
+// ---------- Parches actualizados (08/12/2026) ----------
+// Cada ficha actualizada lleva data-actualizado="AAAA-MM-DD" y data-version. Las de los últimos 30 días salen en el
+// bloque «Parches actualizados» de arriba, con su última nota abierta en la ficha. Para una actualización nueva basta
+// con cambiar esos dos datos (y la etiqueta «↻ Actualizado el…» de la ficha).
+(() => {
+  const DIAS = 30, hoy = Date.now();
+  const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const corto = { "PlayStation": "PS1", "PlayStation 2": "PS2", "Nintendo DS": "DS", "Xbox 360": "X360", "Game Boy Advance": "GBA" };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const recientes = [...document.querySelectorAll("article.juego[data-actualizado]")]
+    .filter((a) => (hoy - Date.parse(a.dataset.actualizado + "T12:00:00")) / 864e5 <= DIAS)
+    .map((a, i) => ({ a, i })).sort((x, y) => y.a.dataset.actualizado.localeCompare(x.a.dataset.actualizado) || y.i - x.i).map((x) => x.a);
+  recientes.forEach((a) => { const d = a.querySelector(".novedades"); if (d) d.open = true; });
+  const lista = document.getElementById("act-lista"), sec = document.getElementById("actualizados");
+  if (!lista || !sec || !recientes.length) return;
+  lista.innerHTML = recientes.map((a) => {
+    const f = a.dataset.actualizado, nombre = a.querySelector("h3")?.textContent.trim() || a.id;
+    const consola = a.querySelector(".etiquetas span")?.textContent.trim() || "";
+    const img = a.querySelector(".galeria > img");
+    const nota = a.querySelector(".novedades li")?.textContent.trim() || "";
+    return `<li><a class="act-item" href="#${esc(a.id)}">
+      ${img ? `<img src="${esc(img.getAttribute("src"))}" alt="" loading="lazy" width="96" height="72">` : ""}
+      <span class="act-txt"><span class="act-meta">${esc(corto[consola] || consola)} · ${+f.slice(8)} ${meses[+f.slice(5, 7) - 1]}</span>
+      <b>${esc(nombre)} <span class="act-v">v${esc(a.dataset.version)}</span></b>
+      <small>${esc(nota)}</small></span></a></li>`;
+  }).join("");
+  if (recientes.length > 3) {        // en el móvil solo se ven 3; el resto con un botón
+    lista.classList.add("plegada");
+    lista.insertAdjacentHTML("afterend", `<button type="button" class="act-mas boton secundario" id="act-mas">Ver las ${recientes.length} actualizaciones</button>`);
+    document.getElementById("act-mas").addEventListener("click", (e) => { lista.classList.remove("plegada"); e.currentTarget.remove(); });
+  }
+  sec.hidden = false;
+})();
