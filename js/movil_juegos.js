@@ -400,5 +400,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil/tales-of-the-tempest/tales-of-the-tempest.apz.000"
   ]
+ },
+ "raidou": {
+  "nombre": "Devil Summoner: Raidou Kuzunoha vs. the Soulless Army",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Shin Megami Tensei: Devil Summoner: Raidou Kuzunoha vs. the Soulless Army (EE. UU., SLUS-21431) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 3186098176,
+   "sha1": "45a7df161a5f07b2322dfb82186609a79be2c479",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 3186098176,
+   "sha1": "d804c1d5b9bc0f993202fb8b15e2f7d1c3a31f2e",
+   "nombre": "Shin Megami Tensei - Devil Summoner - Raidou Kuzunoha vs. the Soulless Army (Español).iso"
+  },
+  "descarga": 14652616,
+  "partes": [
+   "/parches-movil/raidou/raidou.apz.000"
+  ]
  }
 };
