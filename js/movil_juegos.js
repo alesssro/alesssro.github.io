@@ -423,5 +423,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil/raidou/raidou.apz.000"
   ]
+ },
+ "london-seirei-tanteidan": {
+  "nombre": "London Seirei Tanteidan",
+  "consola": "PlayStation",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "London Seirei Tanteidan (Japón, SLPS-01787) para PlayStation, en .bin",
+  "origen": {
+   "tamano": 273721056,
+   "sha1": "b0dedb87ebaf39bcaf16507efc4e9820cc2fb7e8",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 299103840,
+   "sha1": "3e68a678572e18ae870ea209dea680e01dbee459",
+   "nombre": "London Seirei Tanteidan (Español).bin"
+  },
+  "descarga": 3253142,
+  "partes": [
+   "/parches-movil-3/london-seirei-tanteidan/london-seirei-tanteidan.apz.000"
+  ]
  }
 };
