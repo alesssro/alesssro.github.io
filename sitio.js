@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "endless-frontier": { tag: "endless-frontier-v1.0", win: "Parche-Endless-Frontier-Espanol.exe", linux: "Parche-Endless-Frontier-Espanol-Linux-SteamDeck" },
     "london-seirei-tanteidan": { tag: "london-seirei-tanteidan-v1.0", win: "Parche-London-Seirei-Tanteidan-Espanol.exe", linux: "Parche-London-Seirei-Tanteidan-Espanol-Linux-SteamDeck" },
     "raidou": { tag: "raidou-v1.0", win: "Parche-Raidou-Kuzunoha-Espanol.exe", linux: "Parche-Raidou-Kuzunoha-Espanol-Linux-SteamDeck" },
     "tales-of-the-tempest": { tag: "tales-of-the-tempest-v1.0.1", win: "Parche-Tales-of-the-Tempest-Espanol.exe", linux: "Parche-Tales-of-the-Tempest-Espanol-Linux-SteamDeck" },

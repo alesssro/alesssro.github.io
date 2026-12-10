@@ -446,5 +446,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/london-seirei-tanteidan/london-seirei-tanteidan.apz.000"
   ]
+ },
+ "endless-frontier": {
+  "nombre": "Super Robot Taisen OG Saga: Endless Frontier",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Super Robot Taisen OG Saga: Endless Frontier (EE. UU.) para Nintendo DS, archivo .nds",
+  "origen": {
+   "tamano": 134217728,
+   "sha1": "975e0c4ba50bb6eb3b9061192560baa3791ca653",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 134217728,
+   "sha1": "493c9a0568429dae4128d1c4e2cd8f72c1d1ef0e",
+   "nombre": "Super Robot Taisen OG Saga - Endless Frontier (Español).nds"
+  },
+  "descarga": 1411122,
+  "partes": [
+   "/parches-movil-3/endless-frontier/endless-frontier.apz.000"
+  ]
  }
 };
