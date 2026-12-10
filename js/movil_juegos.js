@@ -469,5 +469,36 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/endless-frontier/endless-frontier.apz.000"
   ]
+ },
+ "shadow-hearts": {
+  "nombre": "Shadow Hearts",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Shadow Hearts (EE. UU., SLUS-20347) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 3101032448,
+   "sha1": "58074c97b03f56c5c83208800d02ea049c2b22d9",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 3839692800,
+   "sha1": "c896ad2a1099c28f97e7f4ab2529ce6efde13409",
+   "nombre": "Shadow Hearts (Español).iso"
+  },
+  "descarga": 424284978,
+  "partes": [
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.000",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.001",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.002",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.003",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.004",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.005",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.006",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.007",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.008"
+  ]
  }
 };
