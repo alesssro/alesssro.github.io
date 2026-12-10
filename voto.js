@@ -34,6 +34,15 @@ const VOTO = {
     { j: "Dragon Quest V", c: "PlayStation 2", v: 1 },
   ],
   ocultas: [],  // propuestas retiradas a mano (ya traducidas, repetidas o inapropiadas), en minúsculas
+  // Blindaje 10/12/2026: máximo de juegos por cuenta y semana (lo impone el servidor; aquí se aplica también al recuento
+  // desde la semana que empezó el 06/12 23:59) y grupos de cuentas que votaban por turnos lo mismo: cada grupo cuenta como UNA persona.
+  maxSemana: 3,
+  maxDesde: [2026, 12, 6, 23, 59, 59],
+  grupos: [
+    ["g-922f767f49b2a98788135191", "g-1e03e84f3e71b472d093c675", "g-7e2a93cf86d9b144c995b21e", "g-56ca55fc305e976d47a45e6d"],
+    ["g-f470e71c446cc6df5ffbf667", "g-c09f585667eaa31ac2dec6f4", "g-07e9439ae55712ab98888e4d", "g-34b142b23dae56c2eb800116", "g-26a29f56beda2462747277ef", "g-c902b3ab4c46cd321524c976", "g-999c2ceb65242b33760f4186"],
+    ["g-d28e2853fb35201694cd2de2", "g-470f954cb9b7e1a3990f4774", "g-d15d3894f668eca81e7f95a0"],
+  ],
   excluidos: ["4c74b528-8d39-41f4-abad-0e374f1323c0", "3aef3565-debf-4b90-9c61-5db2a5b15643", "e8d2eb39-93d2-4c01-be2f-6faa665cf2ce", "e9c8a70c-1e47-499a-8804-44abbe0069fe", "f035bca6-4470-4747-88cf-6d07ddde1496"],  // votantes de prueba (03/12 0:30-1:05), no cuentan en el recuento
 };
 
@@ -136,6 +145,33 @@ let votanteG = lee("votante_g", null);        // código anónimo de su cuenta d
 let credencial = null, pendiente = null;
 try { const s = JSON.parse(sessionStorage.getItem("cred_g")); if (s && s.exp > Date.now() / 1000 + 60) credencial = s.t; } catch (e) {}
 const expDe = (t) => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp || 0; } catch (e) { return 0; } };
+// Aparato: código aleatorio guardado en este navegador + huella del navegador (cifrada aquí con SHA-256). El servidor solo
+// deja votar con UNA cuenta de Google por aparato y semana (para que nadie vote con varias cuentas desde el mismo sitio).
+function dispId() {
+  let d = lee("aparato_id", null);
+  if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("")); guarda("aparato_id", d); }
+  return d;
+}
+let huellaP = null;
+function huella() {
+  return huellaP ||= (async () => {
+    const n = navigator, partes = [n.userAgent, n.language, (n.languages || []).join(","), n.platform, n.hardwareConcurrency, n.deviceMemory, n.maxTouchPoints,
+      [screen.width, screen.height, screen.colorDepth, devicePixelRatio].join("x"), Intl.DateTimeFormat().resolvedOptions().timeZone];
+    try {
+      const c = document.createElement("canvas"); c.width = 240; c.height = 60; const x = c.getContext("2d");
+      x.textBaseline = "top"; x.font = "16px Arial"; x.fillStyle = "#f60"; x.fillRect(100, 1, 62, 20);
+      x.fillStyle = "#069"; x.fillText("Traducciones Alesssro ¿ñ? 🐧", 2, 15); x.fillStyle = "rgba(102,204,0,.7)"; x.fillText("Traducciones Alesssro ¿ñ? 🐧", 4, 17);
+      partes.push(c.toDataURL());
+    } catch (e) {}
+    try {
+      const g = document.createElement("canvas").getContext("webgl"), i = g && g.getExtension("WEBGL_debug_renderer_info");
+      if (g) partes.push(i ? g.getParameter(i.UNMASKED_VENDOR_WEBGL) + "|" + g.getParameter(i.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER));
+    } catch (e) {}
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(partes.join("||")));
+    return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
+  })();
+}
+let quedan = null;   // juegos que le quedan por votar esta semana (lo dice el servidor)
 async function llamaApi(cuerpo) {
   // texto plano = petición simple, sin preflight; Apps Script responde con JSON
   const r = await fetch(VOTO.api, { method: "POST", body: JSON.stringify({ ...cuerpo, credencial }) });
@@ -145,8 +181,8 @@ function pintaSesion(msg) {
   const caja = $("#acceso-voto"); if (!caja) return;
   caja.classList.toggle("dentro", !!credencial);
   $("#acceso-estado").innerHTML = credencial
-    ? `<b>✓ Sesión iniciada.</b> Ya puedes proponer y dar +1 (uno por juego cada semana). <button type="button" class="enlace" id="salir-google">Salir</button>`
-    : `<b>🔒 Un voto por persona.</b> Para que nadie pueda votar varias veces, entra con tu cuenta de Google antes de proponer o dar +1. <span class="tenue">No vemos ni guardamos tu email. <a href="privacidad.html">Privacidad</a></span>`;
+    ? `<b>✓ Sesión iniciada.</b> ${quedan === null ? `Puedes votar hasta ${VOTO.maxSemana} juegos cada semana.` : quedan > 0 ? `Te ${quedan === 1 ? "queda" : "quedan"} <b>${quedan}</b> de ${VOTO.maxSemana} votos esta semana.` : "Ya has usado tus " + VOTO.maxSemana + " votos de esta semana: el domingo a las 23:59 se reinician."} <button type="button" class="enlace" id="salir-google">Salir</button>`
+    : `<b>🔒 Un voto por persona.</b> Para que nadie pueda votar varias veces, entra con tu cuenta de Google antes de proponer o dar +1. Cada persona tiene <b>${VOTO.maxSemana} votos a la semana</b>. <span class="tenue">No vemos ni guardamos tu email. <a href="privacidad.html">Privacidad</a></span>`;
   $("#boton-google").hidden = !!credencial;
   if (msg) { const m = $("#acceso-msg"); m.textContent = msg; m.hidden = false; }
 }
@@ -154,7 +190,7 @@ async function alEntrar(resp) {
   credencial = resp.credential;
   try { sessionStorage.setItem("cred_g", JSON.stringify({ t: credencial, exp: expDe(credencial) })); } catch (e) {}
   pintaSesion();
-  try { const r = await llamaApi({ accion: "yo" }); if (r.ok) { votanteG = r.votante; guarda("votante_g", votanteG); pintaPropuestas(); } } catch (e) {}
+  try { const r = await llamaApi({ accion: "yo" }); if (r.ok) { votanteG = r.votante; guarda("votante_g", votanteG); if (typeof r.quedan === "number") quedan = r.quedan; pintaSesion(); pintaPropuestas(); } } catch (e) {}
   if (pendiente) { const f = pendiente; pendiente = null; f(); }
 }
 function pideSesion(accion) {
@@ -167,14 +203,18 @@ function pideSesion(accion) {
 async function envia(datos) {
   if (!credencial) return { ok: false, motivo: "sesion" };
   let r;
-  try { r = await llamaApi({ accion: "votar", ...datos }); } catch (e) { return { ok: false, motivo: "red" }; }
+  try { r = await llamaApi({ accion: "votar", ...datos, disp: dispId(), aparato: await huella() }); } catch (e) { return { ok: false, motivo: "red" }; }
   if (r.votante) { votanteG = r.votante; guarda("votante_g", votanteG); }
+  if (typeof r.quedan === "number") { quedan = r.quedan; pintaSesion(); }
   if (r.motivo === "sesion") { credencial = null; try { sessionStorage.removeItem("cred_g"); } catch (e) {} pintaSesion(); }
   return r;
 }
 const MOTIVO = { ya: "Ya has votado ese juego esta semana con esta cuenta. El domingo a las 23:59 los votos vuelven a cero y podrás votarlo otra vez.", limite: "Has llegado al máximo de votos por hoy. ¡Vuelve mañana!",
   datos: "Ese nombre de juego no es válido.", red: "No se pudo enviar. Revisa tu conexión y vuelve a intentarlo.", ocupado: "Hay mucha gente votando ahora mismo; prueba otra vez en unos segundos.",
-  sesion: "Tu sesión ha caducado: vuelve a entrar con Google." };
+  sesion: "Tu sesión ha caducado: vuelve a entrar con Google.",
+  maximo: "Ya has usado tus 3 votos de esta semana. El domingo a las 23:59 se reinician y podrás votar otra vez.",
+  aparato: "Desde este aparato ya se ha votado esta semana con otra cuenta de Google. Solo vale una cuenta por persona.",
+  version: "La página está desactualizada: recárgala (F5) y vuelve a intentarlo." };
 (() => {
   const caja = $("#acceso-voto"); if (!caja) return;
   pintaSesion();
@@ -293,8 +333,20 @@ function propuestas(hasta = Infinity, fuera = new Set(), desde = -Infinity) {
     if (t) g[k].t = Math.min(g[k].t, t);
   };
   VOTO.previas.forEach((p) => suma(p.j, p.c, null, p.v, 0, desde === -Infinity));   // solo contaron la primera semana
+  // cada grupo de cuentas sospechoso = una persona; desde maxDesde, solo cuentan los primeros maxSemana juegos de cada persona y semana
+  const alias = {}; VOTO.grupos.forEach((gr) => gr.forEach((c) => { alias[c] = gr[0]; }));
+  const quienDe = (v) => alias[v] || alias[(v || "").slice(0, 10)] || v;
+  const maxD = utc(VOTO.maxDesde), usados = {};
   RESP.filter((r) => (r.tipo === "propuesta" || r.tipo === "apoyo") && !VOTO.excluidos.includes(r.votante) && (r.ts || 0) <= hasta)
-    .forEach((r) => suma(r.juego, r.consola, r.votante, 1, r.ts, (r.ts || 0) > desde));
+    .sort((a, b) => (a.ts || 0) - (b.ts || 0))
+    .forEach((r) => {
+      const q = quienDe(r.votante);
+      if (q && (r.ts || 0) > maxD) {
+        const u = (usados[q + "|" + Math.floor(((r.ts || 0) - maxD - 1) / SEMANA)] ||= new Set()), k = clave(r.juego || "");
+        if (!u.has(k)) { if (u.size >= VOTO.maxSemana) return; u.add(k); }
+      }
+      suma(r.juego, r.consola, q, 1, r.ts, (r.ts || 0) > desde);
+    });
   // su voto recién enviado cuenta ya aunque la hoja tarde un minuto en actualizarse (solo si es de esta semana)
   if (hasta === Infinity && votanteG) lee("apoyos_g", []).filter((a) => (a.ts || 0) > desde).forEach((a) => suma(a.j, a.c, votanteG));
   // empate: gana el que se propuso antes
