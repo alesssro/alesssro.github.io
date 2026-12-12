@@ -485,10 +485,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 3839692800,
-   "sha1": "c896ad2a1099c28f97e7f4ab2529ce6efde13409",
+   "sha1": "392c61986b0fa69cffaa2d8eafe2c1ec85224053",
    "nombre": "Shadow Hearts (Español).iso"
   },
-  "descarga": 424284978,
+  "descarga": 928405123,
   "partes": [
    "/parches-movil-4/shadow-hearts/shadow-hearts.apz.000",
    "/parches-movil-4/shadow-hearts/shadow-hearts.apz.001",
@@ -498,7 +498,18 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-4/shadow-hearts/shadow-hearts.apz.005",
    "/parches-movil-4/shadow-hearts/shadow-hearts.apz.006",
    "/parches-movil-4/shadow-hearts/shadow-hearts.apz.007",
-   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.008"
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.008",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.009",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.010",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.011",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.012",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.013",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.014",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.015",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.016",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.017",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.018",
+   "/parches-movil-4/shadow-hearts/shadow-hearts.apz.019"
   ]
  }
 };
