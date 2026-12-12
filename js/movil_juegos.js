@@ -511,5 +511,28 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-4/shadow-hearts/shadow-hearts.apz.018",
    "/parches-movil-4/shadow-hearts/shadow-hearts.apz.019"
   ]
+ },
+ "endless-frontier-exceed": {
+  "nombre": "Endless Frontier EXCEED: Super Robot Taisen OG Saga",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Mugen no Frontier EXCEED: Super Robot Taisen OG Saga (Japón) para Nintendo DS, en .nds",
+  "origen": {
+   "tamano": 268435456,
+   "sha1": "0676cb25b6c33de63c9c2889dad213f8653e3a18",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 268435456,
+   "sha1": "d158282a42f910d1540db397f212528010113b08",
+   "nombre": "Endless Frontier EXCEED - Super Robot Taisen OG Saga (Español).nds"
+  },
+  "descarga": 2396537,
+  "partes": [
+   "/parches-movil-3/endless-frontier-exceed/endless-frontier-exceed.apz.000"
+  ]
  }
 };
