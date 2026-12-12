@@ -558,5 +558,31 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-3/digital-devil-saga/digital-devil-saga.apz.000",
    "/parches-movil-3/digital-devil-saga/digital-devil-saga.apz.001"
   ]
+ },
+ "digital-devil-saga-2": {
+  "nombre": "Shin Megami Tensei: Digital Devil Saga 2",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Shin Megami Tensei: Digital Devil Saga 2 (EE. UU., SLUS-21152) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 4677500928,
+   "sha1": "07e38497b8fbea50fb6da6313bfd62d4090fb693",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 4677500928,
+   "sha1": "0c1f0d7667c5525d4e3af9e74708e9085fa8d085",
+   "nombre": "Shin Megami Tensei - Digital Devil Saga 2 (Español).iso"
+  },
+  "descarga": 150740705,
+  "partes": [
+   "/parches-movil-3/digital-devil-saga-2/digital-devil-saga-2.apz.000",
+   "/parches-movil-3/digital-devil-saga-2/digital-devil-saga-2.apz.001",
+   "/parches-movil-3/digital-devil-saga-2/digital-devil-saga-2.apz.002",
+   "/parches-movil-3/digital-devil-saga-2/digital-devil-saga-2.apz.003"
+  ]
  }
 };

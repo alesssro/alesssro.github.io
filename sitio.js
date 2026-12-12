@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "digital-devil-saga-2": { tag: "digital-devil-saga-2-v1.0", win: "Parche-Digital-Devil-Saga-2-Espanol.exe", linux: "Parche-Digital-Devil-Saga-2-Espanol-Linux-SteamDeck" },
     "digital-devil-saga": { tag: "digital-devil-saga-v1.0", win: "Parche-Digital-Devil-Saga-Espanol.exe", linux: "Parche-Digital-Devil-Saga-Espanol-Linux-SteamDeck" },
     "endless-frontier-exceed": { tag: "endless-frontier-exceed-v1.0", win: "Parche-Endless-Frontier-EXCEED-Espanol.exe", linux: "Parche-Endless-Frontier-EXCEED-Espanol-Linux-SteamDeck" },
     "shadow-hearts": { tag: "shadow-hearts-v1.0.1", win: "Parche-Shadow-Hearts-Espanol.exe", linux: "Parche-Shadow-Hearts-Espanol-Linux-SteamDeck" },
