@@ -534,5 +534,29 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/endless-frontier-exceed/endless-frontier-exceed.apz.000"
   ]
+ },
+ "digital-devil-saga": {
+  "nombre": "Shin Megami Tensei: Digital Devil Saga",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Shin Megami Tensei: Digital Devil Saga (EE. UU., SLUS-20974) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 4539547648,
+   "sha1": "f022cc27d2c333db64f1f1a46b312aafc5ce632e",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 4539547648,
+   "sha1": "9820d80cc75baaefa8721e887e85dbc994fcdc12",
+   "nombre": "Shin Megami Tensei - Digital Devil Saga (Español).iso"
+  },
+  "descarga": 67039764,
+  "partes": [
+   "/parches-movil-3/digital-devil-saga/digital-devil-saga.apz.000",
+   "/parches-movil-3/digital-devil-saga/digital-devil-saga.apz.001"
+  ]
  }
 };
