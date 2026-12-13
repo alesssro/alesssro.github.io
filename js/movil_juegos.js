@@ -299,7 +299,7 @@ window.JUEGOS_MOVIL = {
    "sha1": "43ccaf7bab2bbf522fad87c7e36beabc4c5f69ad",
    "nombre": "Front Mission (Español).nds"
   },
-  "descarga": 21665739,
+  "descarga": 884534,
   "partes": [
    "/parches-movil/front-mission-ds/front-mission-ds.apz.000"
   ]
