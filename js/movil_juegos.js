@@ -346,11 +346,11 @@ window.JUEGOS_MOVIL = {
    "ceros_hasta": 0
   },
   "salida": {
-   "tamano": 259954688,
-   "sha1": "bf743da98d98e39a3ded74879c4202a479e4ce2d",
+   "tamano": 259935744,
+   "sha1": "766a20cdb7da1200e1100cad780db9eb8653fbf9",
    "nombre": "ASH - Archaic Sealed Heat (Español).nds"
   },
-  "descarga": 882570,
+  "descarga": 905311,
   "partes": [
    "parches/ash/ash.apz.000"
   ]
