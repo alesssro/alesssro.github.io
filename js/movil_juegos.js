@@ -128,14 +128,13 @@ window.JUEGOS_MOVIL = {
    "ceros_hasta": 0
   },
   "salida": {
-   "tamano": 117575304,
-   "sha1": "a2187ad3a945de8f04806b2e77c63e6d0ee3febb",
+   "tamano": 117523080,
+   "sha1": "f5703a5ad955a95d0a5a61ce4cfa78a0b702e2ba",
    "nombre": "Knights in the Nightmare (Español).nds"
   },
-  "descarga": 70226764,
+  "descarga": 1910273,
   "partes": [
-   "/parches-movil/knights-in-the-nightmare/knights-in-the-nightmare.apz.000",
-   "/parches-movil/knights-in-the-nightmare/knights-in-the-nightmare.apz.001"
+   "/parches-movil/knights-in-the-nightmare/knights-in-the-nightmare.apz.000"
   ]
  },
  "grand-knights-history": {
@@ -227,11 +226,11 @@ window.JUEGOS_MOVIL = {
    "ceros_hasta": 0
   },
   "salida": {
-   "tamano": 69685352,
-   "sha1": "9a338b8a00784f7983562930d9ce5958099a80f0",
+   "tamano": 69844072,
+   "sha1": "2a4a2bc0692f7fc6c611e8ea6ad5604ad35013c8",
    "nombre": "Valkyrie Profile - Covenant of the Plume (Español).nds"
   },
-  "descarga": 44745488,
+  "descarga": 458384,
   "partes": [
    "/parches-movil/valkyrie-profile-covenant/valkyrie-profile-covenant.apz.000"
   ]
@@ -251,10 +250,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 49772680,
-   "sha1": "2bb69fc2b68aeeefbf73e5c90fce7eb307907ea9",
+   "sha1": "a39a30d3f7b23d262f97b164a7c05c4eda12f2e3",
    "nombre": "Rondo of Swords (Español).nds"
   },
-  "descarga": 6995357,
+  "descarga": 420884,
   "partes": [
    "parches/rondo-of-swords/rondo-of-swords.apz.000"
   ]
@@ -393,10 +392,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 78819496,
-   "sha1": "dfec24473a2b64322e26bbfb8052bf20619ef35b",
+   "sha1": "2d74f0efdfae3ab76a9a38aa837fb44105ca3688",
    "nombre": "Tales of the Tempest (Español).nds"
   },
-  "descarga": 30401845,
+  "descarga": 385013,
   "partes": [
    "/parches-movil/tales-of-the-tempest/tales-of-the-tempest.apz.000"
   ]

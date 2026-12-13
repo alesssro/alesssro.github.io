@@ -125,12 +125,29 @@
     const j = o.juego, src = o.origen, fz = raiz.fzstd;
     const L = new Lector(j.partes, o.fetchFn || ((u) => fetch(u, { cache: "no-cache" })), o.alDescargar);
     const magia = new TextDecoder().decode(await L.leer(8));
-    if (magia !== "ALSRAPZ1") throw new Error("parche");
+    if (magia !== "ALSRAPZ1" && magia !== "ALSRAPZ2") throw new Error("parche");
     const n = new DataView((await L.leer(4)).slice().buffer).getUint32(0, true);
     const cab = JSON.parse(new TextDecoder().decode(await L.leer(n)));
     if (cab.origen.sha1 !== j.origen.sha1 || cab.salida.sha1 !== j.salida.sha1) throw new Error("parche");
     const total = cab.salida.tamano, partes = [];
     let cur = 0;
+    if (magia === "ALSRAPZ2") {
+      // formato 2 (DS): operaciones [u32 largo | u64 origen]; origen = ~0 -> datos nuevos, si no, trozo de ese punto del original
+      const u32 = async () => new DataView((await L.leer(4)).slice().buffer).getUint32(0, true);
+      const nops = await u32(), ops = fz.decompress(await L.leer(await u32())), nuevos = fz.decompress(await L.leer(await u32()));
+      if (ops.length !== nops * 12) throw new Error("parche");
+      const dv = new DataView(ops.buffer, ops.byteOffset, ops.length);
+      let d = 0;
+      for (let i = 0; i < ops.length; i += 12) {
+        const n = dv.getUint32(i, true), bajo = dv.getUint32(i + 4, true), alto = dv.getUint32(i + 8, true);
+        if (bajo === 0xffffffff && alto === 0xffffffff) { partes.push(nuevos.subarray(d, d + n)); d += n; }
+        else { const o2 = bajo + alto * 0x100000000; partes.push(src.slice(o2, o2 + n)); }
+        cur += n;
+      }
+      if (cur !== total || d !== nuevos.length) throw new Error("parche");
+      if (o.alAplicar) o.alAplicar(1);
+      return { blob: new Blob(partes, { type: "application/octet-stream" }), cab };
+    }
     const hueco = (hasta) => {
       if (hasta <= cur) return;
       const a = Math.min(hasta, src.size);
