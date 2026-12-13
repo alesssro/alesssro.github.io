@@ -7,9 +7,9 @@ const CFG = {
   juegos: {
     "digital-devil-saga-2": { tag: "digital-devil-saga-2-v1.0", win: "Parche-Digital-Devil-Saga-2-Espanol.exe", linux: "Parche-Digital-Devil-Saga-2-Espanol-Linux-SteamDeck" },
     "digital-devil-saga": { tag: "digital-devil-saga-v1.0", win: "Parche-Digital-Devil-Saga-Espanol.exe", linux: "Parche-Digital-Devil-Saga-Espanol-Linux-SteamDeck" },
-    "endless-frontier-exceed": { tag: "endless-frontier-exceed-v1.0", win: "Parche-Endless-Frontier-EXCEED-Espanol.exe", linux: "Parche-Endless-Frontier-EXCEED-Espanol-Linux-SteamDeck" },
+    "endless-frontier-exceed": { tag: "endless-frontier-exceed-v1.0.1", win: "Parche-Endless-Frontier-EXCEED-Espanol.exe", linux: "Parche-Endless-Frontier-EXCEED-Espanol-Linux-SteamDeck" },
     "shadow-hearts": { tag: "shadow-hearts-v1.0.1", win: "Parche-Shadow-Hearts-Espanol.exe", linux: "Parche-Shadow-Hearts-Espanol-Linux-SteamDeck" },
-    "endless-frontier": { tag: "endless-frontier-v1.0", win: "Parche-Endless-Frontier-Espanol.exe", linux: "Parche-Endless-Frontier-Espanol-Linux-SteamDeck" },
+    "endless-frontier": { tag: "endless-frontier-v1.0.1", win: "Parche-Endless-Frontier-Espanol.exe", linux: "Parche-Endless-Frontier-Espanol-Linux-SteamDeck" },
     "london-seirei-tanteidan": { tag: "london-seirei-tanteidan-v1.0", win: "Parche-London-Seirei-Tanteidan-Espanol.exe", linux: "Parche-London-Seirei-Tanteidan-Espanol-Linux-SteamDeck" },
     "raidou": { tag: "raidou-v1.0", win: "Parche-Raidou-Kuzunoha-Espanol.exe", linux: "Parche-Raidou-Kuzunoha-Espanol-Linux-SteamDeck" },
     "tales-of-the-tempest": { tag: "tales-of-the-tempest-v1.0.2", win: "Parche-Tales-of-the-Tempest-Espanol.exe", linux: "Parche-Tales-of-the-Tempest-Espanol-Linux-SteamDeck" },

@@ -461,10 +461,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 134217728,
-   "sha1": "493c9a0568429dae4128d1c4e2cd8f72c1d1ef0e",
+   "sha1": "8e23a2e0438766d9a5b82574706a1fae2275d93a",
    "nombre": "Super Robot Taisen OG Saga - Endless Frontier (Español).nds"
   },
-  "descarga": 1411122,
+  "descarga": 922293,
   "partes": [
    "/parches-movil-3/endless-frontier/endless-frontier.apz.000"
   ]
@@ -526,10 +526,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 268435456,
-   "sha1": "d158282a42f910d1540db397f212528010113b08",
+   "sha1": "dbd855ccc9372a3b25391218a52eb99bfa547615",
    "nombre": "Endless Frontier EXCEED - Super Robot Taisen OG Saga (Español).nds"
   },
-  "descarga": 2396537,
+  "descarga": 1679564,
   "partes": [
    "/parches-movil-3/endless-frontier-exceed/endless-frontier-exceed.apz.000"
   ]
