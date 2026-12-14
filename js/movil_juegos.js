@@ -629,5 +629,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/spectral-souls/spectral-souls.apz.000"
   ]
+ },
+ "raidou-2": {
+  "nombre": "Devil Summoner 2: Raidou Kuzunoha vs. King Abaddon",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Shin Megami Tensei: Devil Summoner 2: Raidou Kuzunoha vs. King Abaddon (EE. UU., SLUS-21845) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 3853156352,
+   "sha1": "931f076a7c2a02e23a72f19c53bb64442d96fcc8",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 3853156352,
+   "sha1": "4328b22521944059b376a65143a2627061b083b9",
+   "nombre": "Shin Megami Tensei - Devil Summoner 2 - Raidou Kuzunoha vs. King Abaddon (Español).iso"
+  },
+  "descarga": 35217687,
+  "partes": [
+   "/parches-movil/raidou-2/raidou-2.apz.000"
+  ]
  }
 };
