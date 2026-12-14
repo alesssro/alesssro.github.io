@@ -170,6 +170,7 @@ async function envia(datos) {
   return r;
 }
 const MOTIVO = { ya: "Ya has propuesto ese juego esta semana con esta cuenta.", limite: "Has llegado al máximo por hoy. ¡Vuelve mañana!",
+  nombre: "Ese nombre de usuario no se puede usar o ya lo tiene otra persona: elige otro.",
   datos: "Ese nombre de juego no es válido o el texto lleva un enlace: quítalo y vuelve a enviarlo.", argumento: "Cuéntame un poco más: hacen falta al menos 80 letras.",
   red: "No se pudo enviar. Revisa tu conexión y vuelve a intentarlo.", ocupado: "Hay mucha gente enviando ahora mismo; prueba otra vez en unos segundos.",
   sesion: "Tu sesión ha caducado: vuelve a entrar con Google.",
@@ -201,20 +202,47 @@ const MOTIVO = { ya: "Ya has propuesto ese juego esta semana con esta cuenta.", 
     const n = f.comentario.value.trim().length;
     cl.textContent = n < VOTO.minArgumento ? `Mínimo ${VOTO.minArgumento} letras${n ? `: faltan ${VOTO.minArgumento - n}` : ""}.` : `${n} de 1.000 letras.`;
   };
+  f.usuario.value = lee("usuario", "");
   f.comentario.addEventListener("input", letras);
   async function propone() {
-    const j = f.juego.value.trim(), com = f.comentario.value.trim();
+    const j = f.juego.value.trim(), com = f.comentario.value.trim(), us = f.usuario.value.trim();
+    if (us.length < 2) { est.textContent = "Escribe el nombre de usuario con el que quieres firmar."; f.usuario.focus(); return; }
     if (j.length < 2) { est.textContent = "Escribe el nombre del juego."; f.juego.focus(); return; }
     if (com.length < VOTO.minArgumento) { est.textContent = MOTIVO.argumento; f.comentario.focus(); return; }
     if (!credencial) { est.textContent = "Entra con tu cuenta de Google (arriba) y se enviará tu propuesta."; pideSesion(propone); return; }
     bt.disabled = true; bt.textContent = "Enviando…";
-    const r = await envia({ tipo: "propuesta", juego: j, consola: f.consola.value, comentario: com });
-    if (r.ok) { est.textContent = `¡Gracias! He recibido tu propuesta de «${j}».`; f.reset(); letras(); }
+    const r = await envia({ tipo: "propuesta", usuario: us, juego: j, consola: f.consola.value, comentario: com });
+    if (r.ok) { est.textContent = `¡Gracias, ${us}! He recibido tu propuesta de «${j}». Saldrá en el mural cuando la revise.`; guarda("usuario", us); f.reset(); f.usuario.value = us; letras(); }
     else if (r.motivo === "sesion") { pideSesion(propone); est.textContent = MOTIVO.sesion; }
     else est.textContent = MOTIVO[r.motivo] || MOTIVO.red;
     bt.disabled = false; bt.textContent = "Enviar propuesta";
   }
   f.addEventListener("submit", (e) => { e.preventDefault(); propone(); });
+})();
+
+// ---------- Mural: propuestas revisadas, firmadas con el nombre de usuario ----------
+(async () => {
+  const ol = $("#mural-lista"), portada = $("#mural-portada"), mas = $("#mural-mas"), busca = $("#buscar-propuesta");
+  if (!ol) return;
+  const lista = async (u) => { try { const x = await (await fetch(u)).json(); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+  const dia = (f) => { const m = /^(\d+)\/(\d+)\/(\d+)/.exec(f || ""); return m ? new Date(Date.UTC(+m[3], m[2] - 1, +m[1])).toLocaleDateString("es-ES", { day: "numeric", month: "long", timeZone: "UTC" }) : ""; };
+  const tarjeta = (p) => `<li class="prop${p.e ? " con-estado" : ""}">
+    <div class="prop-cab"><div><h4>${esc(p.j)}</h4><small>${esc(p.c)}</small></div>${p.e ? `<span class="estado-eleg">${esc(p.e)}</span>` : ""}</div>
+    <p class="prop-txt">${esc(p.t)}</p>
+    ${p.r ? `<p class="prop-resp"><b>Alesssro responde:</b> ${esc(p.r)}</p>` : ""}
+    <p class="prop-pie"><span class="avatar" aria-hidden="true">${esc([...(p.u || "?")][0].toUpperCase())}</span><b>${esc(p.u || "Anónimo")}</b><small>${esc(dia(p.f))}</small></p></li>`;
+  let todas = await lista("js/propuestas_anteriores.json"), tope = 9;
+  const pinta = () => {
+    const q = clave(busca.value), vis = todas.filter((p) => !q || clave(`${p.j} ${p.c} ${p.u}`).includes(q));
+    ol.innerHTML = vis.slice(0, tope).map(tarjeta).join("") || '<li class="mini">No hay propuestas con esa búsqueda. ¡Escribe la primera!</li>';
+    mas.hidden = vis.length <= tope;
+    portada.innerHTML = todas.slice(0, 3).map(tarjeta).join("");
+  };
+  busca.addEventListener("input", () => { tope = 9; pinta(); });
+  mas.addEventListener("click", () => { tope += 9; pinta(); });
+  pinta();
+  const nuevas = await lista(VOTO.api + "?propuestas=1&t=" + Math.floor(Date.now() / 60000));
+  if (nuevas.length) { todas = nuevas.concat(todas); pinta(); }
 })();
 
 // ---------- Novedades por email (formulario privado aparte: los emails NO van a la hoja pública de votos) ----------

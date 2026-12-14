@@ -595,3 +595,27 @@ code { background: rgba(239, 230, 210, .07); border-radius: 3px; }
 @media (max-width: 860px) { .act-lista { grid-template-columns: 1fr; } .act-item img { width: 80px; height: 60px; } }
 .act-mas { display: none; margin-top: 10px; width: 100%; justify-content: center; }
 @media (max-width: 860px) { .act-lista.plegada li:nth-child(n+4) { display: none; } .act-mas { display: flex; } }
+
+/* Mural de propuestas (15/12/2026) */
+.mural-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; margin-top: 44px; }
+.ultimas .mural-cab { margin-top: 0; }
+.mural-cab h2, .mural-cab h3 { margin: 0; }
+.mural-cab h3 { font-size: 1.5rem; }
+.mural-cab input { font: inherit; color: var(--texto); background: var(--fondo); border: 1px solid rgba(239, 230, 210, .2); border-radius: 4px; padding: 10px 12px; width: 280px; max-width: 100%; }
+.mural { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.prop { display: flex; flex-direction: column; background: var(--tarjeta); border: 1px solid rgba(239, 230, 210, .12); border-radius: var(--radio); padding: 20px; }
+.prop.con-estado { border-color: rgba(232, 176, 75, .5); }
+.prop-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.prop h4 { margin: 0; font-family: var(--titulos); font-size: 1.08rem; line-height: 1.3; overflow-wrap: anywhere; }
+.prop small { color: var(--tenue); }
+.prop-txt { color: var(--suave); margin: 12px 0 16px; white-space: pre-line; overflow-wrap: anywhere; }
+.ultimas .prop-txt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.prop-resp { margin: 0 0 16px; padding: 10px 12px; border-left: 3px solid var(--acento); background: rgba(232, 176, 75, .07); color: var(--texto); font-size: .95rem; overflow-wrap: anywhere; }
+.prop-pie { display: flex; align-items: center; gap: 9px; margin: auto 0 0; padding-top: 12px; border-top: 1px solid rgba(239, 230, 210, .1); }
+.prop-pie b { overflow-wrap: anywhere; }
+.prop-pie small { margin-left: auto; white-space: nowrap; }
+.avatar { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--acento); color: #14110a; font-weight: 700; font-size: .85rem; }
+.mural-mas { display: block; margin: 20px auto 0; cursor: pointer; font: inherit; font-weight: 600; }
+.mural-mas[hidden] { display: none; }
+@media (max-width: 980px) { .mural { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .mural { grid-template-columns: 1fr; } .mural-cab input { width: 100%; } }

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=VT323&display=swap">
-<link rel="stylesheet" href="estilo.css?v=20261205b">
+<link rel="stylesheet" href="estilo.css?v=20261215b">
 </head>
 <body>
 
@@ -29,8 +29,8 @@
     <a href="#proyecto">El objetivo</a>
     <a href="#spectral-souls">¡Novedades!</a>
     <a href="#juegos">Juegos</a>
+    <a href="#proponer">💡 Propuestas</a>
     <a href="#mi-lista">Próximas</a>
-    <a href="#proponer">💡 Propón</a>
     <a class="nav-avisos" href="#novedades" aria-label="Avisos por email">📬<span class="solo-pc"> Avisos</span></a>
     <a href="#instalar">Cómo instalar</a>
     <a href="#preguntas">Preguntas</a>
@@ -76,6 +76,14 @@
     <p class="act-nota">¿Ya tenías alguno? Descarga el parche nuevo y aplícalo otra vez a tu juego original. <b>Tus partidas guardadas siguen sirviendo.</b></p>
   </div>
   <ul class="act-lista" id="act-lista"></ul>
+</section>
+
+<section id="ultimas-propuestas" class="ultimas" aria-labelledby="t-ultimas">
+  <div class="mural-cab">
+    <div><p class="rotulo">💡 Vuestras propuestas</p><h2 id="t-ultimas">¿Qué juego debería traducir?</h2></div>
+    <a class="boton" href="#proponer">Propón el tuyo</a>
+  </div>
+  <ul class="mural" id="mural-portada"></ul>
 </section>
 
 <section id="juegos">
@@ -704,6 +712,64 @@
   </div>
 </section>
 
+<section id="proponer" class="votar publico">
+  <span id="votar"></span>
+  <p class="rotulo">Vuestras propuestas</p>
+  <h2>Convénceme: ¿qué juego debería traducir?</h2>
+  <p class="entradilla">Ya no hay votaciones. Propón el juego que quieras, de cualquier género, y cuéntame por qué merece estar en español. <b>Leo las propuestas y elijo yo</b> las que más me convenzan: cuenta el argumento, no cuántas veces se pida. Las propuestas se publican aquí con el nombre de quien las escribe.</p>
+
+  <div class="acceso-voto" id="acceso-voto">
+    <p class="acceso-estado" id="acceso-estado"><b>🔒 Entra para proponer.</b> Se pide una cuenta de Google para evitar el spam. <span class="tenue">No vemos ni guardamos tu email. <a href="privacidad.html">Privacidad</a></span></p>
+    <div class="boton-google" id="boton-google"></div>
+    <p class="acceso-msg" id="acceso-msg" role="status" hidden></p>
+  </div>
+
+  <div class="dos-propuestas">
+    <form class="caja-voto form-propuesta" id="form-propuesta">
+      <h3>Propón un juego</h3>
+      <label>Tu nombre de usuario <input name="usuario" required minlength="2" maxlength="24" placeholder="El que verá la gente" autocomplete="nickname"></label>
+      <label>Juego <input name="juego" required maxlength="70" placeholder="Ej.: Tactics Ogre: The Knight of Lodis" autocomplete="off"></label>
+      <label>Consola
+        <select name="consola" required>
+          <option value="">Elige la consola…</option>
+          <option>PlayStation</option><option>PlayStation 2</option><option>PSP</option><option>Nintendo DS</option><option>Nintendo 3DS</option>
+          <option>Super Nintendo</option><option>Game Boy Advance</option><option>Nintendo 64</option><option>GameCube</option><option>Wii</option>
+          <option>Sega Saturn</option><option>Mega Drive</option><option>Dreamcast</option><option>PC Engine</option><option>Xbox 360</option><option>PS3</option><option>PS Vita</option><option>Otra</option>
+        </select>
+      </label>
+      <label>¿Por qué debería traducirlo? <textarea name="comentario" required minlength="80" maxlength="1000" rows="7" placeholder="Qué lo hace especial, a quién le gustaría, qué se pierde quien no sabe inglés o japonés…"></textarea></label>
+      <p class="mini" id="cuenta-letras" aria-live="polite">Mínimo 80 letras.</p>
+      <button class="boton" type="submit">Enviar propuesta</button>
+      <p class="mini" id="propuesta-estado" role="status">Se publicará en la web con tu nombre de usuario cuando la revise. Usa un apodo y no pongas datos personales. Hasta 3 por semana.</p>
+    </form>
+    <div class="caja-voto consejos">
+      <div class="cab-voto"><h3>Qué me convence</h3></div>
+      <ul class="incluye">
+        <li><b>Qué tiene de especial:</b> la historia, los personajes o una forma de jugar distinta.</li>
+        <li><b>Por qué hace falta en español:</b> si depende mucho del texto o nunca salió de Japón.</li>
+        <li><b>A quién le gustaría:</b> una saga con seguidores o una joya que casi nadie conoce.</li>
+        <li><b>Tu historia con él:</b> por qué te importa a ti.</li>
+      </ul>
+      <p class="mini">Antes de elegir un juego compruebo que no tenga ya traducción al español y que se pueda traducir. Proponerlo no garantiza que salga.</p>
+    </div>
+  </div>
+
+  <div class="mural-cab" id="mural">
+    <div><p class="rotulo">El mural</p><h3>Lo que pedís vosotros</h3></div>
+    <input type="search" id="buscar-propuesta" placeholder="Buscar juego o usuario…" aria-label="Buscar en las propuestas">
+  </div>
+  <ul class="mural" id="mural-lista"><li class="mini">Cargando propuestas…</li></ul>
+  <button type="button" class="boton secundario mural-mas" id="mural-mas" hidden>Ver más propuestas</button>
+
+  <div class="caja-voto">
+    <div class="cab-voto"><h3>🏆 Juegos que salieron de vosotros</h3></div>
+    <ol class="elegidos" id="elegidos">
+      <li><span class="trofeo" aria-hidden="true">★</span><span class="nom-prop"><b><a href="#tales-of-innocence">Tales of Innocence</a></b> <small class="mini">Nintendo DS</small><small class="mini cuando">Ganó la votación del 13 de diciembre</small></span><span class="estado-eleg">Publicado</span></li>
+      <li><span class="trofeo" aria-hidden="true">★</span><span class="nom-prop"><b><a href="#tales-of-the-tempest">Tales of the Tempest</a></b> <small class="mini">Nintendo DS</small><small class="mini cuando">Ganó la votación del 6 de diciembre</small></span><span class="estado-eleg">Publicado</span></li>
+    </ol>
+  </div>
+</section>
+
 
 <section id="proyecto" class="pasos proyecto">
   <p class="rotulo">El proyecto</p>
@@ -736,56 +802,6 @@
       <h3>¿Y después?</h3>
       <p class="mini">Lo que viene detrás es sorpresa. Se anunciará aquí cuando empiece su traducción.</p>
     </div>
-  </div>
-</section>
-
-<section id="proponer" class="votar publico">
-  <span id="votar"></span>
-  <p class="rotulo">Vuestras propuestas</p>
-  <h2>Convénceme: ¿qué juego debería traducir?</h2>
-  <p class="entradilla">Ya no hay votaciones. Propón el juego que quieras, de cualquier género, y cuéntame por qué merece estar en español. <b>Leo las propuestas y elijo yo</b> las que más me convenzan: cuenta el argumento, no cuántas veces se pida.</p>
-
-  <div class="acceso-voto" id="acceso-voto">
-    <p class="acceso-estado" id="acceso-estado"><b>🔒 Entra para proponer.</b> Se pide una cuenta de Google para evitar el spam. <span class="tenue">No vemos ni guardamos tu email. <a href="privacidad.html">Privacidad</a></span></p>
-    <div class="boton-google" id="boton-google"></div>
-    <p class="acceso-msg" id="acceso-msg" role="status" hidden></p>
-  </div>
-
-  <div class="dos-propuestas">
-    <form class="caja-voto form-propuesta" id="form-propuesta">
-      <h3>Propón un juego</h3>
-      <label>Juego <input name="juego" required maxlength="70" placeholder="Ej.: Tactics Ogre: The Knight of Lodis" autocomplete="off"></label>
-      <label>Consola
-        <select name="consola" required>
-          <option value="">Elige la consola…</option>
-          <option>PlayStation</option><option>PlayStation 2</option><option>PSP</option><option>Nintendo DS</option><option>Nintendo 3DS</option>
-          <option>Super Nintendo</option><option>Game Boy Advance</option><option>Nintendo 64</option><option>GameCube</option><option>Wii</option>
-          <option>Sega Saturn</option><option>Mega Drive</option><option>Dreamcast</option><option>PC Engine</option><option>Xbox 360</option><option>PS3</option><option>PS Vita</option><option>Otra</option>
-        </select>
-      </label>
-      <label>¿Por qué debería traducirlo? <textarea name="comentario" required minlength="80" maxlength="1000" rows="7" placeholder="Qué lo hace especial, a quién le gustaría, qué se pierde quien no sabe inglés o japonés…"></textarea></label>
-      <p class="mini" id="cuenta-letras" aria-live="polite">Mínimo 80 letras.</p>
-      <button class="boton" type="submit">Enviar propuesta</button>
-      <p class="mini" id="propuesta-estado" role="status">Hasta 3 propuestas por semana. No pongas datos personales: el texto puede verse públicamente.</p>
-    </form>
-    <div class="caja-voto consejos">
-      <div class="cab-voto"><h3>Qué me convence</h3></div>
-      <ul class="incluye">
-        <li><b>Qué tiene de especial:</b> la historia, los personajes o una forma de jugar distinta.</li>
-        <li><b>Por qué hace falta en español:</b> si depende mucho del texto o nunca salió de Japón.</li>
-        <li><b>A quién le gustaría:</b> una saga con seguidores o una joya que casi nadie conoce.</li>
-        <li><b>Tu historia con él:</b> por qué te importa a ti.</li>
-      </ul>
-      <p class="mini">Antes de elegir un juego compruebo que no tenga ya traducción al español y que se pueda traducir. Proponerlo no garantiza que salga.</p>
-    </div>
-  </div>
-
-  <div class="caja-voto">
-    <div class="cab-voto"><h3>🏆 Juegos que salieron de vosotros</h3></div>
-    <ol class="elegidos" id="elegidos">
-      <li><span class="trofeo" aria-hidden="true">★</span><span class="nom-prop"><b><a href="#tales-of-innocence">Tales of Innocence</a></b> <small class="mini">Nintendo DS</small><small class="mini cuando">Ganó la votación del 13 de diciembre</small></span><span class="estado-eleg">Publicado</span></li>
-      <li><span class="trofeo" aria-hidden="true">★</span><span class="nom-prop"><b><a href="#tales-of-the-tempest">Tales of the Tempest</a></b> <small class="mini">Nintendo DS</small><small class="mini cuando">Ganó la votación del 6 de diciembre</small></span><span class="estado-eleg">Publicado</span></li>
-    </ol>
   </div>
 </section>
 
@@ -863,6 +879,6 @@
 </div>
 
 <script src="sitio.js?v=20261214c"></script>
-<script src="voto.js?v=20261215buzon"></script>
+<script src="voto.js?v=20261215mural"></script>
 </body>
 </html>
