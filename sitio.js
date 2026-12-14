@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "devil-survivor-overclocked": { tag: "devil-survivor-overclocked-v1.0", win: "Parche-Devil-Survivor-Overclocked-Espanol.exe", linux: "Parche-Devil-Survivor-Overclocked-Espanol-Linux-SteamDeck" },
     "raidou-2": { tag: "raidou-2-v1.0", win: "Parche-Raidou-Kuzunoha-2-Espanol.exe", linux: "Parche-Raidou-Kuzunoha-2-Espanol-Linux-SteamDeck" },
     "spectral-souls": { tag: "spectral-souls-v1.0", win: "Parche-Spectral-Souls-Espanol.exe", linux: "Parche-Spectral-Souls-Espanol-Linux-SteamDeck" },
     "tales-of-innocence": { tag: "tales-of-innocence-v1.0", win: "Parche-Tales-of-Innocence-Espanol.exe", linux: "Parche-Tales-of-Innocence-Espanol-Linux-SteamDeck" },

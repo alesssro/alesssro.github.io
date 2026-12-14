@@ -652,5 +652,29 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil/raidou-2/raidou-2.apz.000"
   ]
+ },
+ "devil-survivor-overclocked": {
+  "nombre": "Shin Megami Tensei: Devil Survivor Overclocked",
+  "consola": "Nintendo 3DS",
+  "ext": [
+   ".3ds"
+  ],
+  "ds": false,
+  "descripcion": "Shin Megami Tensei: Devil Survivor Overclocked (Europa) para Nintendo 3DS, sin cifrar, en .3ds",
+  "origen": {
+   "tamano": 2147483648,
+   "sha1": "0211046d29e709acd77250bcafc73ceed65825f8",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 2147483648,
+   "sha1": "91bf586375b8838cf4f6225ffadbf0ac4f6d4f7f",
+   "nombre": "Shin Megami Tensei - Devil Survivor Overclocked (Español).3ds"
+  },
+  "descarga": 53565933,
+  "partes": [
+   "/parches-movil-3/devil-survivor-overclocked/devil-survivor-overclocked.apz.000",
+   "/parches-movil-3/devil-survivor-overclocked/devil-survivor-overclocked.apz.001"
+  ]
  }
 };
