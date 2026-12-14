@@ -583,5 +583,28 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-3/digital-devil-saga-2/digital-devil-saga-2.apz.002",
    "/parches-movil-3/digital-devil-saga-2/digital-devil-saga-2.apz.003"
   ]
+ },
+ "tales-of-innocence": {
+  "nombre": "Tales of Innocence",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Tales of Innocence (Japón) para Nintendo DS, en .nds",
+  "origen": {
+   "tamano": 134217728,
+   "sha1": "409e441c803660f3fd9e51cdde53528004578c7c",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 130043656,
+   "sha1": "f5f95e0c91bd2c9150a16514e80c28e4ea18d5c7",
+   "nombre": "Tales of Innocence (Español).nds"
+  },
+  "descarga": 952425,
+  "partes": [
+   "/parches-movil-3/tales-of-innocence/tales-of-innocence.apz.000"
+  ]
  }
 };
