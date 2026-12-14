@@ -12,11 +12,31 @@ body:
     attributes:
       label: Juego
       options:
-        - Stella Deus (PS2)
-        - Knights in the Nightmare (DS)
-        - Namco x Capcom (PS2)
-        - Vandal Hearts (PS1)
-        - Eternal Eyes (PS1)
+        - "Vandal Hearts (PlayStation)"
+        - "Eternal Eyes (PlayStation)"
+        - "Stella Deus: The Gate of Eternity (PlayStation 2)"
+        - "Namco x Capcom (PlayStation 2)"
+        - "Knights in the Nightmare (Nintendo DS)"
+        - "Grand Knights History (PSP)"
+        - "El estigma de la sirena (Ningyo no Rakuin) (PlayStation)"
+        - "Front Mission 3 (PlayStation)"
+        - "Valkyrie Profile: Covenant of the Plume (Nintendo DS)"
+        - "Rondo of Swords (Nintendo DS)"
+        - "Operation Darkness (Xbox 360)"
+        - "Front Mission (DS) (Nintendo DS)"
+        - "Eternal Poison (PlayStation 2)"
+        - "ASH: Archaic Sealed Heat (Nintendo DS)"
+        - "Black Matrix Zero (Game Boy Advance)"
+        - "Tales of the Tempest (Nintendo DS)"
+        - "Shin Megami Tensei: Devil Summoner — Raidou Kuzunoha vs. the Soulless Army (PlayStation 2)"
+        - "London Seirei Tanteidan — Detectives espirituales de Londres (PlayStation)"
+        - "Super Robot Taisen OG Saga: Endless Frontier (Nintendo DS)"
+        - "Shadow Hearts (PlayStation 2)"
+        - "Endless Frontier EXCEED: Super Robot Taisen OG Saga (Nintendo DS)"
+        - "Shin Megami Tensei: Digital Devil Saga (PlayStation 2)"
+        - "Shin Megami Tensei: Digital Devil Saga 2 (PlayStation 2)"
+        - "Tales of Innocence (Nintendo DS)"
+        - "Otro juego (indícalo abajo)"
     validations:
       required: true
   - type: input

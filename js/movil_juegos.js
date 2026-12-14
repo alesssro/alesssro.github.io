@@ -361,18 +361,18 @@ window.JUEGOS_MOVIL = {
    ".gba"
   ],
   "ds": false,
-  "descripcion": "Black Matrix Zero (Japón, AXBJ) para Game Boy Advance, archivo .gba",
+  "descripcion": "Black Matrix Zero (Japón, AXBJ) para Game Boy Advance, archivo .gba original sin ningún otro parche",
   "origen": {
    "tamano": 8388608,
-   "sha1": "cac598d25a64ed00f49df20a14fcfec7f3df22ce",
+   "sha1": "697f85513ab5704b8b1d554e087a45bfdb92ec33",
    "ceros_hasta": 0
   },
   "salida": {
    "tamano": 8388608,
-   "sha1": "c647b8838e7be94977542687944de46dc9001797",
+   "sha1": "e5feb67ff96399cf06687fbb1cddcb7a6ffe2964",
    "nombre": "Black Matrix Zero (Español).gba"
   },
-  "descarga": 334461,
+  "descarga": 393497,
   "partes": [
    "parches/black-matrix-zero/black-matrix-zero.apz.000"
   ]
