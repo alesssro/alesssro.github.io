@@ -108,7 +108,7 @@
 </main>
 
 <script src="js/fzstd.js?v=1"></script>
-<script src="js/movil.js?v=20261213"></script>
+<script src="js/movil.js?v=20261214c"></script>
 <script src="js/movil_juegos.js?v=20261214b"></script>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -217,13 +217,16 @@ $("rom").addEventListener("change", async (ev) => {
     if (huella === j.salida.sha1) throw new Error("Este archivo ya está traducido al español: ¡ya puedes jugarlo!");
     if (huella !== j.origen.sha1) throw new Error("Este archivo no es la versión correcta (su huella empieza por " + huella.slice(0, 8) + "). Necesitas " + j.descripcion + ", sin modificar.");
     estado(e2, "✔ Versión correcta. Descargando el parche (" + mb(j.descarga) + ")…", "ok");
-    const { blob, cab } = await ParcheMovil.aplicar({
+    let { blob, cab } = await ParcheMovil.aplicar({
       origen, juego: j,
       alDescargar: (n) => { avance(0.35, 0.85)(Math.min(1, n / j.descarga)); estado(e2, "✔ Versión correcta. Descargando y aplicando el parche: " + mb(n) + " de " + mb(j.descarga) + "…", "ok"); },
     });
     if (j.salida.tamano <= 1.5e9) {
       estado(e2, "✔ Parche aplicado. Comprobando el resultado…", "ok");
-      if ((await ParcheMovil.sha1Blob(blob, avance(0.85, 1))) !== j.salida.sha1) throw new Error("salida");
+      let sha1;
+      if (j.ds) ({ blob, sha1 } = await ParcheMovil.compactar(blob, avance(0.85, 1)));
+      else sha1 = await ParcheMovil.sha1Blob(blob, avance(0.85, 1));
+      if (sha1 !== j.salida.sha1) throw new Error("salida");
     }
     relleno.style.width = "100%";
     estado(e2, "✔ Versión correcta y parche aplicado.", "ok");

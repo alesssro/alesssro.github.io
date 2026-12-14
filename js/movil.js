@@ -61,6 +61,18 @@
     return s.hex();
   }
 
+  // Copia el resultado en trozos propios de 8 MB mientras calcula la huella: así al guardar ya no
+  // depende de miles de trocitos del archivo original (en algunos móviles la descarga no empezaba).
+  async function compactar(blob, progreso) {
+    const s = new Sha1(), partes = [];
+    for (let p = 0; p < blob.size; p += TROZO) {
+      const u8 = new Uint8Array(await blob.slice(p, p + TROZO).arrayBuffer());
+      s.update(u8); partes.push(new Blob([u8]));
+      if (progreso) progreso(Math.min(1, (p + TROZO) / blob.size));
+    }
+    return { blob: new Blob(partes, { type: "application/octet-stream" }), sha1: s.hex() };
+  }
+
   // ---------- ROM de DS recortadas: se completa el relleno igual que el parcheador de PC
   async function usadoDS(file) {
     const h = new DataView(await file.slice(0x80, 0x84).arrayBuffer());
@@ -173,5 +185,5 @@
     return { blob: new Blob(partes, { type: "application/octet-stream" }), cab };
   }
 
-  raiz.ParcheMovil = { sha1Blob, prepararOrigen, aplicar, Sha1 };
+  raiz.ParcheMovil = { sha1Blob, compactar, prepararOrigen, aplicar, Sha1 };
 })(typeof self !== "undefined" ? self : globalThis);
