@@ -606,5 +606,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/tales-of-innocence/tales-of-innocence.apz.000"
   ]
+ },
+ "spectral-souls": {
+  "nombre": "Shinki Gensou: Spectral Souls",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Shinki Gensou: Spectral Souls (Japón, SLPM-65391) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 2610397184,
+   "sha1": "4b1ebeeba968d5ba6664476a2176951f2293b306",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 2619129856,
+   "sha1": "fffcd3c0b1d87451332cac3196968ad526028ad8",
+   "nombre": "Shinki Gensou - Spectral Souls (Español).iso"
+  },
+  "descarga": 3583679,
+  "partes": [
+   "/parches-movil-3/spectral-souls/spectral-souls.apz.000"
+  ]
  }
 };
