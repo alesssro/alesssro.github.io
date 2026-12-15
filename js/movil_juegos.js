@@ -676,5 +676,28 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-3/devil-survivor-overclocked/devil-survivor-overclocked.apz.000",
    "/parches-movil-3/devil-survivor-overclocked/devil-survivor-overclocked.apz.001"
   ]
+ },
+ "molmorth": {
+  "nombre": "7 (Seven): La Caballería de Molmorth",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "7 (Seven): Molmorth no Kiheitai (Japón, SLPS-25025, v2.00) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 3846078464,
+   "sha1": "6acb3177dd2f8ae8accf364ae0b42c3a6ec9b965",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 3866628096,
+   "sha1": "e78c92926ea8f6a8e00a76efa4534da1839a051f",
+   "nombre": "7 (Seven) - La Caballeria de Molmorth (Español).iso"
+  },
+  "descarga": 35692432,
+  "partes": [
+   "/parches-movil-3/molmorth/molmorth.apz.000"
+  ]
  }
 };
