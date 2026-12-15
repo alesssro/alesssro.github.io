@@ -176,7 +176,8 @@ const MOTIVO = { ya: "Ya has propuesto ese juego esta semana con esta cuenta.", 
   sesion: "Tu sesión ha caducado: vuelve a entrar con Google.",
   maximo: "Ya has enviado tus 3 propuestas de esta semana. El lunes podrás enviar más.",
   aparato: "Desde este aparato ya se han enviado propuestas esta semana con otra cuenta de Google.",
-  version: "La página está desactualizada: recárgala (F5) y vuelve a intentarlo." };
+  version: "La página está desactualizada: recárgala (F5) y vuelve a intentarlo.",
+  palabras: "Tu propuesta lleva algún insulto o palabra malsonante. Cámbialo y vuelve a enviarla." };
 (() => {
   const caja = $("#acceso-voto"); if (!caja) return;
   pintaSesion();
@@ -212,7 +213,8 @@ const MOTIVO = { ya: "Ya has propuesto ese juego esta semana con esta cuenta.", 
     if (!credencial) { est.textContent = "Entra con tu cuenta de Google (arriba) y se enviará tu propuesta."; pideSesion(propone); return; }
     bt.disabled = true; bt.textContent = "Enviando…";
     const r = await envia({ tipo: "propuesta", usuario: us, juego: j, consola: f.consola.value, comentario: com });
-    if (r.ok) { est.textContent = `¡Gracias, ${us}! He recibido tu propuesta de «${j}». Saldrá en el mural cuando la revise.`; guarda("usuario", us); f.reset(); f.usuario.value = us; letras(); }
+    if (r.ok) { est.textContent = `¡Gracias, ${us}! He recibido tu propuesta de «${j}». Ya está publicada en el mural.`; guarda("usuario", us); f.reset(); f.usuario.value = us; letras();
+      dispatchEvent(new Event("propuesta-nueva")); }
     else if (r.motivo === "sesion") { pideSesion(propone); est.textContent = MOTIVO.sesion; }
     else est.textContent = MOTIVO[r.motivo] || MOTIVO.red;
     bt.disabled = false; bt.textContent = "Enviar propuesta";
@@ -220,7 +222,7 @@ const MOTIVO = { ya: "Ya has propuesto ese juego esta semana con esta cuenta.", 
   f.addEventListener("submit", (e) => { e.preventDefault(); propone(); });
 })();
 
-// ---------- Mural: propuestas revisadas, firmadas con el nombre de usuario ----------
+// ---------- Mural: propuestas publicadas al momento (filtro de palabras malsonantes), firmadas con el nombre de usuario ----------
 (async () => {
   const ol = $("#mural-lista"), portada = $("#mural-portada"), mas = $("#mural-mas"), busca = $("#buscar-propuesta");
   if (!ol) return;
@@ -241,8 +243,10 @@ const MOTIVO = { ya: "Ya has propuesto ese juego esta semana con esta cuenta.", 
   busca.addEventListener("input", () => { tope = 9; pinta(); });
   mas.addEventListener("click", () => { tope += 9; pinta(); });
   pinta();
-  const nuevas = await lista(VOTO.api + "?propuestas=1&t=" + Math.floor(Date.now() / 60000));
-  if (nuevas.length) { todas = nuevas.concat(todas); pinta(); }
+  const anteriores = todas;
+  const carga = async (t) => { const nuevas = await lista(VOTO.api + "?propuestas=1&t=" + t); if (nuevas.length) { todas = nuevas.concat(anteriores); pinta(); } };
+  await carga(Math.floor(Date.now() / 60000));
+  addEventListener("propuesta-nueva", () => carga(Date.now()));
 })();
 
 // ---------- Novedades por email (formulario privado aparte: los emails NO van a la hoja pública de votos) ----------
