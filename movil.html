@@ -108,8 +108,8 @@
 </main>
 
 <script src="js/fzstd.js?v=1"></script>
-<script src="js/movil.js?v=20261214c"></script>
-<script src="js/movil_juegos.js?v=20261214c"></script>
+<script src="js/movil.js?v=20261217"></script>
+<script src="js/movil_juegos.js?v=20261217"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const JUEGOS = window.JUEGOS_MOVIL;
@@ -119,8 +119,12 @@ const EMUS = {
   "PSP": "<b>PSP:</b> PPSSPP (Android e iPhone).",
   "Nintendo DS": "<b>Nintendo DS:</b> melonDS o DraStic (Android); Delta o melonDS en iPhone.",
   "Game Boy Advance": "<b>Game Boy Advance:</b> RetroArch, Pizza Boy GBA, My Boy! o Lemuroid (Android); Delta en iPhone.",
+  "Nintendo 3DS": "<b>Nintendo 3DS:</b> Azahar (Android); en iPhone, Folium.",
   "Xbox 360": "<b>Xbox 360:</b> en el móvil todavía no hay un emulador fiable; puedes crear aquí el juego y pasarlo a tu PC.",
 };
+const ORDEN = ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Nintendo 3DS", "Game Boy Advance", "Xbox 360"];
+// Cualquier consola nueva que no esté en ORDEN sale igualmente, al final
+const orden = () => [...ORDEN, ...Object.keys(grupos).filter((c) => !ORDEN.includes(c))];
 const mb = (n) => n >= 1e9 ? (n / 1e9).toFixed(1).replace(".", ",") + " GB" : Math.max(1, Math.round(n / 1e6)) + " MB";
 
 if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)))
@@ -132,8 +136,8 @@ for (const [id, j] of Object.entries(JUEGOS)) {
   if (!grupos[j.consola]) { grupos[j.consola] = document.createElement("optgroup"); grupos[j.consola].label = j.consola; }
   grupos[j.consola].appendChild(new Option(j.nombre, id));
 }
-for (const c of ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Game Boy Advance", "Xbox 360"]) if (grupos[c]) sel.appendChild(grupos[c]);
-$("emus").innerHTML = Object.keys(grupos).length ? ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Game Boy Advance", "Xbox 360"].filter((c) => grupos[c]).map((c) => `<li>${EMUS[c]}</li>`).join("") : "";
+for (const c of orden()) if (grupos[c]) sel.appendChild(grupos[c]);
+$("emus").innerHTML = Object.keys(grupos).length ? orden().filter((c) => grupos[c] && EMUS[c]).map((c) => `<li>${EMUS[c]}</li>`).join("") : "";
 const pedido = location.hash.slice(1);
 if (JUEGOS[pedido]) sel.value = pedido;
 
