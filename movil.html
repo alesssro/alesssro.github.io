@@ -109,7 +109,7 @@
 
 <script src="js/fzstd.js?v=1"></script>
 <script src="js/movil.js?v=20261217"></script>
-<script src="js/movil_juegos.js?v=20261217"></script>
+<script src="js/movil_juegos.js?v=20261218"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const JUEGOS = window.JUEGOS_MOVIL;
@@ -120,9 +120,10 @@ const EMUS = {
   "Nintendo DS": "<b>Nintendo DS:</b> melonDS o DraStic (Android); Delta o melonDS en iPhone.",
   "Game Boy Advance": "<b>Game Boy Advance:</b> RetroArch, Pizza Boy GBA, My Boy! o Lemuroid (Android); Delta en iPhone.",
   "Nintendo 3DS": "<b>Nintendo 3DS:</b> Azahar (Android); en iPhone, Folium.",
+  "Dreamcast": "<b>Dreamcast:</b> Flycast o Redream (Android). Elige la pista 3 del disco; guarda también el .cue y déjalo en la misma carpeta que las pistas 1 y 2 originales. En iPhone es más sencillo hacerlo en un PC o en la Steam Deck.",
   "Xbox 360": "<b>Xbox 360:</b> en el móvil todavía no hay un emulador fiable; puedes crear aquí el juego y pasarlo a tu PC.",
 };
-const ORDEN = ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Nintendo 3DS", "Game Boy Advance", "Xbox 360"];
+const ORDEN = ["PlayStation", "PlayStation 2", "PSP", "Nintendo DS", "Nintendo 3DS", "Game Boy Advance", "Dreamcast", "Xbox 360"];
 // Cualquier consola nueva que no esté en ORDEN sale igualmente, al final
 const orden = () => [...ORDEN, ...Object.keys(grupos).filter((c) => !ORDEN.includes(c))];
 const mb = (n) => n >= 1e9 ? (n / 1e9).toFixed(1).replace(".", ",") + " GB" : Math.max(1, Math.round(n / 1e6)) + " MB";

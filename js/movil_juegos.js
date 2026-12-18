@@ -699,5 +699,168 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/molmorth/molmorth.apz.000"
   ]
+ },
+ "eldorado-gate-vol1": {
+  "nombre": "Eldorado Gate Vol. 1",
+  "consola": "Dreamcast",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eldorado Gate Dai-1-kan (Japón) para Dreamcast, Redump: elige la pista 3, «Eldorado Gate Dai-1-kan (Japan) (Track 3).bin»",
+  "origen": {
+   "tamano": 1185760800,
+   "sha1": "1228114be927582a555bdd62b27a4965dea8b525",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1185760800,
+   "sha1": "85eb9347575ff3951688f5abbbf8f9a0b623d190",
+   "nombre": "Eldorado Gate Vol. 1 (Español).bin"
+  },
+  "descarga": 2802199,
+  "partes": [
+   "/parches-movil-3/eldorado-gate-vol1/eldorado-gate-vol1.apz.000"
+  ]
+ },
+ "eldorado-gate-vol2": {
+  "nombre": "Eldorado Gate Vol. 2",
+  "consola": "Dreamcast",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eldorado Gate Dai-2-kan (Japón) para Dreamcast, Redump: elige la pista 3, «Eldorado Gate Dai-2-kan (Japan) (Track 3).bin»",
+  "origen": {
+   "tamano": 1185760800,
+   "sha1": "4cc29723c80d349c98e6e3c224e846e99872fc11",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1185760800,
+   "sha1": "140cabac5e7e6cc399f3d154da6e51192bd6b0ef",
+   "nombre": "Eldorado Gate Vol. 2 (Español).bin"
+  },
+  "descarga": 3293854,
+  "partes": [
+   "/parches-movil-3/eldorado-gate-vol2/eldorado-gate-vol2.apz.000"
+  ]
+ },
+ "eldorado-gate-vol3": {
+  "nombre": "Eldorado Gate Vol. 3",
+  "consola": "Dreamcast",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eldorado Gate Dai-3-kan (Japón) para Dreamcast, Redump: elige la pista 3, «Eldorado Gate Dai-3-kan (Japan) (Track 3).bin»",
+  "origen": {
+   "tamano": 1185760800,
+   "sha1": "729a75b4ba4d9cc5662d7efb0978837b213c024f",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1185760800,
+   "sha1": "723ababd866ebc422ce4cc077bb3243b98a7d2f7",
+   "nombre": "Eldorado Gate Vol. 3 (Español).bin"
+  },
+  "descarga": 103649781,
+  "partes": [
+   "/parches-movil-3/eldorado-gate-vol3/eldorado-gate-vol3.apz.000",
+   "/parches-movil-3/eldorado-gate-vol3/eldorado-gate-vol3.apz.001",
+   "/parches-movil-3/eldorado-gate-vol3/eldorado-gate-vol3.apz.002"
+  ]
+ },
+ "eldorado-gate-vol4": {
+  "nombre": "Eldorado Gate Vol. 4",
+  "consola": "Dreamcast",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eldorado Gate Dai-4-kan (Japón) para Dreamcast, Redump: elige la pista 3, «Eldorado Gate Dai-4-kan (Japan) (Track 3).bin»",
+  "origen": {
+   "tamano": 1185760800,
+   "sha1": "ffc93f0aecc47b9022f244c5e552df41a6d7aa21",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1185760800,
+   "sha1": "678ab3a22a28905de0f139784fa72ac896c905a0",
+   "nombre": "Eldorado Gate Vol. 4 (Español).bin"
+  },
+  "descarga": 3869902,
+  "partes": [
+   "/parches-movil-3/eldorado-gate-vol4/eldorado-gate-vol4.apz.000"
+  ]
+ },
+ "eldorado-gate-vol5": {
+  "nombre": "Eldorado Gate Vol. 5",
+  "consola": "Dreamcast",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eldorado Gate Dai-5-kan (Japón) para Dreamcast, Redump: elige la pista 3, «Eldorado Gate Dai-5-kan (Japan) (Track 3).bin»",
+  "origen": {
+   "tamano": 1185760800,
+   "sha1": "1826fa64e9ec3e9ab3839f6a1d051a1d9157fcf3",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1185760800,
+   "sha1": "93d73f44441d0dca9f22dad8c6a2b7f40f476c45",
+   "nombre": "Eldorado Gate Vol. 5 (Español).bin"
+  },
+  "descarga": 3958665,
+  "partes": [
+   "/parches-movil-3/eldorado-gate-vol5/eldorado-gate-vol5.apz.000"
+  ]
+ },
+ "eldorado-gate-vol6": {
+  "nombre": "Eldorado Gate Vol. 6",
+  "consola": "Dreamcast",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eldorado Gate Dai-6-kan (Japón) para Dreamcast, Redump: elige la pista 3, «Eldorado Gate Dai-6-kan (Japan) (Track 3).bin»",
+  "origen": {
+   "tamano": 1185760800,
+   "sha1": "f433127c38c08ae314bfbbe8ce7baf81405e4f03",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1185760800,
+   "sha1": "e88f86c23dc2df4259d513b35277acefb1fb2d5d",
+   "nombre": "Eldorado Gate Vol. 6 (Español).bin"
+  },
+  "descarga": 4008725,
+  "partes": [
+   "/parches-movil-3/eldorado-gate-vol6/eldorado-gate-vol6.apz.000"
+  ]
+ },
+ "eldorado-gate-vol7": {
+  "nombre": "Eldorado Gate Vol. 7",
+  "consola": "Dreamcast",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Eldorado Gate Dai-7-kan (Japón) para Dreamcast, Redump: elige la pista 3, «Eldorado Gate Dai-7-kan (Japan) (Track 3).bin»",
+  "origen": {
+   "tamano": 1185760800,
+   "sha1": "353a0c1c3c9a4266c640ee780946f12c8d3aa6ea",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 1185760800,
+   "sha1": "4e9872f1882afcf3dde46838a65b9c351fc966c2",
+   "nombre": "Eldorado Gate Vol. 7 (Español).bin"
+  },
+  "descarga": 9088366,
+  "partes": [
+   "/parches-movil-3/eldorado-gate-vol7/eldorado-gate-vol7.apz.000"
+  ]
  }
 };

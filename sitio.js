@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "eldorado-gate": { tag: "eldorado-gate-v1.0", win: "Parche-Eldorado-Gate-Vol{v}-Espanol.exe", linux: "Parche-Eldorado-Gate-Vol{v}-Espanol-Linux-SteamDeck", xdelta: "Parches-Eldorado-Gate-Espanol-xdelta.zip", bps: "Parches-Eldorado-Gate-Espanol-bps.zip", vols: 7 },
     "molmorth": { tag: "molmorth-v1.0", win: "Parche-Molmorth-Espanol.exe", linux: "Parche-Molmorth-Espanol-Linux-SteamDeck" },
     "devil-survivor-overclocked": { tag: "devil-survivor-overclocked-v1.0", win: "Parche-Devil-Survivor-Overclocked-Espanol.exe", linux: "Parche-Devil-Survivor-Overclocked-Espanol-Linux-SteamDeck" },
     "raidou-2": { tag: "raidou-2-v1.0", win: "Parche-Raidou-Kuzunoha-2-Espanol.exe", linux: "Parche-Raidou-Kuzunoha-2-Espanol-Linux-SteamDeck" },
@@ -44,13 +45,23 @@ document.querySelectorAll(".descargas").forEach((caja) => {
   if (!j) return;
   const url = (f) => `${base}/releases/download/${j.tag}/${f}`;
   const tam = caja.dataset.tam ? ` <small>${caja.dataset.tam}</small>` : "";
+  if (j.vols) {
+    const fila = (txt, cls, f) => `<div class="vols"><span class="vols-t">${txt}</span>` +
+      Array.from({ length: j.vols }, (_, i) => `<a class="boton descarga${cls}" href="${url(f.replace("{v}", i + 1))}">Vol. ${i + 1}</a>`).join("") + `</div>`;
+    caja.innerHTML = fila("⬇ Windows", "", j.win) + fila("⬇ Linux / Steam Deck", " secundario", j.linux) +
+      `<a class="mini" href="${url(j.xdelta)}">Parches .xdelta (${j.vols} volúmenes)</a>` +
+      `<a class="mini" href="${url(j.bps)}">Parches .bps (${j.vols} volúmenes)</a>` +
+      `<a class="mini" href="${base}/releases/tag/${j.tag}">Notas de la versión</a>` +
+      `<a class="boton descarga secundario movil" href="movil.html#${caja.dataset.juego}-vol1">📱 Solo móvil: parchear sin PC</a>`;
+    return;
+  }
   caja.innerHTML =
     `<a class="boton descarga" href="${url(j.win)}">⬇ Windows${tam}</a>` +
     `<a class="boton descarga secundario" href="${url(j.linux)}">⬇ Linux / Steam Deck${tam}</a>` +
-    `<a class="mini" href="${url(j.win.replace(".exe", ".xdelta"))}">Parche .xdelta</a>` +
-    (j.sinBps ? "" : `<a class="mini" href="${url(j.win.replace(".exe", ".bps"))}">Parche .bps</a>`) +
+    `<a class="mini" href="${url(j.xdelta || j.win.replace(".exe", ".xdelta"))}">Parche .xdelta</a>` +
+    (j.sinBps ? "" : `<a class="mini" href="${url(j.bps || j.win.replace(".exe", ".bps"))}">Parche .bps</a>`) +
     `<a class="mini" href="${base}/releases/tag/${j.tag}">Notas de la versión</a>` +
-    `<a class="boton descarga secundario movil" href="movil.html#${caja.dataset.juego}">📱 Solo móvil: parchear sin PC</a>`;
+    (j.sinMovil ? "" : `<a class="boton descarga secundario movil" href="movil.html#${caja.dataset.juego}">📱 Solo móvil: parchear sin PC</a>`);
 });
 
 // Ko-fi (si aún no hay cuenta, se ocultan los botones y la sección de apoyo) y página de avisos
