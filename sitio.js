@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "seven-pirates": { tag: "seven-pirates-v1.0", win: "Parche-Seven-Pirates-Espanol.exe", linux: "Parche-Seven-Pirates-Espanol-Linux-SteamDeck", xdelta: "Parche-Seven-Pirates-Espanol-xdelta.zip", bps: "Parche-Seven-Pirates-Espanol-bps.zip", sinMovil: true },
     "eldorado-gate": { tag: "eldorado-gate-v1.0", win: "Parche-Eldorado-Gate-Vol{v}-Espanol.exe", linux: "Parche-Eldorado-Gate-Vol{v}-Espanol-Linux-SteamDeck", xdelta: "Parches-Eldorado-Gate-Espanol-xdelta.zip", bps: "Parches-Eldorado-Gate-Espanol-bps.zip", vols: 7 },
     "molmorth": { tag: "molmorth-v1.0", win: "Parche-Molmorth-Espanol.exe", linux: "Parche-Molmorth-Espanol-Linux-SteamDeck" },
     "devil-survivor-overclocked": { tag: "devil-survivor-overclocked-v1.0", win: "Parche-Devil-Survivor-Overclocked-Espanol.exe", linux: "Parche-Devil-Survivor-Overclocked-Espanol-Linux-SteamDeck" },
