@@ -862,5 +862,31 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/eldorado-gate-vol7/eldorado-gate-vol7.apz.000"
   ]
+ },
+ "ore-no-shikabane": {
+  "nombre": "Ore no Shikabane o Koete Yuke",
+  "consola": "PSP",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Ore no Shikabane o Koete Yuke (Japón, UCJS-10117) para PSP, en .iso",
+  "origen": {
+   "tamano": 847937536,
+   "sha1": "3b97c51337a3d07724d0fa324dee838e52844cc4",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 846876672,
+   "sha1": "033ad565b25eb6be64749cf350a50b6fa86135bb",
+   "nombre": "Ore no Shikabane o Koete Yuke (Español).iso"
+  },
+  "descarga": 187262342,
+  "partes": [
+   "/parches-movil-3/ore-no-shikabane/ore-no-shikabane.apz.000",
+   "/parches-movil-3/ore-no-shikabane/ore-no-shikabane.apz.001",
+   "/parches-movil-3/ore-no-shikabane/ore-no-shikabane.apz.002",
+   "/parches-movil-3/ore-no-shikabane/ore-no-shikabane.apz.003"
+  ]
  }
 };
