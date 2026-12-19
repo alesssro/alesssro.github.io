@@ -9,7 +9,7 @@ const CFG = {
     "molmorth": { tag: "molmorth-v1.0", win: "Parche-Molmorth-Espanol.exe", linux: "Parche-Molmorth-Espanol-Linux-SteamDeck" },
     "devil-survivor-overclocked": { tag: "devil-survivor-overclocked-v1.0", win: "Parche-Devil-Survivor-Overclocked-Espanol.exe", linux: "Parche-Devil-Survivor-Overclocked-Espanol-Linux-SteamDeck" },
     "raidou-2": { tag: "raidou-2-v1.0", win: "Parche-Raidou-Kuzunoha-2-Espanol.exe", linux: "Parche-Raidou-Kuzunoha-2-Espanol-Linux-SteamDeck" },
-    "spectral-souls": { tag: "spectral-souls-v1.0", win: "Parche-Spectral-Souls-Espanol.exe", linux: "Parche-Spectral-Souls-Espanol-Linux-SteamDeck" },
+    "spectral-souls": { tag: "spectral-souls-v1.0.1", win: "Parche-Spectral-Souls-Espanol.exe", linux: "Parche-Spectral-Souls-Espanol-Linux-SteamDeck" },
     "tales-of-innocence": { tag: "tales-of-innocence-v1.0", win: "Parche-Tales-of-Innocence-Espanol.exe", linux: "Parche-Tales-of-Innocence-Espanol-Linux-SteamDeck" },
     "digital-devil-saga-2": { tag: "digital-devil-saga-2-v1.0", win: "Parche-Digital-Devil-Saga-2-Espanol.exe", linux: "Parche-Digital-Devil-Saga-2-Espanol-Linux-SteamDeck" },
     "digital-devil-saga": { tag: "digital-devil-saga-v1.0", win: "Parche-Digital-Devil-Saga-Espanol.exe", linux: "Parche-Digital-Devil-Saga-Espanol-Linux-SteamDeck" },

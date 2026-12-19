@@ -622,10 +622,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 2619129856,
-   "sha1": "fffcd3c0b1d87451332cac3196968ad526028ad8",
+   "sha1": "bd3a0f39d2cbbe175870e2afbdaf0fcfe8a54c3a",
    "nombre": "Shinki Gensou - Spectral Souls (Español).iso"
   },
-  "descarga": 3583679,
+  "descarga": 3584544,
   "partes": [
    "/parches-movil-3/spectral-souls/spectral-souls.apz.000"
   ]
