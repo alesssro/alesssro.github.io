@@ -715,10 +715,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1185760800,
-   "sha1": "85eb9347575ff3951688f5abbbf8f9a0b623d190",
+   "sha1": "a9940d07638d6ddc6efa3878c7d66e3f50a65ca1",
    "nombre": "Eldorado Gate Vol. 1 (Español).bin"
   },
-  "descarga": 2802199,
+  "descarga": 37282552,
   "partes": [
    "/parches-movil-3/eldorado-gate-vol1/eldorado-gate-vol1.apz.000"
   ]
@@ -738,10 +738,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1185760800,
-   "sha1": "140cabac5e7e6cc399f3d154da6e51192bd6b0ef",
+   "sha1": "0fb976458f19f67629157e8c34a163fa6067e5ef",
    "nombre": "Eldorado Gate Vol. 2 (Español).bin"
   },
-  "descarga": 3293854,
+  "descarga": 38521747,
   "partes": [
    "/parches-movil-3/eldorado-gate-vol2/eldorado-gate-vol2.apz.000"
   ]
@@ -761,10 +761,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1185760800,
-   "sha1": "723ababd866ebc422ce4cc077bb3243b98a7d2f7",
+   "sha1": "36c871f189e33f6a7bb5d92217d818390a2feb4d",
    "nombre": "Eldorado Gate Vol. 3 (Español).bin"
   },
-  "descarga": 103649781,
+  "descarga": 134755716,
   "partes": [
    "/parches-movil-3/eldorado-gate-vol3/eldorado-gate-vol3.apz.000",
    "/parches-movil-3/eldorado-gate-vol3/eldorado-gate-vol3.apz.001",
@@ -786,10 +786,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1185760800,
-   "sha1": "678ab3a22a28905de0f139784fa72ac896c905a0",
+   "sha1": "bc2cf0bddfb2766ef96ca55c8fd233943ffcc803",
    "nombre": "Eldorado Gate Vol. 4 (Español).bin"
   },
-  "descarga": 3869902,
+  "descarga": 3976808,
   "partes": [
    "/parches-movil-3/eldorado-gate-vol4/eldorado-gate-vol4.apz.000"
   ]
@@ -809,10 +809,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1185760800,
-   "sha1": "93d73f44441d0dca9f22dad8c6a2b7f40f476c45",
+   "sha1": "fc3e1ca23b4719ffa14cc558dbc05c2c8a4c9a67",
    "nombre": "Eldorado Gate Vol. 5 (Español).bin"
   },
-  "descarga": 3958665,
+  "descarga": 4117005,
   "partes": [
    "/parches-movil-3/eldorado-gate-vol5/eldorado-gate-vol5.apz.000"
   ]
@@ -832,10 +832,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1185760800,
-   "sha1": "e88f86c23dc2df4259d513b35277acefb1fb2d5d",
+   "sha1": "bc09db4b62c9717edc7546a5f924f81f730cd559",
    "nombre": "Eldorado Gate Vol. 6 (Español).bin"
   },
-  "descarga": 4008725,
+  "descarga": 4117361,
   "partes": [
    "/parches-movil-3/eldorado-gate-vol6/eldorado-gate-vol6.apz.000"
   ]
@@ -855,10 +855,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1185760800,
-   "sha1": "4e9872f1882afcf3dde46838a65b9c351fc966c2",
+   "sha1": "5ab0d70aee7b7840af90d51d0eba317175d428a5",
    "nombre": "Eldorado Gate Vol. 7 (Español).bin"
   },
-  "descarga": 9088366,
+  "descarga": 9187787,
   "partes": [
    "/parches-movil-3/eldorado-gate-vol7/eldorado-gate-vol7.apz.000"
   ]
