@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "front-mission-2089": { tag: "front-mission-2089-v1.0", win: "Parche-Front-Mission-2089-Border-of-Madness-Espanol.exe", linux: "Parche-Front-Mission-2089-Border-of-Madness-Espanol-Linux-SteamDeck" },
     "venus-braves": { tag: "venus-braves-v1.0", win: "Parche-Venus-Braves-Espanol.exe", linux: "Parche-Venus-Braves-Espanol-Linux-SteamDeck" },
     "project-x-zone": { tag: "project-x-zone-v1.0", win: "Parche-Project-X-Zone-Espanol.exe", linux: "Parche-Project-X-Zone-Espanol-Linux-SteamDeck" },
     "ore-no-shikabane": { tag: "ore-no-shikabane-v1.0", win: "Parche-Ore-no-Shikabane-Espanol.exe", linux: "Parche-Ore-no-Shikabane-Espanol-Linux-SteamDeck" },

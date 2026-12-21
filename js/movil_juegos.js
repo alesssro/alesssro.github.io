@@ -942,5 +942,28 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-5/venus-braves/venus-braves.apz.007",
    "/parches-movil-5/venus-braves/venus-braves.apz.008"
   ]
+ },
+ "front-mission-2089": {
+  "nombre": "Front Mission 2089: Border of Madness",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Front Mission 2089: Border of Madness (Japón) para Nintendo DS, archivo .nds (sirve también la ROM «recortada»)",
+  "origen": {
+   "tamano": 67108864,
+   "sha1": "2e89b8351f125025dcd148e2be4f6b2fc8a16f95",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 38335208,
+   "sha1": "a97a6753ed2165a13c21c4c5aef0a2cb836edc31",
+   "nombre": "Front Mission 2089 - Border of Madness (Español).nds"
+  },
+  "descarga": 1261745,
+  "partes": [
+   "/parches-movil-3/front-mission-2089/front-mission-2089.apz.000"
+  ]
  }
 };
