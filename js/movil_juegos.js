@@ -369,10 +369,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 8388608,
-   "sha1": "e5feb67ff96399cf06687fbb1cddcb7a6ffe2964",
+   "sha1": "9335c2bcf8a034d4f01a51e41ad625c1b5159766",
    "nombre": "Black Matrix Zero (Español).gba"
   },
-  "descarga": 393497,
+  "descarga": 393278,
   "partes": [
    "parches/black-matrix-zero/black-matrix-zero.apz.000"
   ]
