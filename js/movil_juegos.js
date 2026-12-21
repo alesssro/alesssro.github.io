@@ -988,5 +988,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/nora/nora.apz.000"
   ]
+ },
+ "ginga999": {
+  "nombre": "Galaxy Express 999 DS",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Ginga Tetsudou 999 DS (Japón) para Nintendo DS, archivo .nds (sirve también la ROM «recortada»)",
+  "origen": {
+   "tamano": 134217728,
+   "sha1": "7c79a43536e0eecbb87b931419e263eac6044cea",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 89502536,
+   "sha1": "ea15d26fb81c372a9a6091267d3d9d25dd76d214",
+   "nombre": "Ginga Tetsudou 999 DS (Español).nds"
+  },
+  "descarga": 864479,
+  "partes": [
+   "/parches-movil-3/ginga999/ginga999.apz.000"
+  ]
  }
 };
