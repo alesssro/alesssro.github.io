@@ -888,5 +888,28 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-3/ore-no-shikabane/ore-no-shikabane.apz.002",
    "/parches-movil-3/ore-no-shikabane/ore-no-shikabane.apz.003"
   ]
+ },
+ "project-x-zone": {
+  "nombre": "Project X Zone",
+  "consola": "Nintendo 3DS",
+  "ext": [
+   ".3ds"
+  ],
+  "ds": false,
+  "descripcion": "Project X Zone (Europa) para Nintendo 3DS, sin cifrar, en .3ds",
+  "origen": {
+   "tamano": 536870912,
+   "sha1": "e48911032e5fe360de42e39a822c13efd262d81a",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 536870912,
+   "sha1": "bce40bf303e9168e4cd33da1d3deabb9b7cf35b4",
+   "nombre": "Project X Zone (Español).3ds"
+  },
+  "descarga": 15416336,
+  "partes": [
+   "/parches-movil-3/project-x-zone/project-x-zone.apz.000"
+  ]
  }
 };
