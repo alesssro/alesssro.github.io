@@ -965,5 +965,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/front-mission-2089/front-mission-2089.apz.000"
   ]
+ },
+ "nora": {
+  "nombre": "Nora y el Taller del Tiempo",
+  "consola": "Nintendo DS",
+  "ext": [
+   ".nds"
+  ],
+  "ds": true,
+  "descripcion": "Nora to Toki no Koubou: Kiri no Mori no Majo (Japón) para Nintendo DS, archivo .nds (sirve también la ROM «recortada»)",
+  "origen": {
+   "tamano": 268435456,
+   "sha1": "505f042afe98b1a8b79aa9946090fbaaf7133493",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 250251720,
+   "sha1": "940b2b6479f8d2088a17ccc69239d242a8467b33",
+   "nombre": "Nora to Toki no Koubou (Español).nds"
+  },
+  "descarga": 1227804,
+  "partes": [
+   "/parches-movil-3/nora/nora.apz.000"
+  ]
  }
 };
