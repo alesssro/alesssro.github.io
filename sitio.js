@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "venus-braves": { tag: "venus-braves-v1.0", win: "Parche-Venus-Braves-Espanol.exe", linux: "Parche-Venus-Braves-Espanol-Linux-SteamDeck" },
     "project-x-zone": { tag: "project-x-zone-v1.0", win: "Parche-Project-X-Zone-Espanol.exe", linux: "Parche-Project-X-Zone-Espanol-Linux-SteamDeck" },
     "ore-no-shikabane": { tag: "ore-no-shikabane-v1.0", win: "Parche-Ore-no-Shikabane-Espanol.exe", linux: "Parche-Ore-no-Shikabane-Espanol-Linux-SteamDeck" },
     "seven-pirates": { tag: "seven-pirates-v1.0", win: "Parche-Seven-Pirates-Espanol.exe", linux: "Parche-Seven-Pirates-Espanol-Linux-SteamDeck", xdelta: "Parche-Seven-Pirates-Espanol-xdelta.zip", bps: "Parche-Seven-Pirates-Espanol-bps.zip", sinMovil: true },

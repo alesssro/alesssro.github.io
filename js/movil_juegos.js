@@ -911,5 +911,36 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/project-x-zone/project-x-zone.apz.000"
   ]
+ },
+ "venus-braves": {
+  "nombre": "Venus & Braves",
+  "consola": "PSP",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Venus & Braves (Japón, NPJH-50376) para PSP, en .iso",
+  "origen": {
+   "tamano": 695599104,
+   "sha1": "2d2d5f65f513c6965bd5ee81d53f21c91e3d28db",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 695492608,
+   "sha1": "500f1894e2ecb902663061396ae973523dedfd4e",
+   "nombre": "Venus & Braves (Español).iso"
+  },
+  "descarga": 401154658,
+  "partes": [
+   "/parches-movil-5/venus-braves/venus-braves.apz.000",
+   "/parches-movil-5/venus-braves/venus-braves.apz.001",
+   "/parches-movil-5/venus-braves/venus-braves.apz.002",
+   "/parches-movil-5/venus-braves/venus-braves.apz.003",
+   "/parches-movil-5/venus-braves/venus-braves.apz.004",
+   "/parches-movil-5/venus-braves/venus-braves.apz.005",
+   "/parches-movil-5/venus-braves/venus-braves.apz.006",
+   "/parches-movil-5/venus-braves/venus-braves.apz.007",
+   "/parches-movil-5/venus-braves/venus-braves.apz.008"
+  ]
  }
 };
