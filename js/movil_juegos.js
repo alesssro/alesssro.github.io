@@ -1034,5 +1034,44 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-5/tear-ring-saga/tear-ring-saga.apz.000"
   ]
+ },
+ "dragon-shadow-spell": {
+  "nombre": "Dragon Shadow Spell",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Dragon Shadow Spell (Japón, SLPS-25735) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 3682172928,
+   "sha1": "a2e6c281050aa4c5c28c9ba4d6b716b98ee162f9",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 3770572800,
+   "sha1": "236399989373960b4f80f292ff3aad5b8001f790",
+   "nombre": "Dragon Shadow Spell (Español).iso"
+  },
+  "descarga": 798122203,
+  "partes": [
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.000",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.001",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.002",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.003",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.004",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.005",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.006",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.007",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.008",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.009",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.010",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.011",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.012",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.013",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.014",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.015",
+   "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.016"
+  ]
  }
 };

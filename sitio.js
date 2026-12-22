@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "dragon-shadow-spell": { tag: "dragon-shadow-spell-v1.0", win: "Parche-Dragon-Shadow-Spell-Espanol.exe", linux: "Parche-Dragon-Shadow-Spell-Espanol-Linux-SteamDeck" },
     "tear-ring-saga": { tag: "tear-ring-saga-v1.0", win: "Parche-Tear-Ring-Saga-Espanol.exe", linux: "Parche-Tear-Ring-Saga-Espanol-Linux-SteamDeck" },
     "ginga999": { tag: "ginga999-v1.0", win: "Parche-Ginga-Tetsudou-999-DS-Espanol.exe", linux: "Parche-Ginga-Tetsudou-999-DS-Espanol-Linux-SteamDeck" },
     "nora": { tag: "nora-v1.0", win: "Parche-Nora-to-Toki-no-Koubou-Kiri-no-Mori-no-Majo-Espanol.exe", linux: "Parche-Nora-to-Toki-no-Koubou-Kiri-no-Mori-no-Majo-Espanol-Linux-SteamDeck" },
