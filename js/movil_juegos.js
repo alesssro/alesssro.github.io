@@ -1011,5 +1011,28 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-3/ginga999/ginga999.apz.000"
   ]
+ },
+ "tear-ring-saga": {
+  "nombre": "Tear Ring Saga",
+  "consola": "PlayStation",
+  "ext": [
+   ".bin"
+  ],
+  "ds": false,
+  "descripcion": "Yutona Eiyuu Senki: TearRingSaga (Japón, SLPS-03177) para PlayStation, el .bin de una pista (usa el .cue de tu copia, cambiando el nombre del .bin)",
+  "origen": {
+   "tamano": 594054048,
+   "sha1": "0139d9db18fec21b09f0ff608b8872a5d3819dc7",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 594054048,
+   "sha1": "6be9ad4ba376ec3fbf04254416426ed8a8acca41",
+   "nombre": "Tear Ring Saga (Español).bin"
+  },
+  "descarga": 2412455,
+  "partes": [
+   "/parches-movil-5/tear-ring-saga/tear-ring-saga.apz.000"
+  ]
  }
 };
