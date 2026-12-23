@@ -1073,5 +1073,28 @@ window.JUEGOS_MOVIL = {
    "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.015",
    "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.016"
   ]
+ },
+ "ragnarok-tactics": {
+  "nombre": "Ragnarok Tactics",
+  "consola": "PSP",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Ragnarok Tactics (EE. UU., ULUS10594) para PSP, en .iso",
+  "origen": {
+   "tamano": 645431296,
+   "sha1": "9957bbf71d8c55b3d590b063c7ef07174899fe71",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 645431296,
+   "sha1": "a85ee2d4067b71e4cd2e83861aa193a33f4189ef",
+   "nombre": "Ragnarok Tactics (Español).iso"
+  },
+  "descarga": 42540205,
+  "partes": [
+   "/parches-movil-5/ragnarok-tactics/ragnarok-tactics.apz.000"
+  ]
  }
 };
