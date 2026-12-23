@@ -11,7 +11,7 @@ const CFG = {
     "seven-pirates": { tag: "seven-pirates-v1.0", win: "Parche-Seven-Pirates-Espanol.exe", linux: "Parche-Seven-Pirates-Espanol-Linux-SteamDeck", xdelta: "Parche-Seven-Pirates-Espanol-xdelta.zip", bps: "Parche-Seven-Pirates-Espanol-bps.zip", sinMovil: true },
     "eldorado-gate": { tag: "eldorado-gate-v1.0.1", win: "Parche-Eldorado-Gate-Vol{v}-Espanol.exe", linux: "Parche-Eldorado-Gate-Vol{v}-Espanol-Linux-SteamDeck", xdelta: "Parches-Eldorado-Gate-Espanol-xdelta.zip", bps: "Parches-Eldorado-Gate-Espanol-bps.zip", vols: 7 },
     "molmorth": { tag: "molmorth-v1.0", win: "Parche-Molmorth-Espanol.exe", linux: "Parche-Molmorth-Espanol-Linux-SteamDeck" },
-    "devil-survivor-overclocked": { tag: "devil-survivor-overclocked-v1.0", win: "Parche-Devil-Survivor-Overclocked-Espanol.exe", linux: "Parche-Devil-Survivor-Overclocked-Espanol-Linux-SteamDeck" },
+    "devil-survivor-overclocked": { tag: "devil-survivor-overclocked-v1.1", win: "Parche-Devil-Survivor-Overclocked-Espanol.exe", linux: "Parche-Devil-Survivor-Overclocked-Espanol-Linux-SteamDeck" },
     "raidou-2": { tag: "raidou-2-v1.0", win: "Parche-Raidou-Kuzunoha-2-Espanol.exe", linux: "Parche-Raidou-Kuzunoha-2-Espanol-Linux-SteamDeck" },
     "spectral-souls": { tag: "spectral-souls-v1.0.1", win: "Parche-Spectral-Souls-Espanol.exe", linux: "Parche-Spectral-Souls-Espanol-Linux-SteamDeck" },
     "tales-of-innocence": { tag: "tales-of-innocence-v1.0", win: "Parche-Tales-of-Innocence-Espanol.exe", linux: "Parche-Tales-of-Innocence-Espanol-Linux-SteamDeck" },
