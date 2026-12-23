@@ -21,7 +21,7 @@ Traducciones hechas con ayuda de IA y revisadas a mano.
 
 ## ☕ Apoya el proyecto
 
-El siguiente paso es la calidad profesional: **actores de voz reales y revisión de traductores expertos**. Meta actual: **1.000 €**. Si se alcanza, votaremos juntos qué juego se dobla y lo corregiremos en directo.
+Los parches son y serán siempre gratis. Si te ha gustado alguno y quieres que sigan saliendo más, puedes invitarme a un café ☕
 
 👉 **[ko-fi.com/alesssro](https://ko-fi.com/alesssro)**
 
