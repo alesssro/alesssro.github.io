@@ -668,13 +668,13 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 2147483648,
-   "sha1": "91bf586375b8838cf4f6225ffadbf0ac4f6d4f7f",
+   "sha1": "ad057cd2916377f71856003cc89aedc6cfedfc38",
    "nombre": "Shin Megami Tensei - Devil Survivor Overclocked (Español).3ds"
   },
-  "descarga": 53565933,
+  "descarga": 53566252,
   "partes": [
-   "/parches-movil-3/devil-survivor-overclocked/devil-survivor-overclocked.apz.000",
-   "/parches-movil-3/devil-survivor-overclocked/devil-survivor-overclocked.apz.001"
+   "/parches-movil-5/devil-survivor-overclocked/devil-survivor-overclocked.apz.000",
+   "/parches-movil-5/devil-survivor-overclocked/devil-survivor-overclocked.apz.001"
   ]
  },
  "molmorth": {
