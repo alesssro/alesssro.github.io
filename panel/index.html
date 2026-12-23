@@ -101,6 +101,7 @@ main{padding:14px 12px 24px;max-width:1320px;margin:auto}
  .badge{position:static;margin-left:auto;font-size:10.5px;padding:0 6px;line-height:17px}
  #nav{display:none}main{padding:26px 30px 40px}.titulo h1{font-size:24px}.links{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1280px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:600px){#comentarios .titulo{flex-wrap:wrap;gap:8px}#comentarios .titulo button{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -119,7 +120,7 @@ main{padding:14px 12px 24px;max-width:1320px;margin:auto}
   <div class="g32">
     <div><div class="card"><div class="ch"><h2>Evolución</h2><div class="fila" id="ran"></div></div><div class="fila" id="met"></div><div class="chart"><svg id="chart" role="img" aria-label="Gráfica de evolución"></svg><div class="tip" id="tip"></div></div><div class="leg" id="leg"></div></div>
     <div class="card"><div class="ch"><h2>Actividad diaria</h2><div class="fila" id="diamet"></div></div><div class="barras"><svg id="diario" role="img" aria-label="Actividad por día"></svg></div><div class="leg" id="dialeg"></div></div></div>
-    <div><div class="card objetivo" id="objetivo"></div><div class="card"><div class="ch"><h2>Lanzamientos</h2><span class="peq">calendario automático</span></div><div id="lanz"></div></div></div>
+    <div><div class="card" id="atender"></div><div class="card objetivo" id="objetivo"></div><div class="card"><div class="ch"><h2>Lanzamientos</h2><span class="peq">calendario automático</span></div><div id="lanz"></div></div></div>
   </div>
   <div class="g2">
     <div class="card"><h2>Esta semana frente a la anterior</h2><div class="scroll"><table class="tabla" id="semana"></table></div><p class="peq" style="margin:8px 0 0">Últimos 7 días frente a los 7 anteriores.</p></div>
@@ -146,8 +147,10 @@ main{padding:14px 12px 24px;max-width:1320px;margin:auto}
 </section>
 
 <section class="vista" id="comentarios">
-  <div class="titulo"><div><h1>Comentarios</h1><p>Los de YouTube, con sus respuestas.</p></div><button id="leidos">Marcar leídos</button></div>
-  <div class="card"><div class="ctr"><input id="cq" type="search" placeholder="Buscar en los comentarios…" aria-label="Buscar comentario"></div><div class="fila" id="cfil" style="margin-bottom:6px"></div><div id="com"></div><p class="peq">Los comentarios de TikTok solo se leen en su app (enlace en «Accesos»).</p></div>
+  <div class="titulo"><div><h1>Bandeja</h1><p>Comentarios de YouTube, TikTok, X, GitHub y Ko-fi en un solo sitio.</p></div><div class="fila" style="gap:6px"><button id="bnav" hidden title="Usa tu Brave con la extensión de Claude: solo lee">Leer X y Ko-fi</button><button id="leidos">Marcar leídos</button></div></div>
+  <p class="peq" id="bestado" style="margin:-4px 0 8px"></p>
+  <div class="card"><div class="fila" id="bred" style="margin-bottom:6px"></div><div class="fila" id="best" style="margin-bottom:6px"></div><div class="fila" id="btipo" style="margin-bottom:8px"></div><div class="ctr"><input id="cq" type="search" placeholder="Buscar en los comentarios…" aria-label="Buscar comentario"></div><div id="com"></div></div>
+  <div class="card"><details id="pedit"><summary style="cursor:pointer"><b>Respuestas rápidas</b> <span class="peq">— edítalas a tu gusto</span></summary><p class="peq">Una por línea: <code>Nombre | texto</code>. Puedes usar <code>{autor}</code>, <code>{juego}</code> y <code>{enlace}</code> (la ficha del juego en la web). Al elegir una en un comentario se copia lista para pegar.</p><textarea id="plist" rows="9" style="width:100%;font:inherit;font-size:13px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea><div class="fila" style="gap:6px;margin-top:6px"><button id="pguardar">Guardar</button><button id="prest">Volver a las de serie</button></div></details></div>
 </section>
 
 <section class="vista" id="parches">
@@ -202,7 +205,7 @@ const sig=(n,html=true)=>{if(n==null)return'<span class="cero">—</span>';const
 const clave=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const ICO={resumen:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",juegos:"M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11h.01M18 13h.01",videos:"M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 9l5 3-5 3z",comentarios:"M4 5h16v11H9l-5 4z",parches:"M12 3v12M7 10l5 5 5-5M4 20h16",comunidad:"M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 5.1a3 3 0 0 1 0 5.8",menciones:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",accesos:"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"};
 const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
-const SECC=[["resumen","Resumen","Inicio"],["juegos","Juegos","Juegos"],["videos","Vídeos","Vídeos"],["comentarios","Comentarios","Coment."],["parches","Web y descargas","Web"],["comunidad","Comunidad","Gente"],["menciones","Radar","Radar"],["accesos","Accesos","Accesos",1]];
+const SECC=[["resumen","Resumen","Inicio"],["juegos","Juegos","Juegos"],["videos","Vídeos","Vídeos"],["comentarios","Bandeja","Bandeja"],["parches","Web y descargas","Web"],["comunidad","Comunidad","Gente"],["menciones","Radar","Radar"],["accesos","Accesos","Accesos",1]];
 const BADGE={comentarios:"bcom",comunidad:"bcomu",menciones:"bmen"};
 const navHTML=pc=>SECC.filter(s=>pc||!s[3]).map(([k,l,c])=>`<button data-v="${k}">${ico(k)}<span>${pc?l:c}</span>${BADGE[k]?`<i class="badge ${BADGE[k]}" hidden></i>`:""}</button>`).join("");
 $("#navpc").innerHTML=`<nav aria-label="Secciones">${navHTML(true)}</nav>`;$("#nav").innerHTML=navHTML(false);
@@ -285,7 +288,7 @@ function semana(){const ahora=Date.now()/1000,u=H.length?H[H.length-1].hora:ahor
 function interaccion(){const sem=Date.now()/1000-7*86400,v=todos().filter(x=>fechaV(x)>=sem&&x.vistas>=20),tot=v.reduce((a,x)=>a+x.vistas,0),mejor=[...v].sort((a,b)=>inter(b)-inter(a))[0];
   const porRed=["yt","short","tt"].map(r=>{const w=v.filter(x=>x.red===r),vi=w.reduce((a,x)=>a+x.vistas,0);return[r,w.length,vi?w.reduce((a,x)=>a+(x.likes||0)+(x.comentarios||0)+(x.compartidos||0),0)*100/vi:0]}).filter(x=>x[1]);
   $("#interac").innerHTML=v.length?`<p class="peq" style="margin:0 0 4px">${v.length} vídeos publicados · ${fmt(tot)} vistas</p>`+porRed.map(([r,n,i])=>`<div class="bar"><div><span>${nomRed[r]} <small>(${n})</small></span><b>${pct(i)}</b></div><i class="b" style="width:${Math.min(100,i*8)}%;background:${r==="tt"?"var(--tt)":"var(--yt)"}"></i></div>`).join("")+(mejor?`<p class="peq" style="margin:8px 0 0">Mejor: <a href="${url(mejor.url)}" target="_blank" rel="noopener">${esc(String(mejor.titulo).slice(0,55))}</a> (${pct(inter(mejor))})</p>`:"")+'<p class="peq" style="margin:4px 0 0">(Me gusta + comentarios + compartidos) / vistas. Más del 5 % es muy bueno.</p>':'<p class="vacio">Sin vídeos esta semana.</p>'}
-const FUENTES={youtube:"YouTube",tiktok:"TikTok",github:"GitHub",kofi:"Ko-fi",twitch:"Twitch",votacion:"Buzón",menciones:"Radar",web:"Visitas web",juegos:"Juegos",suscriptores:"Correo"};
+const FUENTES={youtube:"YouTube",tiktok:"TikTok",github:"GitHub",kofi:"Ko-fi",twitch:"Twitch",votacion:"Buzón",menciones:"Radar",web:"Visitas web",juegos:"Juegos",suscriptores:"Correo",bandeja:"Bandeja"};
 function fuentes(){const er=D.errores||{};$("#fuentes").innerHTML=Object.entries(FUENTES).map(([k,n])=>{const okk=!er[k]&&(D[k]!=null||k==="juegos"||k==="suscriptores"),med=okk&&D[k]?.aviso;return`<span class="est ${med?"esp":okk?"ok":"mal"}" title="${esc(er[k]||D[k]?.aviso||"Leído bien")}">${med?"●":okk?"●":"●"} ${n}</span>`}).join("")+`<span class="peq" style="align-self:center;margin-left:6px">Actualizado ${hace(D.hora)}</span>`}
 /* gráfica de evolución */
 const METR={vistas:["Vistas",[["yt_vistas","var(--yt)","YouTube"],["tt_vistas","var(--tt)","TikTok"]]],likes:["Me gusta",[["yt_likes","var(--yt)","YouTube"],["tt_likes","var(--tt)","TikTok"]]],coment:["Comentarios",[["yt_comentarios","var(--yt)","YouTube"],["tt_comentarios","var(--tt)","TikTok"]]],seg:["Seguidores",[["yt_suscriptores","var(--yt)","YouTube"],["tt_seguidores","var(--tt)","TikTok"],["tw_seguidores","#9146ff","Twitch"]]],desc:["Descargas",[["descargas","var(--gh)","GitHub"]]]};
@@ -343,22 +346,71 @@ function lista(){const q=$("#q").value.trim().toLowerCase(),o=$("#ord").value,jj
   $("#lista").innerHTML=v.length?v.map(x=>`<a class="vid" href="${url(x.url)}" target="_blank" rel="noopener">${x.miniatura?`<img src="${url(x.miniatura)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<span class="m"><span class="tag">${nomRed[x.red]}</span>${x.juego?` <span class="tag">${esc(nombreJuego(x.juego))}</span>`:""}<span class="t">${esc(x.titulo)}</span><span class="nums"><span><b>${fmt(x.vistas)}</b> vistas</span><span><b>${fmt(x.likes)}</b> me gusta</span><span><b>${fmt(x.comentarios)}</b> coment.</span>${x.vistas>=20?`<span><b>${pct(inter(x))}</b> interacción</span>`:""}<span><b>${fmt(Math.round(x.dia))}</b>/día</span>${x.crece>0?`<span class="up">+${fmt(x.crece)} en 24 h</span>`:""}</span><span class="nums">${fechaV(x)?new Date(fechaV(x)*1000).toLocaleDateString("es-ES",{day:"numeric",month:"short"}):""}</span></span></a>`).join(""):'<p class="vacio">No hay vídeos con ese filtro.</p>'}
 
 /* ---------- COMENTARIOS ---------- */
-let idsCom=[];function comentarios(){const leidos=new Set(JSON.parse(ls("vistos")||"[]")),todosC=[],porId={};
-  for(const v of D.youtube?.videos||[])for(const c of v.lista_comentarios||[]){const x={...c,video:v.titulo,url:v.url,juego:v.juego};todosC.push(x);porId[c.id]=x}
-  const propio=c=>c.canal_autor===CANAL_ID||/^@?TraduccionesAlesssro$/i.test(c.autor||"");
-  const princ=todosC.filter(c=>!c.id.includes(".")),resp={};todosC.filter(c=>c.id.includes(".")).forEach(c=>(resp[c.id.split(".")[0]]||=[]).push(c));
-  princ.forEach(c=>{c.resp=(resp[c.id]||[]).sort((a,b)=>(a.cuando||0)-(b.cuando||0));c.contestado=c.resp.some(propio);c.ultimaAjena=c.resp.length&&!propio(c.resp[c.resp.length-1])&&c.contestado});
-  princ.sort((a,b)=>Math.max(b.cuando||0,...b.resp.map(r=>r.cuando||0))-Math.max(a.cuando||0,...a.resp.map(r=>r.cuando||0)));
-  const ajenos=todosC.filter(c=>!propio(c)),nuevos=ajenos.filter(c=>!leidos.has(c.id));idsCom=todosC.map(c=>c.id);
-  const sinResp=princ.filter(c=>!propio(c)&&!c.contestado),hilo=princ.filter(c=>c.ultimaAjena);
-  $$(".bcom").forEach(b=>{b.hidden=!nuevos.length;b.textContent=nuevos.length});$("#leidos").hidden=!nuevos.length;
-  const F=[["nuevos","Nuevos",nuevos.length],["sin","Sin responder",sinResp.length],["hilo","Te contestan",hilo.length],["todos","Todos",princ.length]];
-  $("#cfil").innerHTML=F.map(([k,l,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cfil}">${l} <small>${n}</small></button>`).join("");$$("#cfil .chip").forEach(b=>b.onclick=()=>{cfil=b.dataset.c;comentarios()});
-  const q=clave($("#cq").value);let L=cfil==="sin"?sinResp:cfil==="hilo"?hilo:cfil==="nuevos"?princ.filter(c=>(!propio(c)&&!leidos.has(c.id))||c.resp.some(r=>!propio(r)&&!leidos.has(r.id))):princ;
-  if(q)L=L.filter(c=>clave(c.texto+" "+c.autor+" "+c.resp.map(r=>r.texto).join(" ")).includes(q));
+/* ---------- BANDEJA: comentarios de todas las redes ---------- */
+const REDB={yt:["YouTube","var(--yt)"],short:["Shorts","var(--yt)"],tt:["TikTok","var(--tt)"],x:["X","var(--txt)"],gh:["GitHub","var(--gh)"],kofi:["Ko-fi","#e0557a"]};
+const TIPOB={errata:["🐞 Errata","mal"],pregunta:["❓ Pregunta","esp"],peticion:["🎮 Petición","gris"],critica:["🤖 IA / crítica","mal"],elogio:["❤ Elogio","ok"],otro:["Otro","gris"]};
+const PLANT0=[
+ {t:"Gracias",x:"¡Muchas gracias, {autor}! Me alegra mucho que te guste. 🙌"},
+ {t:"Dónde descargar",x:"¡Hola! El parche es gratis y lo tienes aquí: {enlace} (Windows, Linux/Steam Deck y móvil). Solo necesitas tu copia original del juego."},
+ {t:"Cómo se aplica",x:"En {enlace} tienes el parche: descargas el de tu sistema, eliges tu ISO/ROM original y te crea la versión en español. En el móvil, con el .bps o .xdelta y los pasos de la web."},
+ {t:"Errata: pedir datos",x:"¡Gracias por avisar, {autor}! ¿Me dices en qué parte del juego pasa, con qué emulador o consola juegas y qué versión del parche usas? Si puedes, déjalo aquí y lo reviso cuanto antes: https://github.com/alesssro/alesssro.github.io/issues/new/choose"},
+ {t:"Errata arreglada",x:"¡Arreglado, {autor}! Ya está la versión nueva de {juego} en {enlace}. Gracias por avisar. 🙏"},
+ {t:"Petición de juego",x:"¡Apuntado! Las propuestas van al buzón de la web y las más pedidas pasan a la lista: https://alesssro.github.io/#mural"},
+ {t:"¿Con IA?",x:"Sí, uso IA como ayuda para el borrador; después reviso los textos, pruebo el juego y corrijo lo que me reportáis. Si ves cualquier fallo, avísame y sale arreglado en la siguiente versión."}];
+let BEST={hechos:{},plantillas:null},bRed="todas",bEst="atender",bTipo="todo",idsB=[];
+const plantillas=()=>BEST.plantillas||JSON.parse(ls("plantillas")||"null")||PLANT0;
+const hechosB=()=>({...JSON.parse(ls("hechosB")||"{}"),...(BEST.hechos||{})});
+async function cargarBest(){if(!hayServidor)return;try{BEST=await fetch("/bandeja",{cache:"no-store"}).then(r=>r.json());BEST.hechos||={}}catch(e){}}
+async function guardarBest(cuerpo){if(cuerpo.hecho){const h=JSON.parse(ls("hechosB")||"{}");if(cuerpo.valor===false)delete h[cuerpo.hecho];else h[cuerpo.hecho]=Date.now()/1e3|0;ls("hechosB",JSON.stringify(h))}
+  if(cuerpo.plantillas)ls("plantillas",JSON.stringify(cuerpo.plantillas));
+  if(hayServidor)try{BEST=await fetch("/bandeja",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}).then(r=>r.json())}catch(e){}
+  if(cuerpo.hecho&&cuerpo.valor===false)delete BEST.hechos[cuerpo.hecho]}
+function enlaceJ(j){const c=(D.catalogo||{})[j];return c?"https://alesssro.github.io/#"+c.ficha:"https://alesssro.github.io"}
+function rellenar(x,h){return x.replace(/\{autor\}/g,String(h.autor||"").replace(/^@/,"")).replace(/\{juego\}/g,h.juego?nombreJuego(h.juego):"el juego").replace(/\{enlace\}/g,enlaceJ(h.juego))}
+function hilosB(){const B=D.bandeja?.hilos;if(B)return B;
+  // datos antiguos (sin bandeja): solo YouTube
+  const out=[];for(const v of D.youtube?.videos||[]){const L=v.lista_comentarios||[],rs={};L.filter(c=>c.id.includes(".")).forEach(c=>(rs[c.id.split(".")[0]]||=[]).push(c));
+    for(const c of L.filter(c=>!c.id.includes("."))){const pr=x=>/^@?TraduccionesAlesssro$/i.test(x.autor||"");const resp=(rs[c.id]||[]).map(r=>({...r,propio:pr(r)}));
+      out.push({...c,id:"yt:"+c.id,red:v.short?"short":"yt",url:v.url,donde:v.titulo,juego:v.juego,propio:pr(c),tipo:"otro",resp,contestado:resp.some(r=>r.propio),actividad:Math.max(c.cuando||0,...resp.map(r=>r.cuando||0))})}}
+  return out.sort((a,b)=>b.actividad-a.actividad)}
+function estadoB(){const leidos=new Set(JSON.parse(ls("vistos")||"[]")),hech=hechosB(),H=hilosB().filter(h=>!h.propio);
+  H.forEach(h=>{const rid=String(h.id).replace(/^yt:/,"");h._nuevo=!leidos.has(rid)&&!leidos.has(h.id);h._hecho=!!hech[h.id]||h.cerrado;h._atender=!h.contestado&&!h._hecho;h._ajena=h.ultima_ajena&&!h._hecho&&!(hech[h.id+"@"+h.actividad])});
+  return H}
+function atender(){const el=$("#atender");if(!el||!D)return;const H=estadoB(),P=H.filter(h=>h._atender),E=P.filter(h=>h.tipo==="errata"),Q=P.filter(h=>h.tipo==="pregunta"),A=H.filter(h=>h._ajena);
+  const top=[...E,...Q,...P.filter(h=>h.tipo!=="errata"&&h.tipo!=="pregunta")].slice(0,4);
+  el.innerHTML=`<div class="ch"><h2>Por atender</h2><a class="peq" href="#comentarios" onclick="ver('comentarios');return false">Abrir bandeja →</a></div><div class="fila" style="flex-wrap:wrap;gap:6px;margin-bottom:6px"><span class="est ${P.length?"esp":"ok"}">${P.length} sin responder</span>${E.length?`<span class="est mal">🐞 ${E.length} erratas</span>`:""}${Q.length?`<span class="est esp">❓ ${Q.length} preguntas</span>`:""}${A.length?`<span class="est gris">↩ ${A.length} te contestan</span>`:""}</div>`+(top.length?top.map(h=>`<p class="peq" style="margin:5px 0"><span class="tag" style="color:${REDB[h.red]?.[1]}">${REDB[h.red]?.[0]||h.red}</span> <b>${esc(h.autor)}</b>: ${esc(String(h.texto).slice(0,90))}</p>`).join(""):'<p class="vacio">Todo contestado. 🎉</p>')}
+function comentarios(){const H=estadoB();idsB=H.map(h=>h.id);
+  const nuevos=H.filter(h=>h._nuevo),pend=H.filter(h=>h._atender);$$(".bcom").forEach(b=>{b.hidden=!pend.length;b.textContent=pend.length});$("#leidos").hidden=!nuevos.length;
+  const nb=D.bandeja?.navegador,info=[];if(nb?.redes)for(const[r,v]of Object.entries(nb.redes))info.push(`${REDB[r]?.[0]||r}: ${v.error?"⚠ "+esc(v.error):"leído "+hace(v.hora)}`);
+  const er=Object.entries(D.bandeja?.errores||{}).map(([k,v])=>`⚠ ${k}: ${esc(v)}`);
+  $("#bestado").innerHTML=[...info,...er].join(" · ")||(D.bandeja?"":"Aún sin bandeja: pulsa «Actualizar».");
+  $("#bnav").hidden=!hayServidor;
+  const porRed=r=>H.filter(h=>(r==="todas"||h.red===r)),cuenta=L=>L.filter(h=>h._atender).length;
+  $("#bred").innerHTML=[["todas","Todas"],...Object.entries(REDB).map(([k,v])=>[k,v[0]])].filter(([k])=>k==="todas"||porRed(k).length).map(([k,l])=>`<button class="chip" data-r="${k}" aria-pressed="${k===bRed}">${l} <small>${cuenta(porRed(k))||""}</small></button>`).join("");
+  let L=porRed(bRed);const EST=[["atender","Sin responder",L.filter(h=>h._atender)],["nuevos","Nuevos",L.filter(h=>h._nuevo)],["ajena","Te contestan",L.filter(h=>h._ajena)],["hechos","Hechos",L.filter(h=>h._hecho)],["todos","Todos",L]];
+  $("#best").innerHTML=EST.map(([k,l,x])=>`<button class="chip" data-e="${k}" aria-pressed="${k===bEst}">${l} <small>${x.length}</small></button>`).join("");
+  L=EST.find(e=>e[0]===bEst)[2];
+  $("#btipo").innerHTML=[["todo","Todo"],...Object.entries(TIPOB).map(([k,v])=>[k,v[0]])].map(([k,l])=>{const n=k==="todo"?L.length:L.filter(h=>h.tipo===k).length;return n||k==="todo"?`<button class="chip" data-t="${k}" aria-pressed="${k===bTipo}">${l} <small>${n}</small></button>`:""}).join("");
+  if(bTipo!=="todo")L=L.filter(h=>h.tipo===bTipo);
+  const q=clave($("#cq").value);if(q)L=L.filter(h=>clave(h.texto+" "+h.autor+" "+(h.donde||"")+" "+h.resp.map(r=>r.texto).join(" ")).includes(q));
+  const P=plantillas(),opc=`<option value="">Respuesta rápida…</option>`+P.map((p,i)=>`<option value="${i}">${esc(p.t)}</option>`).join("");
   const linea=(c,nu)=>`<span class="a">${esc(c.autor)}</span>${nu?'<span class="pill">NUEVO</span>':""}<p>${esc(c.texto)}</p>`;
-  $("#com").innerHTML=L.length?L.slice(0,150).map(c=>{const nu=!propio(c)&&!leidos.has(c.id);return`<div class="com${nu||c.resp.some(r=>!propio(r)&&!leidos.has(r.id))?" nuevo":""}">${linea(c,nu)}<small>${hace(c.cuando)} · <a href="${url(c.url)}" target="_blank" rel="noopener">${esc(String(c.video).slice(0,60))}</a>${c.likes?` · ♥ ${c.likes}`:""} · ${propio(c)?'<span class="est gris">tuyo</span>':c.contestado?'<span class="est ok">respondido</span>':'<span class="est esp">sin responder</span>'}</small>${c.resp.length?`<div class="resp">${c.resp.map(r=>`<div style="margin:5px 0">${linea(r,!propio(r)&&!leidos.has(r.id))}<small>${hace(r.cuando)}</small></div>`).join("")}</div>`:""}</div>`}).join(""):'<p class="vacio">No hay comentarios con este filtro.</p>'}
-$("#leidos").onclick=()=>{const v=new Set(JSON.parse(ls("vistos")||"[]"));idsCom.forEach(i=>v.add(i));ls("vistos",JSON.stringify([...v]));comentarios()};
+  $("#com").innerHTML=L.length?L.slice(0,200).map(h=>{const[rn,rc]=REDB[h.red]||[h.red,"var(--sub)"],[tn,tc]=TIPOB[h.tipo]||TIPOB.otro;
+    return`<div class="com${h._nuevo?" nuevo":""}" data-id="${esc(h.id)}"><div class="fila" style="gap:6px;flex-wrap:wrap;margin-bottom:2px"><span class="tag" style="color:${rc};border:1px solid ${rc}">${rn}</span><span class="est ${tc}">${tn}</span>${h.juego?`<span class="tag">${esc(nombreJuego(h.juego))}</span>`:""}${h.privado?'<span class="tag">privado</span>':""}</div>${linea(h,h._nuevo)}<small>${hace(h.cuando)} · ${esc(String(h.donde||"").slice(0,60))}${h.likes?` · ♥ ${h.likes}`:""} · ${h._hecho?'<span class="est gris">hecho</span>':h.contestado?'<span class="est ok">respondido</span>':'<span class="est esp">sin responder</span>'}</small>${h.resp.length?`<div class="resp">${h.resp.map(r=>`<div style="margin:5px 0">${linea(r,false)}<small>${hace(r.cuando)}</small></div>`).join("")}</div>`:""}
+      <div class="fila bacc" style="gap:6px;flex-wrap:wrap;margin-top:7px"><a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="${url(h.url)}" target="_blank" rel="noopener">Responder en ${rn} ↗</a><select class="chip bpl" aria-label="Respuesta rápida">${opc}</select><button class="chip bhe" aria-pressed="${h._hecho}">${h._hecho?"↺ Pendiente":"✓ Hecho"}</button></div></div>`}).join(""):`<p class="vacio">${bEst==="atender"?"Nada pendiente con este filtro. 🎉":"No hay comentarios con este filtro."}</p>`;
+  $$("#bred .chip").forEach(b=>b.onclick=()=>{bRed=b.dataset.r;comentarios()});$$("#best .chip").forEach(b=>b.onclick=()=>{bEst=b.dataset.e;comentarios()});$$("#btipo .chip").forEach(b=>b.onclick=()=>{bTipo=b.dataset.t;comentarios()});
+  $$("#com .com").forEach(el=>{const h=L.find(x=>x.id===el.dataset.id);if(!h)return;
+    el.querySelector(".bpl").onchange=async e=>{const p=P[+e.target.value];if(!p)return;const t=rellenar(p.x,h);try{await navigator.clipboard.writeText(t);toast("Copiado: pégalo al responder")}catch(_){prompt("Copia la respuesta:",t)}e.target.value=""};
+    el.querySelector(".bhe").onclick=async()=>{await guardarBest({hecho:h.id,valor:!h._hecho});comentarios();atender()}});
+  atender()}
+function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.style.cssText="position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--txt);color:var(--panel);padding:8px 14px;border-radius:10px;font-size:13px;z-index:99;box-shadow:0 4px 18px rgba(0,0,0,.25)";document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2200)}
+function editorPlantillas(){const P=plantillas();$("#plist").value=P.map(p=>p.t+" | "+p.x).join("\n")}
+$("#pedit").ontoggle=()=>{if($("#pedit").open)editorPlantillas()};
+$("#pguardar").onclick=async()=>{const P=$("#plist").value.split("\n").map(l=>l.split(" | ")).filter(x=>x.length>1&&x[1].trim()).map(([t,...x])=>({t:t.trim(),x:x.join(" | ").trim()}));await guardarBest({plantillas:P});toast(`${P.length} respuestas guardadas`);comentarios()};
+$("#prest").onclick=async()=>{await guardarBest({plantillas:PLANT0});editorPlantillas();comentarios()};
+$("#bnav").onclick=async()=>{const b=$("#bnav");b.disabled=true;b.textContent="Leyendo X y Ko-fi… (2-4 min)";try{await fetch("/navegador",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({redes:["x","kofi"]})});
+  const t0=Date.now(),esp=async()=>{const e=await fetch("/estado",{cache:"no-store"}).then(r=>r.json());if((e.navegador||e.recogiendo)&&Date.now()-t0<20*60e3)return setTimeout(esp,8000);b.disabled=false;b.textContent="Leer X y Ko-fi";if(e.navegador_error)toast("⚠ "+e.navegador_error.slice(0,120));await cargar()};setTimeout(esp,8000)}catch(e){b.disabled=false;b.textContent="Leer X y Ko-fi"}};
+$("#leidos").onclick=()=>{const v=new Set(JSON.parse(ls("vistos")||"[]"));idsB.forEach(i=>v.add(i));ls("vistos",JSON.stringify([...v]));comentarios()};
 
 /* ---------- WEB Y DESCARGAS ---------- */
 const ORIG={"romhacking.net":"Romhacking.net","romhackplaza.org":"Romhack Plaza","alesssro.github.io":"Tu web","github.com":"GitHub","elotrolado.net":"ElOtroLado","search.brave.com":"Buscador Brave","google.com":"Google","www.google.com":"Google","bing.com":"Bing","duckduckgo.com":"DuckDuckGo","youtube.com":"YouTube","m.youtube.com":"YouTube","tiktok.com":"TikTok","reddit.com":"Reddit","t.co":"X (Twitter)","ko-fi.com":"Ko-fi","twitch.tv":"Twitch","tradusquare.es":"TraduSquare",directo:"Directo (escrita, apps, marcadores)",interno:"Dentro de la propia web","bibliotecadetraducciones.com":"Biblioteca de Traducciones","com.google.android.googlequicksearchbox":"Google (app Android)","com.google.android.gm":"Gmail (Android)","web.telegram.org":"Telegram","lm.facebook.com":"Facebook","chatgpt.com":"ChatGPT","steamcommunity.com":"Steam"};
@@ -452,6 +504,7 @@ $$('[data-accion="act"]').forEach(b=>b.onclick=actualizar);
 let aviso=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();aviso=e;$("#inst").hidden=false});$("#inst").onclick=async()=>{if(!aviso)return;aviso.prompt();await aviso.userChoice;aviso=null;$("#inst").hidden=true};
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!D)return;grafica();diario();if($("#parches").classList.contains("on"))parches()},150)});
 (async()=>{chips();ver(location.hash.slice(1)||ls("vista")||"resumen");if(!BASE)try{const r=await fetch("/estado",{cache:"no-store"});hayServidor=r.ok&&(r.headers.get("content-type")||"").includes("json")}catch(e){}
+  await cargarBest();
   if(!hayServidor)$$('[data-accion="act"]').forEach(b=>{if(!b.classList.contains("icob"))b.textContent="Recargar"});
   if(hayServidor){const pinta=x=>{const b=$("#campana");b.hidden=false;b.textContent=x.activos?"🔔":"🔕";b.title=b.ariaLabel=x.activos?"Avisos de suscriptores: activados":"Avisos de suscriptores: desactivados"};fetch("/avisos",{cache:"no-store"}).then(r=>r.json()).then(pinta).catch(()=>{});$("#campana").onclick=()=>fetch("/avisos",{method:"POST"}).then(r=>r.json()).then(pinta).catch(()=>{})}
   await cargar();setInterval(cargar,300000);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})})();
