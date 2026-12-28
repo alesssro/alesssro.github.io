@@ -152,10 +152,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 1164922880,
-   "sha1": "8930ac4cec9a91023dafc4cbf1bfef59984998fe",
+   "sha1": "b34822ab0c4ab1f19222fb3546afa6182ac3662d",
    "nombre": "Grand Knights History (Español).iso"
   },
-  "descarga": 319025516,
+  "descarga": 319025673,
   "partes": [
    "/parches-movil/grand-knights-history/grand-knights-history.apz.000",
    "/parches-movil/grand-knights-history/grand-knights-history.apz.001",
@@ -369,10 +369,10 @@ window.JUEGOS_MOVIL = {
   },
   "salida": {
    "tamano": 8388608,
-   "sha1": "9335c2bcf8a034d4f01a51e41ad625c1b5159766",
+   "sha1": "cd7619665a4b5bb3e816876c55494fe692c93d70",
    "nombre": "Black Matrix Zero (Español).gba"
   },
-  "descarga": 393278,
+  "descarga": 393119,
   "partes": [
    "parches/black-matrix-zero/black-matrix-zero.apz.000"
   ]
