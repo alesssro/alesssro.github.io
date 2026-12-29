@@ -6,7 +6,7 @@ const CFG = {
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
     "ragnarok-tactics": { tag: "ragnarok-tactics-v1.0", win: "Parche-Ragnarok-Tactics-Espanol.exe", linux: "Parche-Ragnarok-Tactics-Espanol-Linux-SteamDeck" },
-    "dragon-shadow-spell": { tag: "dragon-shadow-spell-v1.0", win: "Parche-Dragon-Shadow-Spell-Espanol.exe", linux: "Parche-Dragon-Shadow-Spell-Espanol-Linux-SteamDeck" },
+    "dragon-shadow-spell": { tag: "dragon-shadow-spell-v1.0.1", win: "Parche-Dragon-Shadow-Spell-Espanol.exe", linux: "Parche-Dragon-Shadow-Spell-Espanol-Linux-SteamDeck" },
     "tear-ring-saga": { tag: "tear-ring-saga-v1.0", win: "Parche-Tear-Ring-Saga-Espanol.exe", linux: "Parche-Tear-Ring-Saga-Espanol-Linux-SteamDeck" },
     "ginga999": { tag: "ginga999-v1.0", win: "Parche-Ginga-Tetsudou-999-DS-Espanol.exe", linux: "Parche-Ginga-Tetsudou-999-DS-Espanol-Linux-SteamDeck" },
     "nora": { tag: "nora-v1.0", win: "Parche-Nora-to-Toki-no-Koubou-Kiri-no-Mori-no-Majo-Espanol.exe", linux: "Parche-Nora-to-Toki-no-Koubou-Kiri-no-Mori-no-Majo-Espanol-Linux-SteamDeck" },

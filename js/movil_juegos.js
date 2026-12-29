@@ -1049,11 +1049,11 @@ window.JUEGOS_MOVIL = {
    "ceros_hasta": 0
   },
   "salida": {
-   "tamano": 3770572800,
-   "sha1": "236399989373960b4f80f292ff3aad5b8001f790",
+   "tamano": 3770515456,
+   "sha1": "5afd81b995c087e19e29dadf35a13247f248f18b",
    "nombre": "Dragon Shadow Spell (Español).iso"
   },
-  "descarga": 798122203,
+  "descarga": 798145264,
   "partes": [
    "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.000",
    "/parches-movil-6/dragon-shadow-spell/dragon-shadow-spell.apz.001",
