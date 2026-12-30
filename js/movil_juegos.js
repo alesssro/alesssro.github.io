@@ -1096,5 +1096,30 @@ window.JUEGOS_MOVIL = {
   "partes": [
    "/parches-movil-5/ragnarok-tactics/ragnarok-tactics.apz.000"
   ]
+ },
+ "berwick-saga": {
+  "nombre": "Berwick Saga",
+  "consola": "PlayStation 2",
+  "ext": [
+   ".iso"
+  ],
+  "ds": false,
+  "descripcion": "Berwick Saga (Japón, SLPS-25496) para PlayStation 2, en .iso",
+  "origen": {
+   "tamano": 4321804288,
+   "sha1": "808145b0b0580bd2214b4e908f78a87c9cdaff36",
+   "ceros_hasta": 0
+  },
+  "salida": {
+   "tamano": 4321804288,
+   "sha1": "30a7b8d46e25c58015d137c893576c8c8bc3e5c3",
+   "nombre": "Berwick Saga (Español).iso"
+  },
+  "descarga": 130920492,
+  "partes": [
+   "/parches-movil-5/berwick-saga/berwick-saga.apz.000",
+   "/parches-movil-5/berwick-saga/berwick-saga.apz.001",
+   "/parches-movil-5/berwick-saga/berwick-saga.apz.002"
+  ]
  }
 };

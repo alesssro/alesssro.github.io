@@ -5,6 +5,7 @@ const CFG = {
   kofi: "alesssro",                    // usuario de Ko-fi (ko-fi.com/<usuario>); vacío = botones ocultos
   // juego -> etiqueta del release y nombres de los archivos subidos
   juegos: {
+    "berwick-saga": { tag: "berwick-saga-v1.0", win: "Parche-Berwick-Saga-Espanol.exe", linux: "Parche-Berwick-Saga-Espanol-Linux-SteamDeck" },
     "ragnarok-tactics": { tag: "ragnarok-tactics-v1.0", win: "Parche-Ragnarok-Tactics-Espanol.exe", linux: "Parche-Ragnarok-Tactics-Espanol-Linux-SteamDeck" },
     "dragon-shadow-spell": { tag: "dragon-shadow-spell-v1.0.2", win: "Parche-Dragon-Shadow-Spell-Espanol.exe", linux: "Parche-Dragon-Shadow-Spell-Espanol-Linux-SteamDeck" },
     "tear-ring-saga": { tag: "tear-ring-saga-v1.0", win: "Parche-Tear-Ring-Saga-Espanol.exe", linux: "Parche-Tear-Ring-Saga-Espanol-Linux-SteamDeck" },
